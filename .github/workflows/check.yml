@@ -17,8 +17,15 @@ jobs:
       - run: cp -r dist "$RUNNER_TEMP/first" && npm run build && diff -qr "$RUNNER_TEMP/first" dist
       - run: npm run consumer
       - run: php tests/php.php
+      - run: node tests/php-consumer.mjs
+      - run: npm run artifacts
       - run: npx playwright install --with-deps chromium
       - run: npm run visual
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution
+          path: dist/release/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
