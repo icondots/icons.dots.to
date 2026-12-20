@@ -78,7 +78,7 @@ function press(id, value) {
 }
 group(
   "styles",
-  families.map((f) => [f, tiny("heart", 17, f) + f]),
+  families.slice(0, 3).map((f) => [f, tiny("heart", 17, f) + f]),
   (family) => {
     o.family = family;
     update();
@@ -127,6 +127,16 @@ options("effect", [
   ),
 ]);
 options("family", families);
+options("allStyles", ["More", ...families.slice(3)]);
+$("allStyles").onchange = () => {
+  o.family = $("allStyles").value === "More" ? "Line" : $("allStyles").value;
+  update();
+};
+$("studio").onclick = $("openStudio").onclick = () => {
+  const p = new URL(shareUrl());
+  p.pathname = "/studio.html";
+  location.href = p.href;
+};
 options("ease", easings);
 options("direction", ["normal", "reverse", "alternate"]);
 options("trigger", ["auto", "hover", "press"]);
@@ -180,6 +190,13 @@ function gallery() {
       (!$("colors").selectedIndex || layered(i, o)),
   );
   $("count").textContent = list.length;
+  $("summary").textContent =
+    list.length === icons.length
+      ? icons.filter((i) => !i.action).length +
+        " drawings · " +
+        icons.filter((i) => i.action).length +
+        " actions · CC0"
+      : list.length + " results";
   $("empty").hidden = !!list.length;
   $("gallery").replaceChildren(
     ...list.map((i) => {
@@ -223,16 +240,18 @@ $("theme").onclick = () => {
   const dark = document.documentElement.classList.toggle("dark");
   $("theme").innerHTML = tiny(dark ? "sun" : "moon");
 };
-const license =
-  "Original artwork and code. License pending owner decision. All rights reserved.";
+const license = "Original icon artwork · CC0 1.0. Code · MIT.";
 $("terms").textContent = $("license").textContent = license;
 function update() {
   o = normalize(icon, o);
   options("detail", details(icon));
   options("motion", motions(icon, o.family));
   for (const key of Object.keys(o))
-    $(key).value = key === "size" ? sizes.indexOf(o.size) : o[key];
+    if ($(key)) $(key).value = key === "size" ? sizes.indexOf(o.size) : o[key];
   press("styles", o.family);
+  $("allStyles").value = families.slice(0, 3).includes(o.family)
+    ? "More"
+    : o.family;
   $("name").textContent = icon.name;
   $("meta").textContent = [icon.id, icon.category, ...icon.tags].join(" · ");
   $("fav").setAttribute("aria-pressed", fav.includes(icon.id));
@@ -267,7 +286,11 @@ document.addEventListener("visibilitychange", suspend);
 function preview(force = false) {
   o = normalize(icon, o);
   $("second").hidden = !(
-    (o.family === "Duet" && layered(icon, o) && o.motion !== "Close") ||
+    (["Duet", "Pop", "Glass", "Blueprint", "Isometric", "Depth"].includes(
+      o.family,
+    ) &&
+      o.motion !== "Close" &&
+      (layered(icon, o) || o.family !== "Duet")) ||
     o.motion === "Tint"
   );
   $("size").setAttribute("aria-valuetext", o.size + " pixels");
@@ -311,6 +334,7 @@ function shareUrl() {
 }
 for (const key of Object.keys(o)) {
   const el = $(key);
+  if (!el) continue;
   el.addEventListener(
     el.type === "range" || el.type === "color" ? "input" : "change",
     () => {
@@ -386,6 +410,9 @@ options("format", [
   "Image",
   "Sprite",
   "CSS mask",
+  "Web Component",
+  "Blade",
+  "CDN",
 ]);
 function format() {
   let id = icon.id,
@@ -400,6 +427,28 @@ function format() {
     ")";
   const samples = {
     "Inline SVG": svg(icon, o),
+    "Web Component":
+      '<script type="module" src="https://icons.dots.to/v0.2.0/dots.js"></script>\n<dots-icon name="' +
+      id +
+      "\" options='" +
+      JSON.stringify(o) +
+      "'></dots-icon>",
+    Blade:
+      '<x-dots::icon name="' +
+      id +
+      '" family="' +
+      o.family +
+      '" :size="' +
+      size +
+      '" />',
+    CDN:
+      '<img alt="" src="https://icons.dots.to/i/' +
+      id +
+      ".svg?" +
+      new URLSearchParams({ ...o, trigger: "auto" })
+        .toString()
+        .replaceAll("&", "&amp;") +
+      '">',
     JavaScript: js,
     TypeScript: js,
     React:
@@ -436,9 +485,11 @@ function format() {
   };
   document.querySelector("textarea").value = samples[$("format").value];
   $("hint").textContent =
-    $("format").selectedIndex >= 5
-      ? "Static defaults. Serve the generated assets locally. Masks use Line. Images use intrinsic colors."
-      : "Install the local package for imports. Use unique mask IDs for repeated inline copies. Hover and press need inline SVG.";
+    $("format").value === "CDN"
+      ? "External images play automatically. Use inline SVG for interactive triggers."
+      : ["Image", "Sprite", "CSS mask", "Blade"].includes($("format").value)
+        ? "Static defaults. Serve the generated assets locally. Masks use Line. Images use intrinsic colors."
+        : "Install the local package for imports. Use unique mask IDs for repeated inline copies. Hover and press need inline SVG.";
 }
 $("format").onchange = format;
 $("snippet").onclick = () => copy(document.querySelector("textarea").value);
@@ -454,6 +505,13 @@ for (const id of ["guide", "code"])
 $("dismiss").onclick = () => $("modal").close();
 document.onkeydown = (e) => {
   if ($("modal").open) return;
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    dismiss();
+    $("query").focus();
+    $("query").select();
+    return;
+  }
   if (
     e.key === "Escape" &&
     (mobile.matches || $("panel").contains(document.activeElement))

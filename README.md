@@ -2,7 +2,15 @@
 
 ![Dots Icons](site/social.png)
 
-107 original drawings across 14 categories. Explore Line, Ink and Duet, try motion and export inline SVG. The explorer is designed for icons.dots.to. This repository is a preview. [Licensing is pending](NOTICE.md).
+[Browse Dots Icons](https://icons.dots.to). Original icon artwork is [CC0 1.0](LICENSE-ARTWORK). Software is [MIT](LICENSE). See [scope and credits](NOTICE.md).
+
+## Studio preview 0.2.0
+
+Browse 264 original drawings and 259 composed actions in 12 treatments. The 100 named motion choices include 36 part-specific effects. Availability varies by drawing and style. Some optical sizes share geometry. [Release notes and verification](docs/release.md) describe scope and limitations.
+
+Open /studio.html locally to arrange up to twelve layers, preview them at actual sizes, scrub motion, save project kits or start with one of 18 curated packs. Share links carry drawing data in the URL fragment. Keep a downloaded JSON backup of your work. The sketch matcher compares silhouettes locally. Color and vision simulations are approximations.
+
+Visit /developers.html for the live Web Component, local installation options, and offline downloads. [Integration guide](docs/integrations.md).
 
 ## Local preview
 
@@ -45,10 +53,10 @@ Copy the svg directory, mask.css and sprite.svg from dist/library to the public 
 
 ## Rendering options
 
-- family accepts Line, Ink or Duet. size sets width and height in px from 12 to 512. weight adjusts Line and Duet between 1 and 2.25 grid units. Ink fixes its weight.
+- family accepts Line, Ink, Duet, Soft, Sharp, Pop, Depth, Sticker, Sketch, Blueprint, Isometric or Glass. size sets width and height in px from 12 to 512. weight adjusts Line and Duet between 1 and 2.25 grid units. Ink fixes its weight.
 - detail accepts Auto, Micro, Standard or Detailed. Unsupported options fall back to Auto. See [drawing rules](CONTRIBUTING.md).
 - color inherits currentColor by default. accent defaults to #ff602c. Both accept six-digit hex or currentColor. Inline CSS can override --dots-primary and --dots-secondary. Set both equal for one hue. Extra color slots are ignored. Duet uses a translucent fill and solid accent marks where applicable. Open single-path symbols keep their primary stroke.
-- motion defaults to Still. All drawings support Appear, Fade, Pulse and Tint. Line also supports Draw. Some icons support Spin, Turn, Bounce or Shake. Menu has a Close transition via CSS path interpolation in compatible browsers. Unavailable movement falls back to Still.
+- motion defaults to Still. All drawings support Appear, Fade, Pulse and Tint. Line also supports Draw, Trace, Erase and March. Some icons support Spin, Turn, Bounce or Shake. Menu has a Close transition via CSS path interpolation in compatible browsers. Unavailable movement falls back to Still.
 - trigger accepts auto, hover or press. Use inline SVG inside a native button for pointer, touch and keyboard feedback. Replay in the explorer forces automatic playback. An exported SVG has its own CSS. An image element cannot receive these internal interactive triggers. Sites that disallow inline styles should use the static assets.
 - speed is duration in ms (120–10000), delay is 0–5000 ms, loops is 1–20 total iterations or infinite. direction accepts normal, reverse or alternate. ease accepts linear, ease-in, ease-out or ease-in-out. Prefer a single iteration. Motion runs only with no system preference for reduced motion. The explorer suspends offscreen or hidden playback. Consumers should remove inactive icons or pause animations via getAnimations({subtree:true}). No player required.
 - Decorative by default. Supply label for a meaningful image. Name an icon-only control on the button and keep its icon decorative. Never convey state only through color or movement. Provide text for loading and errors. Test contrast against the real background. Use the actual navigation direction for arrows. Localize metaphors like mailboxes, payment and gestures before use.
@@ -58,6 +66,7 @@ Copy the svg directory, mask.css and sprite.svg from dist/library to the public 
 
     npm test
     npm run consumer
+    php tests/php.php
     npx playwright install chromium
     npm run visual
 

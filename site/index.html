@@ -6,7 +6,7 @@
     <title>Dots Icons — SVG library</title>
     <meta
       name="description"
-      content="Explore 107 original SVG icons. Pick a style, tune the details and add motion."
+      content="Explore original SVG icons and composed actions. Pick a style, tune the details and add motion."
     />
     <link rel="icon" href="/mark.svg" />
     <meta property="og:image" content="https://icons.dots.to/social.png" />
@@ -19,7 +19,8 @@
         <a href="/" class="brand"
           ><img src="mark.svg" width="36" height="36" alt="" />Dots Icons</a
         >
-        <button id="guide" data-icon="book">Guide</button
+        <button id="studio" data-icon="layers">Studio</button
+        ><button id="guide" data-icon="book">Guide</button
         ><a
           href="https://github.com/marktopper/icons.dots.to"
           data-icon="external"
@@ -35,12 +36,15 @@
       <section id="browse" aria-label="Browse icons">
         <div class="between heading">
           <h1>Icon library <span id="count"></span></h1>
-          <div
-            id="styles"
-            class="seg"
-            role="group"
-            aria-label="Icon style"
-          ></div>
+          <div class="row stylePicker">
+            <div
+              id="styles"
+              class="seg"
+              role="group"
+              aria-label="Icon style"
+            ></div>
+            <select aria-label="More styles" id="allStyles"></select>
+          </div>
         </div>
         <div class="row">
           <label class="search" data-icon="search"
@@ -81,7 +85,10 @@
             </select></label
           ><button id="clear">Reset</button>
         </div>
-        <div class="row tabs" id="tabs"></div>
+        <div class="between strip">
+          <div class="row tabs" id="tabs"></div>
+          <small id="summary"></small>
+        </div>
         <div id="gallery"></div>
         <div id="empty" hidden>
           <p>No matching icons here.</p>
@@ -93,6 +100,9 @@
             href="https://github.com/marktopper/icons.dots.to/issues/new?template=icon.yml"
             >Request an icon ↗</a
           >
+          <a href="/developers.html">Developers</a> ·
+          <a href="/LICENSE-ARTWORK.txt">CC0 artwork</a> ·
+          <a href="/LICENSE.txt">MIT code</a>
         </footer>
       </section>
       <aside aria-label="Customize icon" id="panel" tabindex="-1">
@@ -146,6 +156,7 @@
               title="Copy code"
             ></button>
           </div>
+          <button id="openStudio" data-icon="layers">Open in Studio ↗</button>
           <div class="between sub">
             <h3>Customize</h3>
             <button id="restore" data-icon="history">Reset</button>
@@ -229,8 +240,9 @@
       <div id="docs">
         <p>
           Search with / and choose a drawing. Use the style switch to compare
-          Line, Ink and Duet. The canvas magnifies the icon. Size controls the
-          exported dimensions and optical detail.
+          Line, Ink and Duet or open More for nine additional styles. Use Studio
+          for layers, kits, motion and image exports. The canvas magnifies the
+          icon. Size controls the exported dimensions and optical detail.
         </p>
         <p>
           Auto simplifies fine lines at 16 px and below and adds engraving where
@@ -249,9 +261,7 @@
           copies the current configuration.
         </p>
         <p id="terms"></p>
-        <a href="https://github.com/marktopper/icons.dots.to#readme"
-          >Developer documentation ↗</a
-        >
+        <a href="/developers.html">Developer documentation ↗</a>
       </div>
     </dialog>
     <div role="status" id="status"></div>

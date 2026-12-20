@@ -1,0 +1,20 @@
+{
+  "name": "dots-icons",
+  "publisher": "marktopper",
+  "displayName": "Dots Icons",
+  "description": "Search and insert a Dots SVG",
+  "version": "0.2.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./extension.cjs",
+  "contributes": {
+    "commands": [
+      {
+        "command": "dots.insert",
+        "title": "Dots Icons: Insert SVG"
+      }
+    ]
+  }
+}

@@ -1,12 +1,16 @@
-# Preview 0.1.0
+# Studio preview 0.2.0
 
-107 independent concepts, 321 standard static files, three visual families and 42 concepts with additional optical treatment. Optional SVG/CSS playback includes ten motion presets plus Still. No Lottie, native Laravel package or separate animation runtime. This is a local release candidate.
+The catalog adds 157 new standalone concepts and 259 curated action combinations. The result is 264 standalone drawings, 523 addressable entries and 6,276 static SVGs across twelve shared-geometry treatments. 42 standalone designs have extra optical geometry. The renderer exposes 100 named motions across the catalog, plus Still. The studio supports original SVG, raster exports, local kits and editable compositions.
+
+## Scope and next milestones
+
+The long-term targets of 500, 2,500 and 10,000 independent designs are still open. Count new drawings separately from actions, styles and sizes. Additional native integrations, thousands of individually authored animations, synchronized team workspaces, editable vector Lottie and a complete translation catalog remain future work. Studio Gallery includes curated examples. Requests, gallery submissions and voting use GitHub issues. WebM uses a white background. Lottie uses embedded image layers. Avoid publishing unverifiable counts or promising registry availability.
 
 ## Checks
 
 1. Run npm ci and all README checks from a fresh checkout. CI builds twice and compares the generated tree. Examine the contact sheets for clipping, weight, recognizable silhouettes and small-size counters. Check keyboard navigation, the accessibility tree and screen reader behavior with actual assistive technology before a production release.
-2. Confirm owner-approved licenses for artwork and code. Update notices, the explorer, package manifests and README. Review font notices and dependency licenses. Recheck that the package contains only the intended build files.
-3. For a separately authorized deployment, use npm ci and npm run build on Node 24. Publish only dist/site at the origin root with correct SVG, CSS, JS and WOFF2 MIME types. Test the preview URL, direct query links, assets, clipboard on HTTPS and the request form. Verify the previous release can be restored.
-4. Only with approval, configure icons.dots.to at the chosen hosting provider and use its verified DNS target. Confirm TLS, cache invalidation and production smoke checks. Keep package publication separate. Both package manifests are private until an owner-approved release.
+2. Verify MIT for software, CC0 for original icon designs, and separate notices for the site fonts. Check the packed archives before distribution.
+3. For a separately authorized deployment, use npm ci and npm run build on Node 24. Use dist/site as the static output alongside the api/icon.js function and vercel.json rewrite. Verify /i/bell.svg?family=Duet and CORS from another origin. A plain file host can serve the static library without the image API. Test the preview URL, direct query links, assets, clipboard on HTTPS and the request form. Verify the previous release can be restored.
+4. Only with approval, configure icons.dots.to at the chosen hosting provider and use its verified DNS target. Confirm TLS, cache invalidation and production smoke checks. Keep package publication separate. The npm manifests are private until an owner-approved release.
 
 Use site/social.png for GitHub's social preview. The website references the same artwork.

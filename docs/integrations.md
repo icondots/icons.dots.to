@@ -1,0 +1,23 @@
+# Using the development builds
+
+Run npm ci and npm run build. Start the local server with npm start. All archives are generated under dist/site. The public website uses root paths. Keep the loader and its sibling JSON files together when self-hosting. The versioned loader is a preview and older versions require retaining their directories on upgrades.
+
+## Web and design
+
+- The explorer can copy SVG, framework code, an image URL or a Web Component. Studio adds positioning, badges, tiling, gradient paint, mirroring, rotation, local history and project kits. The JSON export contains layer data. A kit is an array of those arrays.
+- Use the Layers tab to change stacking order, drag the active layer or type coordinates. Bounds show the export viewport. Content moved outside the viewport is intentionally cropped.
+- The SVG export includes CSS motion. Static SVG and regular PNG, ICO and WebP use the resting drawing. APNG and PNG frames sample a single automatic cycle including delay, capped at 72 frames. Reduced motion disables timeline capture. WebM records in real time on white where MediaRecorder supports it. Keep the tab visible until the file downloads. Lottie JSON contains embedded PNG image layers sampled from the SVG. Keep drawing JSON as the editable source. Verify output in the intended viewer. Duplicate inline compositions need unique IDs.
+- The Web Component example in developers.html supports size, color, family, motion, options JSON or layers JSON. The alternate attribute selects the second icon for an active element. Clock supports live local time. Signal, volume and battery accept value from 0 to 100. Provide text for important state. External images using /i/{id}.svg play automatically and accept normalized options. URL-encode hex colors.
+- Search combines tags, a small multilingual synonym list, spelling tolerance and curated topic mappings. Matching an image compares a 16 by 16 luminance mask against standalone drawings. This can miss outlines on dark backgrounds.
+
+## Local tools
+
+- Run node dist/library/cli.mjs for help. Search by phrase, inspect packs, generate an initial dots.json, add icons, build a Studio kit, print a sprite, or inspect compressed sizes. Use --family=Ink, --pack=Arcade, --motion=Pulse and --out=folder. Choose an unused directory for every export.
+- The migrate command prints a proposal for simple named React imports from Lucide, Heroicons, Tabler, Phosphor and react-icons. It does a text match and leaves unsupported lists unchanged. Check every change, especially comments, props, nested imports and aliases. It never writes the source.
+- MCP uses stdio. Launch node with the absolute path to dist/mcp/mcp.mjs. The root npm install supplies its dependencies. Install the separate archive's dependencies when using it outside the repository. Tools expose search, styles, motions, SVG, layered compositions, packs and imports. No external service is required at runtime.
+- The standalone PHP adapter reads the generated static assets. For Laravel, configure a path repository pointing at the built dist/php folder, then require marktopper/dots-icons at the local development version. Its discoverable service provider registers x-dots::icon. Livewire may supply the name via Blade binding. Only use trusted template code.
+- For VS Code, launch the extracted vscode folder in an extension development host. For Chromium, use Load unpacked on the extension folder. For Figma, create a local plugin, retain the assigned plugin ID and use the built manifest settings, code.js and index.html. These prototypes operate offline on the Line set. Test the real host before distributing.
+
+## Distribution
+
+The Node and MCP packages are private local builds. Publishing to registries, stores and plugin marketplaces is separate. Static assets, examples and integration archives are served directly from the site. Keep both license files with redistributions of the combined toolkit.

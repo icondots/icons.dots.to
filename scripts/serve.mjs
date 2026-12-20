@@ -1,7 +1,9 @@
+import handle from "../api/icon.js";
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
 const types = {
+  ".zip": "application/zip",
   ".html": "text/html",
   ".js": "text/javascript",
   ".css": "text/css",
@@ -16,8 +18,13 @@ export function serve(port = 0) {
     .createServer(async (req, res) => {
       try {
         let file = new URL(req.url, "http://localhost").pathname;
+        if (file.startsWith("/i/") || file === "/api/icon")
+          return handle(req, res);
         if (file === "/") file = "/index.html";
-        if (!/^\/(svg\/)?[a-z0-9.-]+$/.test(file) || !types[extname(file)])
+        if (
+          !/^\/(svg\/|v[0-9.]+\/)?[a-zA-Z0-9.-]+$/.test(file) ||
+          !types[extname(file)]
+        )
           throw Error();
         const data = await readFile("dist/site" + file);
         res.writeHead(200, { "Content-Type": types[extname(file)] });

@@ -16,6 +16,7 @@ jobs:
       - run: npm test
       - run: cp -r dist "$RUNNER_TEMP/first" && npm run build && diff -qr "$RUNNER_TEMP/first" dist
       - run: npm run consumer
+      - run: php tests/php.php
       - run: npx playwright install --with-deps chromium
       - run: npm run visual
       - uses: actions/upload-artifact@v4

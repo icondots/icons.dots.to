@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Developers · Dots Icons</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/v0.2.0/dots.js"></script>
+    <style>
+      main {
+        display: block;
+        max-width: 890px;
+        margin: auto;
+        padding: 32px clamp(18px, 5vw, 60px) 90px;
+      }
+      main a {
+        display: inline;
+        color: var(--rust);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      p,
+      li {
+        font-size: 16px;
+        line-height: 1.6;
+        color: #494842;
+      }
+      h1 {
+        font-size: clamp(36px, 6vw, 62px);
+        letter-spacing: -0.055em;
+      }
+      h2 {
+        font-size: 25px;
+        margin: 42px 0 12px;
+      }
+      pre {
+        background: #242321;
+        color: #fff4e9;
+        padding: 20px;
+        overflow: auto;
+        border-radius: 12px;
+        line-height: 1.7;
+      }
+      code,
+      pre {
+        font-family: Mono, monospace;
+        font-size: 13px;
+      }
+      .demo {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 24px;
+        flex-wrap: wrap;
+      }
+      .demo label {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .demo button {
+        background: var(--tint);
+        padding: 10px;
+        border-radius: 10px;
+      }
+      dots-icon {
+        display: inline-flex;
+        color: var(--rust);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" class="brand"
+          ><img src="mark.svg" width="32" alt="" />Dots Icons</a
+        ><a href="/">Library</a><a href="/studio.html">Studio</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Use Dots Icons</h1>
+      <p>
+        Choose a drawing in the <a href="/">library</a> and copy its SVG. Open
+        <a href="/studio.html">Studio</a> to layer icons, customize motion, and
+        download a project kit. The original artwork is
+        <a href="/LICENSE-ARTWORK.txt">CC0</a>. Code uses the
+        <a href="/LICENSE.txt">MIT license</a>.
+      </p>
+      <h2>Live icons</h2>
+      <div class="demo">
+        <button id="player" aria-pressed="false">
+          <dots-icon name="play" alternate="pause" size="32"></dots-icon
+          >Playback</button
+        ><dots-icon live name="clock" size="36"></dots-icon
+        ><dots-icon name="battery" value="60" size="36"></dots-icon
+        ><dots-icon name="signal" value="60" size="32"></dots-icon
+        ><dots-icon name="volume" value="60" size="32"></dots-icon
+        ><label
+          >Level<input id="level" type="range" min="0" max="100" value="60"
+        /></label>
+      </div>
+      <script type="module">
+        const player = document.getElementById("player");
+        player.onclick = () =>
+          player.setAttribute(
+            "aria-pressed",
+            String(player.firstElementChild.toggleAttribute("active")),
+          );
+        document.getElementById("level").oninput = (e) =>
+          document
+            .querySelectorAll("dots-icon[value]")
+            .forEach((icon) => icon.setAttribute("value", e.target.value));
+      </script>
+      <p>
+        The Web Component fetches individual drawings. Set
+        <code>value</code> from 0 to 100 on battery, volume or signal. Use
+        <code>live</code> on clock for local time. Toggle <code>active</code> to
+        swap to an alternate drawing. Label the surrounding control.
+      </p>
+      <pre tabindex="0">
+&lt;script type="module" src="https://icons.dots.to/v0.2.0/dots.js"&gt;&lt;/script&gt;
+&lt;dots-icon name="battery" size="32" value="60"&gt;&lt;/dots-icon&gt;
+&lt;dots-icon name="bell" motion="Ring" family="Duet"&gt;&lt;/dots-icon&gt;</pre>
+      <h2>Use an image URL</h2>
+      <p>
+        Try a
+        <a href="/i/bell.svg?family=Duet&amp;size=64&amp;color=%232e3774"
+          >custom bell</a
+        >
+        or a <a href="/svg/bell-line.svg">static file</a>. The image endpoint
+        uses automatic playback. Interactive triggers require inline SVG.
+      </p>
+      <pre tabindex="0">
+&lt;img alt="" src="https://icons.dots.to/i/bell.svg?family=Duet&amp;amp;size=32"&gt;</pre>
+      <h2>JavaScript, TypeScript, React and Vue</h2>
+      <p>
+        Extract the <a href="/library.zip">library ZIP</a> into a directory
+        named dots-library and run <code>npm install ./dots-library</code>.
+        Import only what you use. The archive includes raw files, typings, a
+        sprite, CSS masks and a CLI. Choose the code button in the inspector for
+        examples.
+      </p>
+      <pre tabindex="0">
+import Bell from 'dots-to-icons/react/bell.js'
+export default function Alerts() {
+  return &lt;button aria-label="Notifications"&gt;
+    &lt;Bell family="Duet" motion="Ring" trigger="hover" /&gt;
+  &lt;/button&gt;
+}</pre>
+      <h2>Build a local kit</h2>
+      <p>
+        Run inside the extracted library with Node 24. Use a fresh destination
+        for each export. Migration writes a suggested React file to standard
+        output. Review imports and props manually.
+      </p>
+      <pre tabindex="0">
+node cli.mjs search billing
+node cli.mjs add bell mail --family=Ink --out=alerts
+node cli.mjs build ../kit.json --out=project
+node cli.mjs sprite mail bell &gt; alerts.svg
+node cli.mjs migrate ../Nav.tsx &gt; Nav.proposed.tsx</pre>
+      <h2>PHP, Blade and Livewire</h2>
+      <p>
+        Extract the <a href="/php.zip">PHP adapter</a>. Load Icon.php for
+        standalone PHP. For Laravel, install the extracted folder as a local
+        Composer path repository. The service provider registers a static Blade
+        component. In Livewire you can bind its name to a state property.
+      </p>
+      <pre tabindex="0">
+&lt;x-dots::icon name="bell" family="Ink" :size="20" /&gt;
+&lt;x-dots::icon :name="$saved ? 'check' : 'save'" /&gt;</pre>
+      <h2>Editors and assistants</h2>
+      <p>
+        These local development builds are available for testing. Native host
+        verification is pending.
+      </p>
+      <ul>
+        <li>
+          <a href="/extension.zip">Browser extension</a> · Load unpacked in a
+          Chromium browser to search and copy SVGs offline.
+        </li>
+        <li>
+          <a href="/vscode.zip">VS Code</a> · Open the extracted extension in a
+          development host and run Dots Icons: Insert SVG.
+        </li>
+        <li>
+          <a href="/figma.zip">Figma</a> · Create a development plugin with your
+          own plugin ID. Use the included UI and code files with its manifest to
+          insert vectors.
+        </li>
+        <li>
+          <a href="/mcp.zip">MCP server</a> · Extract, run
+          <code>npm install --ignore-scripts</code> in that folder, then
+          configure a stdio client to launch
+          <code>node /absolute/path/mcp.mjs</code>. Search, inspect, compose and
+          render icons locally.
+        </li>
+      </ul>
+      <p>
+        <a href="/icons.json">Catalog JSON</a> ·
+        <a href="/openapi.json">OpenAPI</a> ·
+        <a href="/llms.txt">Assistant guide</a> ·
+        <a href="/llms-full.txt">Full index</a>
+      </p>
+      <h2>Help shape the library</h2>
+      <p>
+        <a href="https://github.com/marktopper/icons.dots.to/issues"
+          >Vote with a thumbs-up on existing requests</a
+        >,
+        <a
+          href="https://github.com/marktopper/icons.dots.to/issues/new?template=icon.yml"
+          >request a drawing</a
+        >
+        or
+        <a
+          href="https://github.com/marktopper/icons.dots.to/blob/main/CONTRIBUTING.md"
+          >contribute original artwork</a
+        >.
+      </p>
+    </main>
+  </body>
+</html>
