@@ -20,4 +20,4 @@ Run npm ci and npm run build. Start the local server with npm start. All archive
 
 ## Distribution
 
-The Node and MCP packages are private local builds. Publishing to registries, stores and plugin marketplaces is separate. Static assets, examples and integration archives are served directly from the site. Keep both license files with redistributions of the combined toolkit.
+The root and MCP manifests stay private. The generated library is ready for npm packaging and has no confirmed registry listing. Publishing to registries, stores and plugin marketplaces is separate. Static assets, examples and integration archives are served directly from the site. Keep both license files with redistributions of the combined toolkit.

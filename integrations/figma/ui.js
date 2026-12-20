@@ -3,9 +3,13 @@ const input = document.querySelector("input"),
   icons = __DRAWINGS__;
 input.oninput = () => {
   grid.replaceChildren();
-  for (const { id, tags, svg } of icons.filter((i) =>
-    [i.id, ...i.tags].join(" ").includes(input.value.toLowerCase()),
-  )) {
+  const results = icons.filter((i) =>
+    [i.id, ...i.tags].join(" ").includes(input.value.trim().toLowerCase()),
+  );
+  document.querySelector("p").textContent = results.length
+    ? results.length + " icons · select to insert"
+    : "No results. Try a shorter search.";
+  for (const { id, svg } of results) {
     const b = document.createElement("button");
     b.title = id;
     b.setAttribute("aria-label", id);

@@ -2,6 +2,13 @@
   "name": "marktopper/dots-icons",
   "description": "Static Dots Icons for PHP and Laravel Blade",
   "license": "MIT",
+  "type": "library",
+  "keywords": ["svg", "icons", "laravel", "blade"],
+  "homepage": "https://icons.dots.to",
+  "support": {
+    "issues": "https://github.com/marktopper/icons.dots.to/issues",
+    "source": "https://github.com/marktopper/icons.dots.to"
+  },
   "require": {
     "php": ">=8.1"
   },
