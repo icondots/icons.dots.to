@@ -13,7 +13,7 @@ import {
   search,
 } from "./render.js";
 const $ = (id) => document.getElementById(id);
-const { icons, byId, ensure: loadDrawing } = await loadExplorer();
+const { icons, byId, ensureTerms, ensure: loadDrawing } = await loadExplorer();
 
 // Module paths come only from the compiled motion table. Previews never
 // need the keyframes, but selection and direct links must await both.
@@ -284,10 +284,32 @@ const visibleTiles = new IntersectionObserver(
   },
   { rootMargin: "180px" },
 );
-function gallery() {
+let galleryVersion = 0;
+let partialSearch = false;
+async function gallery() {
   selection++;
+  const version = ++galleryVersion;
   visibleTiles.disconnect();
   press("tabs", tab);
+  const querying = !!$("query").value.trim();
+  $("search-progress").textContent = "";
+  $("partial").hidden = true;
+  const terms = querying && !partialSearch && ensureTerms();
+  if (terms) {
+    $("gallery").replaceChildren();
+    $("count").textContent = "";
+    $("summary").textContent = "";
+    $("search-progress").textContent = "Searching…";
+    $("empty").hidden = true;
+    try {
+      await terms;
+    } catch {
+      partialSearch = true;
+    }
+    if (version !== galleryVersion) return;
+    $("search-progress").textContent = "";
+  }
+  $("partial").hidden = !querying || !partialSearch;
   const list = search(
     tab === "All icons" ? icons : (tab === "Recent" ? recent : fav).map(byId),
     $("query").value,
@@ -331,6 +353,11 @@ function gallery() {
   );
 }
 $("query").oninput = gallery;
+$("retry-terms").onclick = () => {
+  partialSearch = false;
+  $("query").focus();
+  gallery();
+};
 $("filter").onclick = () => {
   $("filters").hidden = !$("filters").hidden;
   $("filter").setAttribute("aria-expanded", !$("filters").hidden);

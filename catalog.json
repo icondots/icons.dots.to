@@ -4398,5 +4398,1205 @@
   "robot-face": [
     "Expressions",
     "bot assistant smile"
+  ],
+  "align-middle": [
+    "Editing",
+    "objects center horizontal"
+  ],
+  "align-horizontal-center": [
+    "Editing",
+    "objects center vertical"
+  ],
+  "align-start": [
+    "Editing",
+    "objects left edge"
+  ],
+  "align-end": [
+    "Editing",
+    "objects right edge"
+  ],
+  "distribute-vertical": [
+    "Editing",
+    "space objects evenly"
+  ],
+  "bring-forward": [
+    "Editing",
+    "stack front layers"
+  ],
+  "send-backward": [
+    "Editing",
+    "stack back layers"
+  ],
+  "group-objects": [
+    "Editing",
+    "selection collection"
+  ],
+  "ungroup": [
+    "Editing",
+    "layers separate"
+  ],
+  "flip-horizontal": [
+    "Editing",
+    "reflect mirror"
+  ],
+  "flip-vertical": [
+    "Editing",
+    "reflect mirror"
+  ],
+  "vector-network": [
+    "Editing",
+    "nodes paths polygon"
+  ],
+  "path-union": [
+    "Editing",
+    "boolean combine shapes"
+  ],
+  "path-subtract": [
+    "Editing",
+    "boolean exclude difference"
+  ],
+  "path-intersection": [
+    "Editing",
+    "boolean overlap shapes"
+  ],
+  "path-exclusion": [
+    "Editing",
+    "boolean xor difference"
+  ],
+  "perspective-grid": [
+    "Editing",
+    "warp transform plane"
+  ],
+  "snap-grid": [
+    "Editing",
+    "magnetic alignment layout"
+  ],
+  "corner-radius": [
+    "Editing",
+    "round rectangle control"
+  ],
+  "resize-handle": [
+    "Editing",
+    "drag corner scale"
+  ],
+  "arrow-circle-right": [
+    "Navigation",
+    "next forward"
+  ],
+  "arrow-circle-left": [
+    "Navigation",
+    "previous back"
+  ],
+  "arrow-circle-up": [
+    "Navigation",
+    "top ascend"
+  ],
+  "arrow-circle-down": [
+    "Navigation",
+    "bottom descend"
+  ],
+  "arrows-sort": [
+    "Navigation",
+    "ascending descending reorder"
+  ],
+  "diagonal-expand": [
+    "Navigation",
+    "grow maximize size"
+  ],
+  "diagonal-shrink": [
+    "Navigation",
+    "reduce minimize scale"
+  ],
+  "swap-diagonal": [
+    "Navigation",
+    "replace transfer"
+  ],
+  "skip-back": [
+    "Navigation",
+    "previous section jump"
+  ],
+  "skip-forward": [
+    "Navigation",
+    "next section jump"
+  ],
+  "scroll-top": [
+    "Navigation",
+    "back beginning"
+  ],
+  "scroll-bottom": [
+    "Navigation",
+    "end page"
+  ],
+  "branch-left": [
+    "Navigation",
+    "route junction fork"
+  ],
+  "branch-right": [
+    "Navigation",
+    "route junction fork"
+  ],
+  "merge-lanes": [
+    "Navigation",
+    "traffic converge"
+  ],
+  "lane-change": [
+    "Navigation",
+    "road turn"
+  ],
+  "step-into": [
+    "Navigation",
+    "debug enter down"
+  ],
+  "step-out": [
+    "Navigation",
+    "debug exit up"
+  ],
+  "route-loop": [
+    "Navigation",
+    "detour winding road"
+  ],
+  "lane-split": [
+    "Navigation",
+    "road fork divide"
+  ],
+  "code-merge": [
+    "Development",
+    "integrate review branch"
+  ],
+  "git-rebase": [
+    "Development",
+    "history branch replay"
+  ],
+  "git-stash": [
+    "Development",
+    "changes shelf patch"
+  ],
+  "git-cherry-pick": [
+    "Development",
+    "commit select code"
+  ],
+  "code-conflict": [
+    "Development",
+    "merge resolve compare"
+  ],
+  "brackets-angle": [
+    "Development",
+    "markup html tags"
+  ],
+  "code-comment": [
+    "Development",
+    "annotations slash"
+  ],
+  "code-ellipsis": [
+    "Development",
+    "placeholder snippet omitted"
+  ],
+  "command-palette": [
+    "Development",
+    "shortcuts console"
+  ],
+  "package-open": [
+    "Development",
+    "module unbox dependency"
+  ],
+  "local-host": [
+    "Development",
+    "developer computer environment"
+  ],
+  "cloud-terminal": [
+    "Development",
+    "remote shell server"
+  ],
+  "server-rack": [
+    "Development",
+    "infrastructure hosting cluster"
+  ],
+  "api-endpoint": [
+    "Development",
+    "rest network service"
+  ],
+  "variable": [
+    "Development",
+    "placeholder algebra code"
+  ],
+  "code-blocks": [
+    "Development",
+    "build modules components"
+  ],
+  "binary-tree": [
+    "Development",
+    "hierarchy root branches"
+  ],
+  "data-object": [
+    "Development",
+    "json code syntax"
+  ],
+  "code-diff": [
+    "Development",
+    "compare versions add remove"
+  ],
+  "array-index": [
+    "Development",
+    "element access position"
+  ],
+  "greater-than": [
+    "Math",
+    "comparison inequality"
+  ],
+  "less-than": [
+    "Math",
+    "comparison inequality"
+  ],
+  "greater-equal": [
+    "Math",
+    "comparison minimum"
+  ],
+  "less-equal": [
+    "Math",
+    "comparison maximum"
+  ],
+  "approximate": [
+    "Math",
+    "similar equality rounded"
+  ],
+  "plus-circle": [
+    "Math",
+    "positive addition"
+  ],
+  "minus-circle": [
+    "Math",
+    "negative subtraction"
+  ],
+  "division-circle": [
+    "Math",
+    "quotient ratio"
+  ],
+  "factorial": [
+    "Math",
+    "combinatorics product"
+  ],
+  "absolute-value": [
+    "Math",
+    "magnitude bars"
+  ],
+  "function-graph": [
+    "Math",
+    "quadratic parabola axes"
+  ],
+  "coordinate-plane": [
+    "Math",
+    "axes cartesian origin"
+  ],
+  "circle-radius": [
+    "Math",
+    "geometry distance"
+  ],
+  "diameter": [
+    "Math",
+    "geometry measurement"
+  ],
+  "right-angle": [
+    "Math",
+    "geometry degrees"
+  ],
+  "fraction": [
+    "Math",
+    "numerator denominator ratio"
+  ],
+  "times-circle": [
+    "Math",
+    "multiply arithmetic"
+  ],
+  "cube-root": [
+    "Math",
+    "radical arithmetic"
+  ],
+  "summation-series": [
+    "Math",
+    "terms sequence math"
+  ],
+  "modulo": [
+    "Math",
+    "congruent modular arithmetic"
+  ],
+  "text-cursor": [
+    "Typography",
+    "caret insert editing"
+  ],
+  "text-uppercase": [
+    "Typography",
+    "capitalization font"
+  ],
+  "text-lowercase": [
+    "Typography",
+    "font letters"
+  ],
+  "small-caps": [
+    "Typography",
+    "font capitalization"
+  ],
+  "indent-list": [
+    "Typography",
+    "nested hierarchy text"
+  ],
+  "tasks-complete": [
+    "Typography",
+    "checklist tasks done"
+  ],
+  "list-nested": [
+    "Typography",
+    "outline submenu"
+  ],
+  "list-collapse": [
+    "Typography",
+    "compact fold"
+  ],
+  "section-mark": [
+    "Typography",
+    "legal paragraph statute"
+  ],
+  "ampersand": [
+    "Typography",
+    "and typography conjunction"
+  ],
+  "ellipsis-vertical": [
+    "Typography",
+    "more options menu"
+  ],
+  "asterisk": [
+    "Typography",
+    "required footnote star"
+  ],
+  "text-direction-left": [
+    "Typography",
+    "language rtl writing"
+  ],
+  "text-direction-right": [
+    "Typography",
+    "language ltr writing"
+  ],
+  "text-columns": [
+    "Typography",
+    "newspaper typesetting"
+  ],
+  "text-highlight": [
+    "Typography",
+    "marker formatting"
+  ],
+  "font-width": [
+    "Typography",
+    "typography stretch"
+  ],
+  "font-height": [
+    "Typography",
+    "typography scale"
+  ],
+  "ligature": [
+    "Typography",
+    "combined type font"
+  ],
+  "hide-formatting": [
+    "Typography",
+    "pilcrow formatting"
+  ],
+  "phone-incoming": [
+    "Communication",
+    "call receive answer"
+  ],
+  "phone-outgoing": [
+    "Communication",
+    "dial call send"
+  ],
+  "phone-missed": [
+    "Communication",
+    "unanswered call"
+  ],
+  "phone-end": [
+    "Communication",
+    "hang up disconnect"
+  ],
+  "call-center": [
+    "Communication",
+    "agent support helpdesk"
+  ],
+  "walkie-talkie": [
+    "Communication",
+    "radio talk handheld"
+  ],
+  "teleprinter": [
+    "Communication",
+    "fax machine wire"
+  ],
+  "mailbox-open": [
+    "Communication",
+    "post letters message"
+  ],
+  "conversation": [
+    "Communication",
+    "discussion replies messages"
+  ],
+  "chat-quote": [
+    "Communication",
+    "testimonial speech"
+  ],
+  "speech-bubble": [
+    "Communication",
+    "round comment conversation"
+  ],
+  "inbox-stack": [
+    "Communication",
+    "messages queues tray"
+  ],
+  "broadcast-tower": [
+    "Communication",
+    "wireless signal transmission"
+  ],
+  "postal-stamp": [
+    "Communication",
+    "mail letter postage"
+  ],
+  "reply-all": [
+    "Communication",
+    "messages email group"
+  ],
+  "open-captions": [
+    "Accessibility",
+    "subtitles text"
+  ],
+  "audio-description": [
+    "Accessibility",
+    "accessible narration"
+  ],
+  "low-vision": [
+    "Accessibility",
+    "sight partial blind"
+  ],
+  "high-contrast": [
+    "Accessibility",
+    "mode visibility dark"
+  ],
+  "socket-wrench": [
+    "Tools",
+    "mechanic ratchet tool"
+  ],
+  "adjustable-wrench": [
+    "Tools",
+    "spanner repair"
+  ],
+  "mallet": [
+    "Tools",
+    "rubber hammer craft"
+  ],
+  "chisel": [
+    "Tools",
+    "carving wood blade"
+  ],
+  "utility-knife": [
+    "Tools",
+    "cutter retract blade"
+  ],
+  "spirit-level": [
+    "Tools",
+    "balance straight carpenter"
+  ],
+  "clamp": [
+    "Tools",
+    "woodworking hold vice"
+  ],
+  "screw": [
+    "Tools",
+    "thread fastener hardware"
+  ],
+  "hex-nut": [
+    "Tools",
+    "fastener bolt hardware"
+  ],
+  "nail": [
+    "Tools",
+    "construction fastener hammer"
+  ],
+  "sandpaper": [
+    "Tools",
+    "rough polish wood"
+  ],
+  "workbench": [
+    "Tools",
+    "carpenter table repair"
+  ],
+  "saw-blade": [
+    "Tools",
+    "circular cutter tool"
+  ],
+  "paint-tray": [
+    "Tools",
+    "decorator roller house"
+  ],
+  "hand-saw": [
+    "Tools",
+    "carpentry wood cutter"
+  ],
+  "wheel": [
+    "Tools",
+    "mechanical axle rim"
+  ],
+  "tool-belt": [
+    "Tools",
+    "repair construction pockets"
+  ],
+  "extension-cord": [
+    "Tools",
+    "socket power strip"
+  ],
+  "work-glove": [
+    "Tools",
+    "protection safety hand"
+  ],
+  "folding-rule": [
+    "Tools",
+    "ruler carpenter measure"
+  ],
+  "braille-display": [
+    "Accessibility",
+    "dots tactile keyboard"
+  ],
+  "airport": [
+    "Places",
+    "terminal flight travel"
+  ],
+  "station": [
+    "Places",
+    "railway terminal tracks"
+  ],
+  "harbor": [
+    "Places",
+    "port shipping cranes"
+  ],
+  "parking-meter": [
+    "Places",
+    "street payment vehicle"
+  ],
+  "charging-parking": [
+    "Places",
+    "electric vehicle garage"
+  ],
+  "toll-booth": [
+    "Places",
+    "ticket road vehicle"
+  ],
+  "metro-entrance": [
+    "Places",
+    "underground subway transit"
+  ],
+  "taxi-stand": [
+    "Places",
+    "transport cab stop"
+  ],
+  "bike-rack": [
+    "Places",
+    "cycle parking street"
+  ],
+  "library-building": [
+    "Places",
+    "books public reading"
+  ],
+  "pharmacy": [
+    "Places",
+    "medicine drugstore health"
+  ],
+  "fire-station": [
+    "Places",
+    "emergency brigade garage"
+  ],
+  "police-station": [
+    "Places",
+    "law badge public"
+  ],
+  "post-office": [
+    "Places",
+    "mail postal service"
+  ],
+  "mosque": [
+    "Places",
+    "dome worship religion"
+  ],
+  "temple": [
+    "Places",
+    "pagoda shrine landmark"
+  ],
+  "wind-tower": [
+    "Places",
+    "observation landmark skyline"
+  ],
+  "ruins": [
+    "Places",
+    "ancient landmark heritage"
+  ],
+  "cityscape": [
+    "Places",
+    "urban skyline buildings"
+  ],
+  "fuel-depot": [
+    "Places",
+    "petrol storage tank"
+  ],
+  "price-label": [
+    "Commerce",
+    "shopping cost tag"
+  ],
+  "price-tags": [
+    "Commerce",
+    "shopping collection offers"
+  ],
+  "shopping-bag": [
+    "Commerce",
+    "paper purchases retail"
+  ],
+  "checkout-counter": [
+    "Commerce",
+    "payment store register"
+  ],
+  "shop-window": [
+    "Commerce",
+    "display retail boutique"
+  ],
+  "shopping-trolley": [
+    "Commerce",
+    "supermarket cart purchases"
+  ],
+  "delivery-box": [
+    "Commerce",
+    "parcel shipping taped"
+  ],
+  "shipping-label": [
+    "Commerce",
+    "address parcel mail"
+  ],
+  "pallet": [
+    "Commerce",
+    "crates freight delivery"
+  ],
+  "freight-container": [
+    "Commerce",
+    "cargo shipping logistics"
+  ],
+  "cargo-ship": [
+    "Commerce",
+    "sea freight logistics"
+  ],
+  "shipment-scale": [
+    "Commerce",
+    "parcel weight measurement"
+  ],
+  "parcel-tape": [
+    "Commerce",
+    "packaging roll shipping"
+  ],
+  "invoice-stack": [
+    "Commerce",
+    "billing statements files"
+  ],
+  "payment-terminal": [
+    "Commerce",
+    "card reader tap"
+  ],
+  "bank-transfer": [
+    "Commerce",
+    "money transaction"
+  ],
+  "piggy-coin": [
+    "Commerce",
+    "savings money deposit"
+  ],
+  "coin-stack": [
+    "Commerce",
+    "finance savings pile"
+  ],
+  "wallet-cards": [
+    "Commerce",
+    "payment credit debit"
+  ],
+  "escrow": [
+    "Commerce",
+    "secure payment funds"
+  ],
+  "cutlery": [
+    "Kitchen",
+    "knife fork meal"
+  ],
+  "chopping-board": [
+    "Kitchen",
+    "cutting kitchen prep"
+  ],
+  "chefs-knife": [
+    "Kitchen",
+    "blade cooking kitchen"
+  ],
+  "whisk": [
+    "Kitchen",
+    "baking wire mix"
+  ],
+  "spatula": [
+    "Kitchen",
+    "cook kitchen flip"
+  ],
+  "ladle": [
+    "Kitchen",
+    "spoon kitchen serving"
+  ],
+  "rolling-pin": [
+    "Kitchen",
+    "dough bakery"
+  ],
+  "cheese-grater": [
+    "Kitchen",
+    "kitchen shred tool"
+  ],
+  "colander": [
+    "Kitchen",
+    "drain strainer kitchen"
+  ],
+  "measuring-jug": [
+    "Kitchen",
+    "volume liquid kitchen"
+  ],
+  "salt-shaker": [
+    "Kitchen",
+    "spice seasoning kitchen"
+  ],
+  "pepper-mill": [
+    "Kitchen",
+    "seasoning grinder spice"
+  ],
+  "oven-mitt": [
+    "Kitchen",
+    "kitchen baking protection"
+  ],
+  "espresso-maker": [
+    "Kitchen",
+    "coffee machine cafe"
+  ],
+  "stove": [
+    "Kitchen",
+    "burners hob cooking"
+  ],
+  "juicer": [
+    "Kitchen",
+    "citrus press kitchen"
+  ],
+  "wine-opener": [
+    "Kitchen",
+    "corkscrew bottle tool"
+  ],
+  "sauce-bottle": [
+    "Kitchen",
+    "condiment ketchup food"
+  ],
+  "rice-cooker": [
+    "Kitchen",
+    "electric steamer appliance"
+  ],
+  "kitchen-scale": [
+    "Kitchen",
+    "ingredients balance baking"
+  ],
+  "cursor-click": [
+    "Actions",
+    "pointer select mouse"
+  ],
+  "swipe-left": [
+    "Actions",
+    "gesture touch drag"
+  ],
+  "swipe-right": [
+    "Actions",
+    "gesture touch drag"
+  ],
+  "touchpad-scroll": [
+    "Actions",
+    "gesture mouse input"
+  ],
+  "zoom-gesture": [
+    "Actions",
+    "pinch spread touch"
+  ],
+  "lasso-select": [
+    "Actions",
+    "dotted marquee cursor"
+  ],
+  "drag-handle": [
+    "Actions",
+    "grab move panel"
+  ],
+  "pull-refresh": [
+    "Actions",
+    "reload gesture update"
+  ],
+  "press-hold": [
+    "Actions",
+    "long gesture tap"
+  ],
+  "drag-drop": [
+    "Actions",
+    "move place object"
+  ],
+  "hour-hand": [
+    "Time",
+    "analog clock dial"
+  ],
+  "alarm-bell": [
+    "Time",
+    "reminder ringing"
+  ],
+  "calendar-month": [
+    "Time",
+    "dates schedule planner"
+  ],
+  "calendar-clock": [
+    "Time",
+    "agenda appointment date"
+  ],
+  "calendar-days": [
+    "Time",
+    "planner event date"
+  ],
+  "date-range": [
+    "Time",
+    "planning start end"
+  ],
+  "countdown-dial": [
+    "Time",
+    "timer duration"
+  ],
+  "night-shift": [
+    "Time",
+    "moon clock sleep"
+  ],
+  "sand-timer": [
+    "Time",
+    "hours waiting"
+  ],
+  "time-window": [
+    "Time",
+    "duration interval"
+  ],
+  "snowflake": [
+    "Weather",
+    "winter ice crystal"
+  ],
+  "drizzle": [
+    "Weather",
+    "light shower weather"
+  ],
+  "sleet": [
+    "Weather",
+    "rain snow precipitation"
+  ],
+  "mist": [
+    "Weather",
+    "haze fog visibility"
+  ],
+  "heat-wave": [
+    "Weather",
+    "summer temperature"
+  ],
+  "wind-direction": [
+    "Weather",
+    "weather forecast"
+  ],
+  "rainbow-cloud": [
+    "Weather",
+    "weather spring"
+  ],
+  "solar-eclipse": [
+    "Weather",
+    "moon sun shadow"
+  ],
+  "ice-pellets": [
+    "Weather",
+    "hail storm"
+  ],
+  "humidity-meter": [
+    "Weather",
+    "weather moisture gauge"
+  ],
+  "hummingbird": [
+    "Nature",
+    "nectar wings bird"
+  ],
+  "woodpecker": [
+    "Nature",
+    "forest bird"
+  ],
+  "moth": [
+    "Nature",
+    "nocturnal wings insect"
+  ],
+  "jaguar": [
+    "Nature",
+    "wild feline big cat"
+  ],
+  "walrus": [
+    "Nature",
+    "arctic mammal tusks"
+  ],
+  "raccoon": [
+    "Nature",
+    "masked woodland mammal"
+  ],
+  "swan": [
+    "Nature",
+    "water bird lake"
+  ],
+  "ant": [
+    "Nature",
+    "worker insect colony"
+  ],
+  "firefly": [
+    "Nature",
+    "glowing insect bug"
+  ],
+  "whale-tail": [
+    "Nature",
+    "ocean fluke diving"
+  ],
+  "violin": [
+    "Music",
+    "classical strings instrument"
+  ],
+  "accordion": [
+    "Music",
+    "bellows folk music"
+  ],
+  "saxophone": [
+    "Music",
+    "jazz brass horn"
+  ],
+  "triangle-instrument": [
+    "Music",
+    "percussion metal ring"
+  ],
+  "tambourine": [
+    "Music",
+    "percussion jingles music"
+  ],
+  "cymbals": [
+    "Music",
+    "percussion drums band"
+  ],
+  "flute": [
+    "Music",
+    "instrument woodwind melody"
+  ],
+  "trombone": [
+    "Music",
+    "brass slide instrument"
+  ],
+  "vinyl-player": [
+    "Music",
+    "turntable record deck"
+  ],
+  "chord-chart": [
+    "Music",
+    "guitar strings fretboard"
+  ],
+  "mechanical-keycap": [
+    "Technology",
+    "keyboard key tactile"
+  ],
+  "trackball": [
+    "Technology",
+    "mouse input cursor"
+  ],
+  "mouse-wheel": [
+    "Technology",
+    "scroll device computer"
+  ],
+  "charging-case": [
+    "Technology",
+    "earphones audio wireless"
+  ],
+  "head-mounted-display": [
+    "Technology",
+    "headset goggles augmented"
+  ],
+  "game-cartridge": [
+    "Technology",
+    "retro console game"
+  ],
+  "controller-pad": [
+    "Technology",
+    "direction dpad game"
+  ],
+  "usb-hub": [
+    "Technology",
+    "ports splitter hardware"
+  ],
+  "desktop-tower": [
+    "Technology",
+    "computer hardware case"
+  ],
+  "micro-sd": [
+    "Technology",
+    "storage memory card"
+  ],
+  "staple-remover": [
+    "Objects",
+    "office pliers tool"
+  ],
+  "hourly-planner": [
+    "Objects",
+    "agenda day notebook"
+  ],
+  "flashlight": [
+    "Objects",
+    "torch lamp portable"
+  ],
+  "leaf-blower": [
+    "Objects",
+    "garden power tool"
+  ],
+  "flash-drive-stick": [
+    "Objects",
+    "memory usb device"
+  ],
+  "wind-up-key": [
+    "Objects",
+    "spring toy clockwork"
+  ],
+  "fire-extinguisher": [
+    "Objects",
+    "safety emergency protection"
+  ],
+  "vacuum-flask": [
+    "Objects",
+    "drink thermos lid"
+  ],
+  "bellows-tool": [
+    "Objects",
+    "fireplace air pump"
+  ],
+  "service-bell": [
+    "Objects",
+    "service hotel reception"
+  ],
+  "analytics-bars": [
+    "Data",
+    "metrics performance report"
+  ],
+  "spline-chart": [
+    "Data",
+    "trend curve graph"
+  ],
+  "candles-finance": [
+    "Data",
+    "stock chart market"
+  ],
+  "pie-slice": [
+    "Data",
+    "portion graph fraction"
+  ],
+  "radial-gauge": [
+    "Data",
+    "dashboard meter dial"
+  ],
+  "timeline-events": [
+    "Data",
+    "milestone project roadmap"
+  ],
+  "matrix-grid": [
+    "Data",
+    "data rows columns"
+  ],
+  "bubble-chart": [
+    "Data",
+    "scatter graph area"
+  ],
+  "org-chart": [
+    "Data",
+    "tree hierarchy roles"
+  ],
+  "data-stream": [
+    "Data",
+    "pipeline connection flow"
+  ],
+  "garden-fork": [
+    "Garden",
+    "spade tool tines"
+  ],
+  "flower-bud": [
+    "Garden",
+    "spring garden stem"
+  ],
+  "seed-packet": [
+    "Garden",
+    "planting garden seeds"
+  ],
+  "garden-arch": [
+    "Garden",
+    "climbing plants trellis"
+  ],
+  "fern": [
+    "Garden",
+    "botanical leaf frond"
+  ],
+  "mower": [
+    "Garden",
+    "lawn garden machine"
+  ],
+  "garden-swing": [
+    "Garden",
+    "seat playground ropes"
+  ],
+  "topiary": [
+    "Garden",
+    "shrub hedge plant"
+  ],
+  "watering-wand": [
+    "Garden",
+    "garden nozzle sprinkler"
+  ],
+  "orchard": [
+    "Garden",
+    "tree fruit apple"
+  ],
+  "moon-phase": [
+    "Space",
+    "astronomy waxing cycle"
+  ],
+  "constellation-bear": [
+    "Space",
+    "dipper stars astronomy"
+  ],
+  "space-capsule": [
+    "Space",
+    "astronaut return reentry"
+  ],
+  "orbit-path": [
+    "Space",
+    "planet motion elliptical"
+  ],
+  "galaxy": [
+    "Space",
+    "spiral stars space"
+  ],
+  "ringed-world": [
+    "Space",
+    "planet gas giant"
+  ],
+  "space-probe": [
+    "Space",
+    "spacecraft exploration"
+  ],
+  "lunar-lander": [
+    "Space",
+    "moon ship landing"
+  ],
+  "shooting-star": [
+    "Space",
+    "wishes sky meteor"
+  ],
+  "space-telescope": [
+    "Space",
+    "astronomy lens universe"
   ]
 }

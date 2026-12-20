@@ -73,10 +73,13 @@ const initial = 128,
   sheetSize = 64;
 const preview = drawings.slice(0, initial);
 const sheets = [];
+const terms = {};
 for (let offset = initial; offset < drawings.length; offset += sheetSize) {
   const batch = drawings.slice(offset, offset + sheetSize);
   const data = JSON.stringify(
-    Object.fromEntries(batch.map(([id, , , art]) => [id, art])),
+    Object.fromEntries(
+      batch.map(([id, , words, art]) => [id, { ...art, words }]),
+    ),
   );
   const file =
     "drawing-" +
@@ -90,12 +93,25 @@ for (let offset = initial; offset < drawings.length; offset += sheetSize) {
       2 * Number(!!art.etch) +
       4 * Number(layered(art, { size: 24 })) +
       8 * Number(layered(art, { size: 12 }));
-    preview.push([id, category, tags, { sheet, flags }]);
+    terms[id] = tags;
+    preview.push([id, category, "", { sheet, flags }]);
   }
 }
+// Searching needs all synonyms. Opening a single drawing only needs its own sheet.
+const tags = JSON.stringify(terms);
+const synonyms =
+  "synonyms-" +
+  createHash("sha256").update(tags).digest("hex").slice(0, 16) +
+  ".json";
+write(web + synonyms, tags);
 write(
   web + "explorer.json",
-  JSON.stringify({ drawings: preview, actions: compact.actions, sheets }),
+  JSON.stringify({
+    drawings: preview,
+    actions: compact.actions,
+    sheets,
+    synonyms,
+  }),
 );
 write(web + "icons.json", JSON.stringify(icons));
 

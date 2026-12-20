@@ -21,6 +21,18 @@ test("optical layer capability follows selection fallback", () => {
   assert.equal(layered(loader, { detail: "Detailed", size: 12 }), false);
   assert.equal(layered(loader, { detail: "Standard", size: 12 }), true);
 });
+test("swipe gestures retain their direction arrow in Micro", () => {
+  for (const id of ["swipe-left", "swipe-right"]) {
+    const gesture = all.find((i) => i.id === id);
+    assert(gesture.body);
+    for (const size of [12, 16])
+      for (const family of ["Line", "Duet", "Ink"]) {
+        const output = svg(gesture, { size, family, motion: local[id][0] });
+        assert(output.includes(gesture.body));
+        assert(output.includes(gesture.line));
+      }
+  }
+});
 test("canonical source grammar", () => {
   const src = read("artwork/heart.svg");
   const compound = read("artwork/crystal.svg");
@@ -85,12 +97,12 @@ test("compact catalog and original source counts", () => {
   const compact = JSON.parse(read("dist/site/catalog.json"));
   assert.deepEqual(expandCatalog(compact), all);
   const originals = all.filter((i) => !i.action);
-  assert(originals.length >= 1100);
+  assert(originals.length >= 1400);
   const names = new Set(
     originals.flatMap((i) => families.flatMap((f) => motions(i, f))),
   );
   names.delete("Still");
-  assert(names.size >= 550);
+  assert(names.size >= 650);
   const byId = new Map(originals.map((i) => [i.id, i]));
   for (const row of all.filter((i) => i.action)) {
     assert(byId.has(row.base));
@@ -124,6 +136,40 @@ test("deferred sheets preserve every drawing, action, detail and color filter", 
   await Promise.all(icons.map(ensure));
   assert.equal(seen.size, index.sheets.length);
   assert.deepEqual(icons, all);
+});
+test("search loads all synonyms once and recovers from incomplete metadata", async () => {
+  const index = JSON.parse(read("dist/site/explorer.json"));
+  const file = "/" + index.synonyms;
+  const terms = JSON.parse(read("dist/site" + file));
+  let attempts = 0;
+  const { icons, byId, ensureTerms, ensure } = explorer(index, async (path) => {
+    if (path !== file)
+      return {
+        ok: true,
+        json: async () => JSON.parse(read("dist/site" + path)),
+      };
+    attempts++;
+    return {
+      ok: true,
+      json: async () => (attempts === 1 ? { ...terms, koala: "" } : terms),
+    };
+  });
+  assert.equal(attempts, 0);
+  assert.deepEqual(byId("koala").tags, []);
+  await assert.rejects(ensureTerms(), /Incomplete/);
+  assert.deepEqual(byId("washing-machine").tags, []);
+  await ensure(byId("koala"));
+  assert(byId("koala").tags.includes("eucalyptus"));
+  const first = ensureTerms();
+  assert.equal(first, ensureTerms());
+  await first;
+  assert.equal(ensureTerms(), undefined);
+  assert.equal(attempts, 2);
+  for (const [k, i] of icons.entries()) {
+    assert.equal(i.keywords, all[k].keywords);
+    assert.deepEqual(i.tags, all[k].tags);
+  }
+  assert.equal(search(icons, "eucalyptus")[0].id, "koala");
 });
 test("deferred effects match all canonical keyframes and pivots", async () => {
   const bundle = read("dist/site/app.js");

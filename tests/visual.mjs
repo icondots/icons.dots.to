@@ -77,6 +77,77 @@ try {
     "/explorer.json",
     "/style.css",
   ]);
+  const searchPage = await ctx.newPage();
+  searchPage.setDefaultTimeout(7500);
+  let queries = 0,
+    releaseTerms;
+  const pendingTerms = new Promise((resolve) => {
+    releaseTerms = resolve;
+  });
+  await searchPage.route("**/synonyms-*.json", async (route) => {
+    queries++;
+    if (queries === 1)
+      return route.fulfill({ status: 503, body: "Unavailable" });
+    await pendingTerms;
+    await route.continue();
+  });
+  await searchPage.goto(host + "/?icon=koala");
+  await searchPage.waitForFunction(() =>
+    document.querySelector("#meta").textContent.includes("eucalyptus"),
+  );
+  assert.equal(queries, 0);
+  await searchPage.fill("#query", "photovoltaic");
+  await searchPage.waitForSelector("#retry-terms");
+  await searchPage.fill("#query", "solar-panel");
+  await searchPage.locator(".tile").first().waitFor();
+  assert.equal(queries, 1);
+  assert.equal(
+    await searchPage.locator(".tile span").first().textContent(),
+    "Solar panel",
+  );
+  await searchPage.setViewportSize({ width: 900, height: 800 });
+  await searchPage.click("#retry-terms");
+  await searchPage.getByText("Searching…").waitFor();
+  await searchPage.fill("#query", "eucalyptus");
+  await searchPage.fill("#query", "photovoltaic");
+  releaseTerms();
+  await searchPage
+    .getByRole("button", { name: "Solar panel", exact: true })
+    .waitFor();
+  assert.equal(await searchPage.locator(".tile").count(), 1);
+  assert.equal(await searchPage.isVisible("#partial"), false);
+  await searchPage.fill("#query", "eucalyptus");
+  await searchPage
+    .locator("#gallery")
+    .getByRole("button", { name: "Koala", exact: true })
+    .waitFor();
+  assert.equal(queries, 2);
+  await searchPage.close();
+  const slow = await ctx.newPage();
+  await slow.setViewportSize({ width: 390, height: 820 });
+  slow.setDefaultTimeout(9000);
+  let held;
+  await slow.route("**/synonyms-*.json", (route) => {
+    held = route;
+  });
+  await slow.goto(host);
+  assert.equal(await slow.evaluate(() => window.innerWidth), 390);
+  await slow.waitForSelector(".tile");
+  await slow.fill("#query", "snowflake");
+  await slow.getByText("Searching…").waitFor();
+  await slow.waitForSelector("#retry-terms");
+  assert.equal(
+    await slow.locator(".tile span").first().textContent(),
+    "Snowflake",
+  );
+  await slow.fill("#query", "solar-panel");
+  await held.continue();
+  assert.equal(
+    await slow.locator(".tile span").first().textContent(),
+    "Solar panel",
+  );
+  assert.equal(await slow.isVisible("#search-progress"), false);
+  await slow.close();
   const motionsPage = await ctx.newPage();
   motionsPage.setDefaultTimeout(7500);
   let downloads = 0;
@@ -395,6 +466,40 @@ try {
       }
     }
     const { local } = await import("/motion.js");
+    // A transform can change while a symmetric icon looks stationary.
+    // Compare the rendered stroke at Micro sizes before and during rotation.
+    for (const id of ["vinyl-player", "desktop-tower"]) {
+      const i = icons.find((icon) => icon.id === id);
+      for (const size of [12, 16]) {
+        const holder = document.createElement("div");
+        holder.innerHTML = svg(i, { size, motion: local[id][0] });
+        document.body.append(holder);
+        const piece = holder.querySelector(".piece-mark");
+        const [animation] = piece.getAnimations();
+        animation.pause();
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = size;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.lineWidth = parseFloat(getComputedStyle(piece).strokeWidth);
+        ctx.lineCap = ctx.lineJoin = "round";
+        function snapshot(f) {
+          animation.currentTime = f * animation.effect.getTiming().duration;
+          ctx.resetTransform();
+          ctx.clearRect(0, 0, size, size);
+          ctx.setTransform(piece.getCTM());
+          ctx.stroke(new Path2D(piece.getAttribute("d")));
+          return ctx.getImageData(0, 0, size, size).data;
+        }
+        const start = snapshot(0),
+          peak = snapshot(animation.effect.getKeyframes()[1].computedOffset);
+        const changed = start.reduce(
+          (sum, v, index) => sum + Math.abs(v - peak[index]),
+          0,
+        );
+        if (changed < 255) failures.push(id + " stationary at " + size + "px");
+        holder.remove();
+      }
+    }
     for (const i of icons.filter((i) => local[i.id]?.[3])) {
       const [motion, part] = local[i.id];
       const holder = document.createElement("div");
