@@ -1,0 +1,101 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+const json = (path) => JSON.parse(readFileSync(path));
+test("release manifests keep publication scoped to the library", () => {
+  const root = json("package.json");
+  const pkg = json("dist/library/package.json");
+  assert(root.private && json("dist/mcp/package.json").private);
+  assert(!pkg.private);
+  assert.equal(pkg.publishConfig.access, "public");
+  assert.equal(pkg.name, "dots-to-icons");
+  assert.equal(pkg.version, root.version);
+  assert.equal(json("dist/vscode/package.json").version, root.version);
+  for (const folder of ["library", "php", "vscode", "figma"]) {
+    for (const file of ["README.md", "LICENSE", "LICENSE-ARTWORK", "NOTICE.md"])
+      assert(readFileSync("dist/" + folder + "/" + file).length > 100);
+  }
+});
+test("Figma package inserts only known vectors and handles import failures", () => {
+  const manifest = json("dist/figma/manifest.json");
+  assert.equal(manifest.documentAccess, "dynamic-page");
+  assert.deepEqual(manifest.networkAccess.allowedDomains, ["none"]);
+  const messages = [];
+  const figma = {
+    showUI() {},
+    ui: {},
+    viewport: { center: { x: 50, y: 80 } },
+    currentPage: { selection: [] },
+    notify: (m) => messages.push(m),
+    createNodeFromSvg: (svg) => {
+      assert.match(svg, /^<svg/);
+      assert(!svg.includes("currentColor"));
+      return { width: 24, height: 24 };
+    },
+  };
+  runInNewContext(readFileSync("dist/figma/code.js", "utf8"), {
+    figma,
+    __html__: "",
+  });
+  figma.ui.onmessage("unknown-icon");
+  assert.equal(messages.length, 0);
+  figma.ui.onmessage("search");
+  const [node] = figma.currentPage.selection;
+  assert.equal(node.name, "Dots / search");
+  assert.equal(node.x, 38);
+  assert.equal(node.y, 68);
+  figma.createNodeFromSvg = () => {
+    throw Error("import");
+  };
+  figma.ui.onmessage("bell");
+  assert.match(messages.at(-1), /Could not import/);
+  assert.equal(figma.currentPage.selection[0], node);
+});
+test("VS Code ignores stale selections", async () => {
+  const selection = { isEqual: (s) => s === selection };
+  let edits = 0,
+    command;
+  const activeTextEditor = {
+    document: { version: 1 },
+    selection,
+    edit: async (f) => {
+      f({
+        replace(s, svg) {
+          assert.equal(s, selection);
+          assert.match(svg, /^<svg/);
+          edits++;
+        },
+      });
+      return true;
+    },
+  };
+  const window = {
+    activeTextEditor,
+    showInformationMessage() {},
+    showQuickPick: async (rows) => rows[0],
+  };
+  const vscode = {
+    window,
+    commands: {
+      registerCommand: (name, fn) => {
+        assert.equal(name, "dots.insert");
+        command = fn;
+      },
+    },
+  };
+  const context = {
+    exports: {},
+    require: (n) => (n === "vscode" ? vscode : json("dist/vscode/icons.json")),
+  };
+  runInNewContext(readFileSync("dist/vscode/extension.cjs", "utf8"), context);
+  context.exports.activate({ subscriptions: [] });
+  await command();
+  assert.equal(edits, 1);
+  window.showQuickPick = async (rows) => {
+    activeTextEditor.document.version++;
+    return rows[0];
+  };
+  await command();
+  assert.equal(edits, 1);
+});

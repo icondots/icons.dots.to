@@ -80,7 +80,28 @@ write(
     {
       name: "dots-to-icons",
       version: json("package.json").version,
-      private: true,
+      description:
+        "Original SVG icons with optional motion, React and Vue components, CSS masks and a CLI",
+      homepage: "https://icons.dots.to",
+      author: "Mark Topper Diderichsen",
+      repository: {
+        type: "git",
+        url: "git+https://github.com/marktopper/icons.dots.to.git",
+      },
+      bugs: { url: "https://github.com/marktopper/icons.dots.to/issues" },
+      keywords: [
+        "icons",
+        "svg",
+        "animation",
+        "typescript",
+        "react",
+        "vue",
+        "sprite",
+      ],
+      publishConfig: {
+        access: "public",
+        registry: "https://registry.npmjs.org/",
+      },
       type: "module",
       license: json("package.json").license,
       bin: { "dots-icons": "./cli.mjs" },
@@ -197,7 +218,8 @@ for (const [font, out] of [
   copy(dir + "LICENSE", web + out + ".txt");
   copy(dir + "files/" + out + ".woff2", web + out + ".woff2");
 }
-for (const file of ["README.md", "NOTICE.md", "LICENSE", "LICENSE-ARTWORK"])
+copy("integrations/npm.md", pkg + "README.md");
+for (const file of ["NOTICE.md", "LICENSE", "LICENSE-ARTWORK"])
   copy(file, pkg + file);
 write(
   web + "mask.css",

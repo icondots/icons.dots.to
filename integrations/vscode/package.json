@@ -5,6 +5,35 @@
   "description": "Search and insert a Dots SVG",
   "version": "0.2.0",
   "license": "MIT",
+  "homepage": "https://icons.dots.to",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marktopper/icons.dots.to.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marktopper/icons.dots.to/issues"
+  },
+  "icon": "icon.png",
+  "files": [
+    "extension.cjs",
+    "icon.png",
+    "icons.json",
+    "LICENSE",
+    "LICENSE-ARTWORK",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "svg",
+    "icons",
+    "dots",
+    "html",
+    "blade"
+  ],
   "engines": {
     "vscode": "^1.90.0"
   },
