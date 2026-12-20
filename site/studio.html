@@ -158,6 +158,38 @@
                 id="importKit"
                 accept=".json"
             /></label>
+            <fieldset id="teamPanel">
+              <legend>Team collections</legend>
+              <p>
+                Connect an empty or existing Dots folder on a shared drive.
+                Everyone with folder access can see its kits and revision
+                history. Studio checks for updates every six seconds while Kits
+                is visible.
+              </p>
+              <button id="teamConnect">Connect a shared folder</button>
+              <div id="teamArea" hidden>
+                <strong id="teamFolder"></strong>
+                <div class="row">
+                  <button id="teamRefresh">Refresh</button
+                  ><button id="teamLeave">Disconnect</button>
+                </div>
+                <button id="teamShare">Share a copy of the local kit</button>
+                <div id="teamView" hidden>
+                  <label
+                    >Team kit and revision<select id="teamChoose"></select
+                  ></label>
+                  <div class="row">
+                    <button class="primary" id="teamAdd">
+                      Add drawing to team kit
+                    </button>
+                    <button id="teamCopy">Copy to local kits</button>
+                    <button id="teamUse" hidden>Keep this version</button>
+                  </div>
+                  <div id="teamMembers"></div>
+                </div>
+              </div>
+              <p id="teamStatus" role="status"></p>
+            </fieldset>
           </div>
           <div id="Match" hidden>
             <h2>Find a similar silhouette</h2>

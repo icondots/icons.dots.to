@@ -237,19 +237,19 @@
   font-size: 12px;
 }
 #stack .row,
-#members .row {
+:is(#members, #teamMembers) .row {
   padding-block: 6px;
   border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
   margin: 0 0 10px !important;
 }
 #stack button,
-#members button {
+:is(#members, #teamMembers) button {
   padding: 6px 8px;
   border-radius: 8px;
 }
 #stack button:first-child,
-#members button:first-child {
+:is(#members, #teamMembers) button:first-child {
   margin-right: auto;
 }
 #sketch {
@@ -362,4 +362,34 @@
   .work small {
     display: none;
   }
+}
+#teamPanel {
+  min-width: 0;
+  margin: 24px 0 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+#teamPanel legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+#teamPanel p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+#teamPanel #teamStatus:not(:empty) {
+  margin: 14px 0 0;
+}
+#teamArea .row {
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+#teamView label {
+  display: block;
+  margin-top: 14px;
+}
+#teamChoose {
+  max-width: 100%;
 }
