@@ -73,7 +73,12 @@ test("VS Code ignores stale selections", async () => {
   const window = {
     activeTextEditor,
     showInformationMessage() {},
-    showQuickPick: async (rows) => rows[0],
+    showQuickPick: async (rows, settings) => {
+      const row = rows.find((i) => i.label === "screen-reader");
+      assert(settings.matchOnDescription);
+      assert.match(row.description, /screen reader/);
+      return row;
+    },
   };
   const vscode = {
     window,

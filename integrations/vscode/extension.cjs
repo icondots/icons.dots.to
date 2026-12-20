@@ -15,7 +15,10 @@ exports.activate = (context) => {
       const item = await vscode.window.showQuickPick(
         drawings.map(({ id, tags }) => ({
           label: id,
-          description: tags.join(" "),
+          description: (id.includes("-")
+            ? [id.replaceAll("-", " "), ...tags]
+            : tags
+          ).join(" "),
         })),
         {
           matchOnDescription: true,

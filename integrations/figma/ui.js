@@ -3,9 +3,16 @@ const input = document.querySelector("input"),
   icons = __DRAWINGS__;
 input.oninput = () => {
   grid.replaceChildren();
-  const results = icons.filter((i) =>
-    [i.id, ...i.tags].join(" ").includes(input.value.trim().toLowerCase()),
-  );
+  const terms = input.value
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .filter(Boolean);
+  const results = icons.filter((i) => {
+    const words = [i.id, ...i.tags].join(" ");
+    return terms.every((term) => words.includes(term));
+  });
+  const exact = results.findIndex((i) => i.id === terms.join("-"));
+  if (exact > 0) results.unshift(...results.splice(exact, 1));
   document.querySelector("p").textContent = results.length
     ? results.length + " icons · select to insert"
     : "No results. Try a shorter search.";

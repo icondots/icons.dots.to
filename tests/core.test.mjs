@@ -81,12 +81,12 @@ test("compact catalog and original source counts", () => {
   const compact = JSON.parse(read("dist/site/catalog.json"));
   assert.deepEqual(expandCatalog(compact), all);
   const originals = all.filter((i) => !i.action);
-  assert(originals.length >= 650);
+  assert(originals.length >= 750);
   const names = new Set(
     originals.flatMap((i) => families.flatMap((f) => motions(i, f))),
   );
   names.delete("Still");
-  assert(names.size >= 250);
+  assert(names.size >= 350);
   const byId = new Map(originals.map((i) => [i.id, i]));
   for (const row of all.filter((i) => i.action)) {
     assert(byId.has(row.base));

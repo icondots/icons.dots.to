@@ -218,10 +218,14 @@ export function svg(icon, options = {}) {
   const primary = "var(--dots-primary," + o.color + ")",
     secondary = "var(--dots-secondary," + o.accent + ")";
   const stroke = family === "Pop" ? o.third : secondary;
+  const detail = level === "Detailed" && icon.etch;
+  // Pivoted marks move independently of fine structural details, such
+  // as the page fold around a file's waveform or code symbol.
+  const fixedDetail = part === "mark" && local[icon.id][3] && detail;
   const marks = [
     (level === "Micro" && icon.micro) || icon.mark,
     ink && icon.inset,
-    level === "Detailed" && icon.etch,
+    !fixedDetail && detail,
   ]
     .filter(Boolean)
     .join(" ");
@@ -283,14 +287,22 @@ export function svg(icon, options = {}) {
       duo ? ' stroke="' + stroke + '"' : "",
       part === "body" ? "body" : "mark",
     );
+  if (fixedDetail)
+    inner += path(fixedDetail, duo ? ' stroke="' + stroke + '"' : "", "etch");
   if (!ink && icon.inset) inner += path(icon.inset, "", "inset");
   const accentStroke = ' stroke="' + secondary + '"';
   if (part === "line" && local[icon.id][3] && icon.fine) {
     // Pivot-based line effects move the primary detail only. Auxiliary
     // geometry (handles, levers, etc.) stays fixed at larger optical sizes.
     const attrs = duo && icon.body ? ' stroke="' + stroke + '"' : "";
-    inner += path(icon.line, attrs, "line");
-    if (level !== "Micro") inner += path(icon.fine, attrs, "fine");
+    if (twoStrokes) {
+      // Split only the animated geometry. A separate fine path keeps
+      // the same accent as the remaining subpaths in the static drawing.
+      const [first, rest] = lineParts(icon, "Micro");
+      inner += path(first, "", "line") + path(rest, accentStroke, "line");
+    } else inner += path(icon.line, attrs, "line");
+    if (level !== "Micro")
+      inner += path(icon.fine, twoStrokes ? accentStroke : attrs, "fine");
   } else if (part === "arrow") {
     const [shaft, head, tray] = lines.match(/M[^M]+/g);
     const attrs = twoStrokes ? accentStroke : "";

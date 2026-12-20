@@ -9,9 +9,29 @@ import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { serve } from "../scripts/serve.mjs";
 import { once } from "node:events";
-import { local } from "../site/motion.js";
-import { svg, search } from "../site/render.js";
+import { local, transitions } from "../site/motion.js";
+import { svg, search, motions, families } from "../site/render.js";
 const icons = JSON.parse(readFileSync("dist/site/icons.json"));
+test("drawing motions cannot shadow shared, reserved or transition names", () => {
+  const special = new Set([
+    "Still",
+    "Close",
+    "Shake",
+    "Spin",
+    "Bounce",
+    "Turn",
+  ]);
+  for (const family of families)
+    for (const name of motions({ id: "fixture" }, family)) special.add(name);
+  for (const [name] of [
+    ...Object.values(transitions),
+    ...Object.values(local),
+  ]) {
+    assert(!special.has(name), name);
+    special.add(name);
+  }
+  assert(motions({ id: "fixture" }, "Line").includes("Iris"));
+});
 test("named motions target real geometry, search rankings", () => {
   for (const [id, [motion, role]] of Object.entries(local)) {
     const art = icons.find((i) => i.id === id);
@@ -45,6 +65,7 @@ test("articulated parts carry markings while stationary details stay fixed", () 
     "speedboat",
     "magic-hat",
     "toaster",
+    "screen-reader",
   ]) {
     const icon = icons.find((i) => i.id === id);
     for (const family of ["Line", "Duet", "Ink"]) {
@@ -76,6 +97,7 @@ test("articulated parts carry markings while stationary details stay fixed", () 
 });
 test("Duet preserves secondary strokes during motion", () => {
   for (const [id, motion] of [
+    ["loading-dots", "Gather"],
     ["upload", "Send"],
     ["download", "Receive"],
     ["signal", "Connect"],
@@ -89,6 +111,43 @@ test("Duet preserves secondary strokes during motion", () => {
         /stroke="var\(--dots-secondary/g,
       )?.length || 0;
     assert(strokes(motion) >= strokes("Still") && strokes(motion) > 0, id);
+  }
+});
+test("Gather moves the three dots while the Duet baseline stays put", () => {
+  const icon = icons.find((i) => i.id === "loading-dots");
+  for (const size of [12, 24, 48]) {
+    const markup = svg(icon, { motion: "Gather", family: "Duet", size });
+    const lines = markup
+      .split("<path ")
+      .filter((p) => p.split("/>")[0].includes('class="piece-line"'));
+    assert.equal(lines.length, 2);
+    assert(!lines[0].startsWith('d="' + icon.fine + '"'));
+    assert(lines[1].split("/>")[0].includes("--dots-secondary"));
+    assert.equal(markup.includes(icon.fine), size > 16);
+    if (size > 16) {
+      const base = markup
+        .split("<path ")
+        .find((p) => p.startsWith('d="' + icon.fine + '"'))
+        .split("/>")[0];
+      assert(base.includes("--dots-secondary") && !base.includes("piece-line"));
+    }
+  }
+});
+test("page folds stay fixed when the glyph inside a file moves", () => {
+  for (const id of ["file-code", "file-audio"]) {
+    const icon = icons.find((i) => i.id === id);
+    for (const family of ["Line", "Duet"])
+      for (const size of [12, 24, 48]) {
+        const markup = svg(icon, { family, size, motion: local[id][0] });
+        const paths = markup.split("<path ").map((p) => p.split("/>")[0]);
+        const mark = paths.find((p) => p.includes('class="piece-mark"'));
+        assert(mark.includes(size === 12 ? icon.micro : icon.mark));
+        assert(!mark.includes(icon.etch));
+        const fold = paths.find((p) => p.includes(icon.etch));
+        assert.equal(!!fold, size === 48);
+        if (fold && family === "Duet")
+          assert(fold.includes("--dots-secondary"));
+      }
   }
 });
 test("custom image API", async () => {

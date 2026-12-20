@@ -2598,5 +2598,405 @@
   "certificate": [
     "Education",
     "award diploma achievement"
+  ],
+  "pendulum": [
+    "Time",
+    "clock grandfather swing"
+  ],
+  "time-zone": [
+    "Time",
+    "world international timezone"
+  ],
+  "calendar-day": [
+    "Time",
+    "today date single"
+  ],
+  "calendar-week": [
+    "Time",
+    "agenda planner schedule"
+  ],
+  "office-hours": [
+    "Time",
+    "business clock opening"
+  ],
+  "snooze": [
+    "Time",
+    "sleep nap alarm"
+  ],
+  "deadline": [
+    "Time",
+    "milestone due date"
+  ],
+  "time-lapse": [
+    "Time",
+    "countdown progress timer"
+  ],
+  "wristband": [
+    "Time",
+    "fitness tracker steps"
+  ],
+  "timer-dial": [
+    "Time",
+    "kitchen timer dial"
+  ],
+  "progress-bar": [
+    "Status",
+    "percent pending horizontal"
+  ],
+  "loading-dots": [
+    "Status",
+    "ellipsis waiting typing"
+  ],
+  "unread": [
+    "Status",
+    "notification message new"
+  ],
+  "maintenance": [
+    "Status",
+    "tools repair wrench"
+  ],
+  "do-not-disturb": [
+    "Status",
+    "mute silence busy"
+  ],
+  "online": [
+    "Status",
+    "connected presence signal"
+  ],
+  "queued": [
+    "Status",
+    "waiting pending order"
+  ],
+  "double-check": [
+    "Status",
+    "read delivered done"
+  ],
+  "no-results": [
+    "Status",
+    "search missing unavailable"
+  ],
+  "connection-lost": [
+    "Status",
+    "disconnected cable network"
+  ],
+  "candlestick": [
+    "Data",
+    "trading stock ohlc"
+  ],
+  "histogram": [
+    "Data",
+    "frequency distribution statistics"
+  ],
+  "heatmap": [
+    "Data",
+    "grid correlation density"
+  ],
+  "radar-chart": [
+    "Data",
+    "spider comparison stats"
+  ],
+  "gantt": [
+    "Data",
+    "project duration timeline"
+  ],
+  "box-plot": [
+    "Data",
+    "quartile range statistics"
+  ],
+  "venn": [
+    "Data",
+    "overlap sets intersection"
+  ],
+  "sankey": [
+    "Data",
+    "flow allocation stream"
+  ],
+  "tree-map": [
+    "Data",
+    "rectangle hierarchy chart"
+  ],
+  "sigma": [
+    "Data",
+    "sum aggregate total"
+  ],
+  "point-of-sale": [
+    "Commerce",
+    "terminal card reader"
+  ],
+  "contactless": [
+    "Commerce",
+    "nfc tap payment"
+  ],
+  "price-cut": [
+    "Commerce",
+    "deal discount sale"
+  ],
+  "shopping-bags": [
+    "Commerce",
+    "retail purchase shopper"
+  ],
+  "hand-truck": [
+    "Commerce",
+    "dolly delivery cart"
+  ],
+  "market-stall": [
+    "Commerce",
+    "vendor street shop"
+  ],
+  "delivery-drone": [
+    "Commerce",
+    "airmail shipping quadcopter"
+  ],
+  "store-credit": [
+    "Commerce",
+    "voucher prepaid balance"
+  ],
+  "gift-card": [
+    "Commerce",
+    "rewards present bonus"
+  ],
+  "parcel-return": [
+    "Commerce",
+    "return refund shipment"
+  ],
+  "at-sign": [
+    "Communication",
+    "mention email address"
+  ],
+  "quote": [
+    "Communication",
+    "quotation testimonial text"
+  ],
+  "thread": [
+    "Communication",
+    "discussion replies conversation"
+  ],
+  "voicemail": [
+    "Communication",
+    "audio recording message"
+  ],
+  "paper-plane": [
+    "Communication",
+    "send message dispatch"
+  ],
+  "chat-typing": [
+    "Communication",
+    "speech typing dots"
+  ],
+  "translation": [
+    "Communication",
+    "language multilingual localize"
+  ],
+  "video-call": [
+    "Communication",
+    "conference meeting virtual"
+  ],
+  "headset": [
+    "Communication",
+    "support customer operator"
+  ],
+  "mail-open": [
+    "Communication",
+    "read envelope letter"
+  ],
+  "password": [
+    "Security",
+    "secret field authentication"
+  ],
+  "two-factor": [
+    "Security",
+    "code authentication otp"
+  ],
+  "firewall": [
+    "Security",
+    "network protection wall"
+  ],
+  "incognito": [
+    "Security",
+    "anonymous private secret"
+  ],
+  "privacy-screen": [
+    "Security",
+    "confidential hidden laptop"
+  ],
+  "security-camera": [
+    "Security",
+    "surveillance cctv"
+  ],
+  "biometric-eye": [
+    "Security",
+    "iris scan retina"
+  ],
+  "recovery-key": [
+    "Security",
+    "backup physical key"
+  ],
+  "access-gate": [
+    "Security",
+    "turnstile entry badge"
+  ],
+  "safe-box": [
+    "Security",
+    "deposit combination keypad"
+  ],
+  "binder": [
+    "Files",
+    "ring archive stationery"
+  ],
+  "folder-tabs": [
+    "Files",
+    "directory project organize"
+  ],
+  "file-code": [
+    "Files",
+    "source script programming"
+  ],
+  "scan-document": [
+    "Files",
+    "ocr paper digital"
+  ],
+  "signature": [
+    "Files",
+    "autograph sign ink"
+  ],
+  "film-strip": [
+    "Files",
+    "video frames file"
+  ],
+  "photo-album": [
+    "Files",
+    "gallery pictures collection"
+  ],
+  "file-audio": [
+    "Files",
+    "music recording sound"
+  ],
+  "envelope-stack": [
+    "Files",
+    "bulk mail newsletter"
+  ],
+  "file-transfer": [
+    "Files",
+    "migrate exchange documents"
+  ],
+  "contrast": [
+    "Accessibility",
+    "theme light dark"
+  ],
+  "braille": [
+    "Accessibility",
+    "tactile reading blind"
+  ],
+  "text-size": [
+    "Accessibility",
+    "typography font larger"
+  ],
+  "screen-reader": [
+    "Accessibility",
+    "narration assistive speech"
+  ],
+  "reduce-motion": [
+    "Accessibility",
+    "animation preference calm"
+  ],
+  "keyboard-focus": [
+    "Accessibility",
+    "tab focus ring"
+  ],
+  "eye-drops": [
+    "Accessibility",
+    "vision moisture care"
+  ],
+  "white-cane": [
+    "Accessibility",
+    "blind mobility walk"
+  ],
+  "switch-control": [
+    "Accessibility",
+    "adaptive button input"
+  ],
+  "hand-pointer": [
+    "Accessibility",
+    "touch tap finger"
+  ],
+  "spark-chat": [
+    "Intelligence",
+    "assistant ai chatbot"
+  ],
+  "neural-network": [
+    "Intelligence",
+    "model neuron graph"
+  ],
+  "image-generation": [
+    "Intelligence",
+    "ai art landscape"
+  ],
+  "magic-eraser": [
+    "Intelligence",
+    "remove background cleanup"
+  ],
+  "model-training": [
+    "Intelligence",
+    "learning weights iteration"
+  ],
+  "voice-input": [
+    "Intelligence",
+    "dictate speech microphone"
+  ],
+  "autocomplete": [
+    "Intelligence",
+    "predictive suggestion text"
+  ],
+  "vector-embedding": [
+    "Intelligence",
+    "semantic similarity model"
+  ],
+  "reasoning": [
+    "Intelligence",
+    "thought idea chain"
+  ],
+  "context-window": [
+    "Intelligence",
+    "prompt tokens memory"
+  ],
+  "bezier": [
+    "Editing",
+    "curve path nodes"
+  ],
+  "anchor-point": [
+    "Editing",
+    "handles path editor"
+  ],
+  "vector-pen": [
+    "Editing",
+    "drawing nib curve"
+  ],
+  "swatches": [
+    "Editing",
+    "color palette cards"
+  ],
+  "artboard": [
+    "Editing",
+    "canvas design selection"
+  ],
+  "opacity": [
+    "Editing",
+    "transparency alpha drop"
+  ],
+  "blur": [
+    "Editing",
+    "soft focus filter"
+  ],
+  "crop-free": [
+    "Editing",
+    "transform resize frame"
+  ],
+  "distribute-horizontal": [
+    "Editing",
+    "layout spacing equal"
+  ],
+  "perspective": [
+    "Editing",
+    "skew warp transform"
   ]
 }

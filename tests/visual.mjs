@@ -16,6 +16,40 @@ try {
   const ctx = await browser.newContext({
     permissions: ["clipboard-read", "clipboard-write"],
   });
+  // Exercise the generated Figma panel without a Figma login or network.
+  const offline = await browser.newContext({
+    offline: true,
+    viewport: { width: 320, height: 410 },
+  });
+  const panel = await offline.newPage();
+  panel.setDefaultTimeout(5000);
+  await panel.setContent(readFileSync("dist/figma/index.html", "utf8"));
+  assert.equal(
+    await panel.locator("main button svg").count(),
+    JSON.parse(readFileSync("dist/site/icons.json")).length,
+  );
+  assert.equal(
+    await panel.evaluate(() => document.documentElement.scrollWidth),
+    320,
+  );
+  await panel.evaluate(() => {
+    window.addEventListener("message", (e) => {
+      if (e.data?.pluginMessage) window.insertedId = e.data.pluginMessage;
+    });
+  });
+  await panel.fill("input", "no-result-for-this-phrase");
+  assert.match(await panel.textContent("p"), /No results/);
+  for (const q of ["SCREEN  reader", "screen-reader", "reader screen"]) {
+    await panel.fill("input", q);
+    assert.equal(
+      await panel.locator("main button").first().getAttribute("aria-label"),
+      "screen-reader",
+    );
+  }
+  await panel.keyboard.press("Tab");
+  await panel.keyboard.press("Enter");
+  await panel.waitForFunction(() => window.insertedId === "screen-reader");
+  await offline.close();
   const p = await ctx.newPage(),
     errors = [];
   p.on("pageerror", (err) => {
