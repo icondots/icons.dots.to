@@ -6,8 +6,8 @@
   "keywords": ["svg", "icons", "laravel", "blade"],
   "homepage": "https://icons.dots.to",
   "support": {
-    "issues": "https://github.com/marktopper/icons.dots.to/issues",
-    "source": "https://github.com/marktopper/icons.dots.to"
+    "issues": "https://github.com/icondots/icons.dots.to/issues",
+    "source": "https://github.com/icondots/dots-icons-php"
   },
   "require": {
     "php": ">=8.1"

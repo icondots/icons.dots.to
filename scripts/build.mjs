@@ -215,9 +215,9 @@ write(
       author: "Mark Topper Diderichsen",
       repository: {
         type: "git",
-        url: "git+https://github.com/marktopper/icons.dots.to.git",
+        url: "git+https://github.com/icondots/icons.dots.to.git",
       },
-      bugs: { url: "https://github.com/marktopper/icons.dots.to/issues" },
+      bugs: { url: "https://github.com/icondots/icons.dots.to/issues" },
       keywords: [
         "icons",
         "svg",

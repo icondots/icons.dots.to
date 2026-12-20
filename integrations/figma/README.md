@@ -4,6 +4,6 @@ Open the plugin, type a keyword and choose an icon. The plugin places editable S
 
 For development, create a Figma plugin, copy the assigned ID into the manifest as a string under `id`, and import the manifest in Figma Desktop. Keep the script and HTML file together.
 
-[Explore the full library](https://icons.dots.to) · [Report an issue](https://github.com/marktopper/icons.dots.to/issues)
+[Explore the full library](https://icons.dots.to) · [Report an issue](https://github.com/icondots/icons.dots.to/issues)
 
 Code is MIT licensed. Original icon artwork is CC0 1.0.
