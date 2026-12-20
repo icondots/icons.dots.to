@@ -132,7 +132,7 @@ function press(id, value) {
 }
 group(
   "styles",
-  families.slice(0, 3).map((f) => [f, tiny("heart", 17, f) + f]),
+  families.map((f) => [f, tiny("heart", 17, f) + f]),
   (family) => {
     o.family = family;
     update();
@@ -181,11 +181,6 @@ options("effect", [
   ),
 ]);
 options("family", families);
-options("allStyles", ["More", ...families.slice(3)]);
-$("allStyles").onchange = () => {
-  o.family = $("allStyles").value === "More" ? "Line" : $("allStyles").value;
-  update();
-};
 $("studio").onclick = $("openStudio").onclick = () => {
   const p = new URL(shareUrl());
   p.pathname = "/studio.html";
@@ -398,9 +393,6 @@ function update() {
   for (const key of Object.keys(o))
     if ($(key)) $(key).value = key === "size" ? sizes.indexOf(o.size) : o[key];
   press("styles", o.family);
-  $("allStyles").value = families.slice(0, 3).includes(o.family)
-    ? "More"
-    : o.family;
   $("name").textContent = icon.name;
   $("meta").textContent = [icon.id, icon.category, ...icon.tags].join(" · ");
   $("fav").setAttribute("aria-pressed", fav.includes(icon.id));
