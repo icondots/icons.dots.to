@@ -7198,5 +7198,2805 @@
   "portal": [
     "Gaming",
     "gateway teleport magic"
+  ],
+  "proportional": [
+    "Math",
+    "ratio variation"
+  ],
+  "element-of": [
+    "Math",
+    "membership belongs set"
+  ],
+  "not-element": [
+    "Math",
+    "set exclusion"
+  ],
+  "empty-set": [
+    "Math",
+    "null mathematics"
+  ],
+  "subset": [
+    "Math",
+    "set contained math"
+  ],
+  "superset": [
+    "Math",
+    "includes contains set"
+  ],
+  "set-union": [
+    "Math",
+    "merge sets math"
+  ],
+  "set-intersection": [
+    "Math",
+    "common overlap math"
+  ],
+  "logical-and": [
+    "Math",
+    "conjunction boolean math"
+  ],
+  "logical-or": [
+    "Math",
+    "disjunction boolean math"
+  ],
+  "logical-not": [
+    "Math",
+    "negation boolean math"
+  ],
+  "therefore": [
+    "Math",
+    "logic hence mathematics"
+  ],
+  "because": [
+    "Math",
+    "proof logic mathematics"
+  ],
+  "for-all": [
+    "Math",
+    "universal quantifier logic"
+  ],
+  "there-exists": [
+    "Math",
+    "existential quantifier logic"
+  ],
+  "partial-derivative": [
+    "Math",
+    "calculus rate change"
+  ],
+  "gradient-operator": [
+    "Math",
+    "nabla vector calculus"
+  ],
+  "double-integral": [
+    "Math",
+    "calculus area"
+  ],
+  "contour-integral": [
+    "Math",
+    "calculus line path"
+  ],
+  "product-operator": [
+    "Math",
+    "multiplication factors math"
+  ],
+  "matrix": [
+    "Math",
+    "algebra rows array"
+  ],
+  "quadratic": [
+    "Math",
+    "parabola algebra graph"
+  ],
+  "congruent": [
+    "Math",
+    "geometry equivalence"
+  ],
+  "plus-square": [
+    "Math",
+    "add operator positive"
+  ],
+  "degrees": [
+    "Math",
+    "angle temperature unit"
+  ],
+  "diamond": [
+    "Shapes",
+    "rhombus geometry card"
+  ],
+  "rhombus": [
+    "Shapes",
+    "slanted quadrilateral"
+  ],
+  "rectangle": [
+    "Shapes",
+    "landscape box geometry"
+  ],
+  "rounded-rectangle": [
+    "Shapes",
+    "capsule geometry"
+  ],
+  "kite-shape": [
+    "Shapes",
+    "quadrilateral geometry"
+  ],
+  "heptagon": [
+    "Shapes",
+    "polygon seven sides"
+  ],
+  "nonagon": [
+    "Shapes",
+    "nine polygon sides"
+  ],
+  "star-four": [
+    "Shapes",
+    "sparkle four points"
+  ],
+  "star-six": [
+    "Shapes",
+    "six point geometry"
+  ],
+  "star-eight": [
+    "Shapes",
+    "eight point geometry"
+  ],
+  "quarter-circle": [
+    "Shapes",
+    "quadrant arc pie"
+  ],
+  "annulus": [
+    "Shapes",
+    "ring circle geometry"
+  ],
+  "sector": [
+    "Shapes",
+    "wedge acute geometry"
+  ],
+  "scalene-triangle": [
+    "Shapes",
+    "unequal sides geometry"
+  ],
+  "right-triangle": [
+    "Shapes",
+    "geometry pythagoras"
+  ],
+  "cylinder": [
+    "Shapes",
+    "solid volume geometry"
+  ],
+  "sphere": [
+    "Shapes",
+    "ball globe geometry"
+  ],
+  "torus": [
+    "Shapes",
+    "ring topology donut"
+  ],
+  "octahedron": [
+    "Shapes",
+    "geometry polyhedron"
+  ],
+  "triangular-prism": [
+    "Shapes",
+    "geometry solid"
+  ],
+  "cuboid": [
+    "Shapes",
+    "rectangular solid geometry"
+  ],
+  "helix": [
+    "Shapes",
+    "coil spiral spring"
+  ],
+  "spiral": [
+    "Shapes",
+    "curve shape coil"
+  ],
+  "mobius-strip": [
+    "Shapes",
+    "twist loop geometry"
+  ],
+  "wave-shape": [
+    "Shapes",
+    "layered ripple abstract"
+  ],
+  "quotation-left": [
+    "Typography",
+    "open citation text"
+  ],
+  "quotation-block": [
+    "Typography",
+    "quote editor excerpt"
+  ],
+  "punctuation": [
+    "Typography",
+    "semicolon colon writing"
+  ],
+  "em-dash": [
+    "Typography",
+    "long horizontal punctuation"
+  ],
+  "question-inverted": [
+    "Typography",
+    "punctuation spanish"
+  ],
+  "exclamation-double": [
+    "Typography",
+    "strong punctuation warning"
+  ],
+  "copyright": [
+    "Typography",
+    "rights symbol legal"
+  ],
+  "registered": [
+    "Typography",
+    "registered trademark symbol"
+  ],
+  "trademark": [
+    "Typography",
+    "brand legal symbol"
+  ],
+  "numero": [
+    "Typography",
+    "number order typography"
+  ],
+  "dagger": [
+    "Typography",
+    "footnote annotation symbol"
+  ],
+  "double-dagger": [
+    "Typography",
+    "citation footnote"
+  ],
+  "per-mille": [
+    "Typography",
+    "thousand percentage ratio"
+  ],
+  "text-baseline": [
+    "Typography",
+    "type alignment line"
+  ],
+  "font-kerning": [
+    "Typography",
+    "spacing letters"
+  ],
+  "font-serif": [
+    "Typography",
+    "type typography"
+  ],
+  "font-monospace": [
+    "Typography",
+    "code typeface"
+  ],
+  "drop-cap": [
+    "Typography",
+    "chapter book typography"
+  ],
+  "text-outline": [
+    "Typography",
+    "hollow font contour"
+  ],
+  "text-shadow": [
+    "Typography",
+    "typography effect"
+  ],
+  "line-break": [
+    "Typography",
+    "newline return editor"
+  ],
+  "spell-check": [
+    "Typography",
+    "dictionary language writing"
+  ],
+  "remove-formatting": [
+    "Typography",
+    "clear text erase"
+  ],
+  "soft-hyphen": [
+    "Typography",
+    "word wrap punctuation"
+  ],
+  "hanging-indent": [
+    "Typography",
+    "paragraph margin"
+  ],
+  "vector-node": [
+    "Editing",
+    "anchor edit shape"
+  ],
+  "path-curve": [
+    "Editing",
+    "bezier handles"
+  ],
+  "path-line": [
+    "Editing",
+    "straight segment points"
+  ],
+  "path-freehand": [
+    "Editing",
+    "sketch scribble"
+  ],
+  "path-close": [
+    "Editing",
+    "polygon anchor join"
+  ],
+  "path-break": [
+    "Editing",
+    "open split nodes"
+  ],
+  "pen-plus": [
+    "Editing",
+    "add anchor point"
+  ],
+  "pen-minus": [
+    "Editing",
+    "remove anchor point"
+  ],
+  "node-smooth": [
+    "Editing",
+    "curve bezier handles"
+  ],
+  "node-corner": [
+    "Editing",
+    "angular sharp anchor"
+  ],
+  "stroke-width": [
+    "Editing",
+    "thickness vector"
+  ],
+  "stroke-dash": [
+    "Editing",
+    "broken dashed pattern"
+  ],
+  "round-cap": [
+    "Editing",
+    "stroke endpoint"
+  ],
+  "square-cap": [
+    "Editing",
+    "stroke endpoint"
+  ],
+  "bevel-join": [
+    "Editing",
+    "stroke corner line"
+  ],
+  "round-join": [
+    "Editing",
+    "stroke curved corner"
+  ],
+  "miter-join": [
+    "Editing",
+    "stroke sharp corner"
+  ],
+  "scale-proportional": [
+    "Editing",
+    "resize keep ratio"
+  ],
+  "mask-circle": [
+    "Editing",
+    "clip clipping design"
+  ],
+  "outline-stroke": [
+    "Editing",
+    "convert to path"
+  ],
+  "offset-path": [
+    "Editing",
+    "expand outline vector"
+  ],
+  "horizontal-guides": [
+    "Editing",
+    "layout rulers"
+  ],
+  "vertical-guides": [
+    "Editing",
+    "layout rulers"
+  ],
+  "checker-transparency": [
+    "Editing",
+    "alpha background grid"
+  ],
+  "color-channels": [
+    "Editing",
+    "rgb additive circles"
+  ],
+  "scatter-trend": [
+    "Data",
+    "regression correlation data"
+  ],
+  "distribution": [
+    "Data",
+    "normal curve statistics"
+  ],
+  "step-chart": [
+    "Data",
+    "discrete graph stairs"
+  ],
+  "stream-chart": [
+    "Data",
+    "area waves values"
+  ],
+  "waterfall-chart": [
+    "Data",
+    "finance bridge plot"
+  ],
+  "stacked-bars": [
+    "Data",
+    "chart categories series"
+  ],
+  "horizontal-bars": [
+    "Data",
+    "ranking chart sort"
+  ],
+  "lollipop-chart": [
+    "Data",
+    "values points plot"
+  ],
+  "dot-plot": [
+    "Data",
+    "numeric distribution chart"
+  ],
+  "range-chart": [
+    "Data",
+    "interval plot bars"
+  ],
+  "dual-axis": [
+    "Data",
+    "comparison multiple series"
+  ],
+  "slope-chart": [
+    "Data",
+    "compare ranking time"
+  ],
+  "kpi": [
+    "Data",
+    "dashboard metric performance"
+  ],
+  "progress-circle": [
+    "Data",
+    "percentage completion ring"
+  ],
+  "nested-rings": [
+    "Data",
+    "sunburst hierarchy sectors"
+  ],
+  "ribbon-chart": [
+    "Data",
+    "ranks crossing band"
+  ],
+  "venn-three": [
+    "Data",
+    "overlap set diagram"
+  ],
+  "bipartite": [
+    "Data",
+    "network nodes connections"
+  ],
+  "decision-tree": [
+    "Data",
+    "conditional branches flow"
+  ],
+  "flowchart": [
+    "Data",
+    "process diagram nodes"
+  ],
+  "data-warehouse": [
+    "Data",
+    "analytics storage"
+  ],
+  "database-replica": [
+    "Data",
+    "mirror copy backup"
+  ],
+  "data-lake": [
+    "Data",
+    "analytics water storage"
+  ],
+  "data-pipeline": [
+    "Data",
+    "ingestion transformation graph"
+  ],
+  "data-cleansing": [
+    "Data",
+    "clean cleanup sparkle"
+  ],
+  "http-request": [
+    "Development",
+    "browser networking web"
+  ],
+  "code-api": [
+    "Development",
+    "interface endpoint function"
+  ],
+  "zip-package": [
+    "Development",
+    "package compressed source"
+  ],
+  "terminal-tabs": [
+    "Development",
+    "console shell multiple"
+  ],
+  "shell-script": [
+    "Development",
+    "executable file terminal"
+  ],
+  "code-fold": [
+    "Development",
+    "collapse block editor"
+  ],
+  "code-unfold": [
+    "Development",
+    "expand block editor"
+  ],
+  "code-snippet": [
+    "Development",
+    "editor insert reuse"
+  ],
+  "code-reference": [
+    "Development",
+    "link documentation symbol"
+  ],
+  "regex-group": [
+    "Development",
+    "match capture expression"
+  ],
+  "line-numbers": [
+    "Development",
+    "source editor gutter"
+  ],
+  "code-lint": [
+    "Development",
+    "check format quality"
+  ],
+  "editor-split": [
+    "Development",
+    "pane code compare"
+  ],
+  "debug-breakpoint": [
+    "Development",
+    "stop octagon point"
+  ],
+  "debug-continue": [
+    "Development",
+    "play pause debugger"
+  ],
+  "debug-step-over": [
+    "Development",
+    "arrow jump debugging"
+  ],
+  "debug-step-into": [
+    "Development",
+    "arrow enter debugging"
+  ],
+  "debug-step-out": [
+    "Development",
+    "arrow exit debugging"
+  ],
+  "debug-restart": [
+    "Development",
+    "reload play debug"
+  ],
+  "breakpoint-disabled": [
+    "Development",
+    "debug stop"
+  ],
+  "git-push": [
+    "Development",
+    "upload version branch"
+  ],
+  "git-pull": [
+    "Development",
+    "fetch remote branch"
+  ],
+  "git-merge-queue": [
+    "Development",
+    "versions pull stack"
+  ],
+  "commit-history": [
+    "Development",
+    "timeline versions graph"
+  ],
+  "merge-conflict": [
+    "Development",
+    "source resolve branch"
+  ],
+  "rack-unit": [
+    "Technology",
+    "blade server datacenter"
+  ],
+  "network-drive": [
+    "Technology",
+    "storage server"
+  ],
+  "nas": [
+    "Technology",
+    "network attached storage"
+  ],
+  "network-port": [
+    "Technology",
+    "ethernet jack"
+  ],
+  "patch-panel": [
+    "Technology",
+    "network cable rack"
+  ],
+  "fiber-optic": [
+    "Technology",
+    "cable light connection"
+  ],
+  "wireless-access-point": [
+    "Technology",
+    "device ceiling wifi"
+  ],
+  "mesh-network": [
+    "Technology",
+    "wireless nodes connected"
+  ],
+  "load-balancer": [
+    "Technology",
+    "cloud server traffic"
+  ],
+  "cloud-server": [
+    "Technology",
+    "hosting remote data"
+  ],
+  "cloud-computing": [
+    "Technology",
+    "infrastructure system"
+  ],
+  "virtual-machine": [
+    "Technology",
+    "computer virtualization"
+  ],
+  "server-cluster": [
+    "Technology",
+    "network nodes computers"
+  ],
+  "web-hosting": [
+    "Technology",
+    "site server browser"
+  ],
+  "vpn": [
+    "Technology",
+    "private network encrypted link"
+  ],
+  "domain-name": [
+    "Technology",
+    "website address web"
+  ],
+  "ip-address": [
+    "Technology",
+    "internet network host"
+  ],
+  "bluetooth-connected": [
+    "Technology",
+    "wireless device pair"
+  ],
+  "headset-mic": [
+    "Technology",
+    "audio voice call"
+  ],
+  "portable-speaker": [
+    "Technology",
+    "music wireless device"
+  ],
+  "smart-display": [
+    "Technology",
+    "home screen clock"
+  ],
+  "smart-glasses": [
+    "Technology",
+    "wearable ar device"
+  ],
+  "smart-thermostat": [
+    "Technology",
+    "temperature heating device"
+  ],
+  "drawing-tablet": [
+    "Technology",
+    "stylus pen input"
+  ],
+  "fingerprint-reader": [
+    "Technology",
+    "biometric sensor identity"
+  ],
+  "usb-c": [
+    "Technology",
+    "connector reversible cable"
+  ],
+  "hdmi": [
+    "Technology",
+    "display cable video"
+  ],
+  "video-adapter": [
+    "Technology",
+    "dongle cable display"
+  ],
+  "card-reader": [
+    "Technology",
+    "storage media adapter"
+  ],
+  "sim-chip": [
+    "Technology",
+    "mobile contacts electronics"
+  ],
+  "barcode-scanner": [
+    "Technology",
+    "checkout laser line"
+  ],
+  "camera-sensor": [
+    "Technology",
+    "imaging chip lens"
+  ],
+  "smart-tag": [
+    "Technology",
+    "locator tracker bluetooth"
+  ],
+  "power-bank": [
+    "Technology",
+    "battery portable charging"
+  ],
+  "wall-charger": [
+    "Technology",
+    "phone power adapter"
+  ],
+  "wireless-charging": [
+    "Technology",
+    "induction power"
+  ],
+  "mini-pc": [
+    "Technology",
+    "compact desktop computer"
+  ],
+  "monitor-vertical": [
+    "Technology",
+    "portrait screen desktop"
+  ],
+  "dual-monitors": [
+    "Technology",
+    "screens workstation"
+  ],
+  "laptop-stand": [
+    "Technology",
+    "workspace posture"
+  ],
+  "foldable-phone": [
+    "Technology",
+    "screen mobile hinge"
+  ],
+  "smartwatch-square": [
+    "Technology",
+    "wearable clock watch"
+  ],
+  "mouse-pad": [
+    "Technology",
+    "desk mat pointer"
+  ],
+  "stylus": [
+    "Technology",
+    "pen touchscreen tablet"
+  ],
+  "trackpad-gesture": [
+    "Technology",
+    "touchpad fingers"
+  ],
+  "webcam-cover": [
+    "Technology",
+    "privacy camera blocked"
+  ],
+  "digital-pen": [
+    "Technology",
+    "drawing pencil tablet"
+  ],
+  "label-printer": [
+    "Technology",
+    "office tags thermal"
+  ],
+  "thermal-receipt": [
+    "Technology",
+    "paper roll shop"
+  ],
+  "headless-server": [
+    "Technology",
+    "command remote console"
+  ],
+  "sewing-pattern": [
+    "Craft",
+    "cloth textile cutting"
+  ],
+  "thimble": [
+    "Craft",
+    "needle sewing finger"
+  ],
+  "fabric-roll": [
+    "Craft",
+    "cloth material bolt"
+  ],
+  "embroidery-hoop": [
+    "Craft",
+    "needlework sewing frame"
+  ],
+  "crochet-hook": [
+    "Craft",
+    "needle yarn craft"
+  ],
+  "knitting-pattern": [
+    "Craft",
+    "stitch textile yarn"
+  ],
+  "yarn-skein": [
+    "Craft",
+    "knitting wool textile"
+  ],
+  "quilting-patch": [
+    "Craft",
+    "fabric square sewn"
+  ],
+  "loom": [
+    "Craft",
+    "weaving fabric thread"
+  ],
+  "pin-cushion": [
+    "Craft",
+    "sewing supplies"
+  ],
+  "tailor-dummy": [
+    "Craft",
+    "dress form fashion"
+  ],
+  "craft-knife": [
+    "Craft",
+    "scalpel art hobby"
+  ],
+  "cutting-mat": [
+    "Craft",
+    "craft measuring surface"
+  ],
+  "paper-plane-fold": [
+    "Craft",
+    "origami instructions"
+  ],
+  "origami-crane": [
+    "Craft",
+    "paper bird craft"
+  ],
+  "paper-flower": [
+    "Craft",
+    "craft folded petals"
+  ],
+  "beads": [
+    "Craft",
+    "bracelet jewelry string"
+  ],
+  "mosaic": [
+    "Craft",
+    "tile art pieces"
+  ],
+  "sculpture": [
+    "Craft",
+    "bust art statue"
+  ],
+  "pottery-wheel": [
+    "Craft",
+    "clay ceramics"
+  ],
+  "pottery-kiln": [
+    "Craft",
+    "ceramic oven furnace"
+  ],
+  "palette-knife": [
+    "Craft",
+    "painting blade artist"
+  ],
+  "paint-tube": [
+    "Craft",
+    "pigment artist supplies"
+  ],
+  "charcoal-stick": [
+    "Craft",
+    "sketch art pencil"
+  ],
+  "framed-canvas": [
+    "Craft",
+    "art painting frame"
+  ],
+  "hand-trowel": [
+    "Garden",
+    "soil digging tool"
+  ],
+  "pruning-saw": [
+    "Garden",
+    "branch garden cutter"
+  ],
+  "garden-hoe": [
+    "Garden",
+    "farming digging tools"
+  ],
+  "garden-spade": [
+    "Garden",
+    "planting shovel tool"
+  ],
+  "seedling-tray": [
+    "Garden",
+    "propagation gardening"
+  ],
+  "plant-label": [
+    "Garden",
+    "seed marker stake"
+  ],
+  "garden-bed": [
+    "Garden",
+    "raised plants vegetable"
+  ],
+  "terrarium": [
+    "Garden",
+    "glass plant habitat"
+  ],
+  "hanging-planter": [
+    "Garden",
+    "pot flowers home"
+  ],
+  "raised-pot": [
+    "Garden",
+    "plant stand home"
+  ],
+  "compost-bin": [
+    "Garden",
+    "waste organic recycling"
+  ],
+  "mulch-bag": [
+    "Garden",
+    "soil compost planting"
+  ],
+  "irrigation-drip": [
+    "Garden",
+    "water system plants"
+  ],
+  "spray-nozzle": [
+    "Garden",
+    "water hose garden"
+  ],
+  "outdoor-tap": [
+    "Garden",
+    "garden hose faucet"
+  ],
+  "garden-cart": [
+    "Garden",
+    "farming wagon"
+  ],
+  "trellis": [
+    "Garden",
+    "lattice climbing plants"
+  ],
+  "hedge": [
+    "Garden",
+    "landscaping shrubs"
+  ],
+  "garden-light": [
+    "Garden",
+    "path lamp solar"
+  ],
+  "rockery": [
+    "Garden",
+    "stones alpine garden"
+  ],
+  "gazania": [
+    "Garden",
+    "daisy flower petal"
+  ],
+  "rose": [
+    "Garden",
+    "flower blossom thorn"
+  ],
+  "lavender": [
+    "Garden",
+    "herb botanical garden"
+  ],
+  "flower-box": [
+    "Garden",
+    "planter balcony"
+  ],
+  "garden-gate": [
+    "Garden",
+    "pickets arch"
+  ],
+  "kitchen-shears": [
+    "Kitchen",
+    "meat scissors"
+  ],
+  "bread-knife": [
+    "Kitchen",
+    "serrated blade"
+  ],
+  "cleaver": [
+    "Kitchen",
+    "butcher meat knife"
+  ],
+  "peeler": [
+    "Kitchen",
+    "potato skin tool"
+  ],
+  "can-opener": [
+    "Kitchen",
+    "tin tool"
+  ],
+  "bottle-opener": [
+    "Kitchen",
+    "bar cap tool"
+  ],
+  "garlic-press": [
+    "Kitchen",
+    "kitchen crusher"
+  ],
+  "measuring-spoons": [
+    "Kitchen",
+    "baking portion tools"
+  ],
+  "teaspoon": [
+    "Kitchen",
+    "spoon cutlery utensil"
+  ],
+  "slotted-spoon": [
+    "Kitchen",
+    "cooking utensil strainer"
+  ],
+  "tongs": [
+    "Kitchen",
+    "salad serving barbecue"
+  ],
+  "potato-masher": [
+    "Kitchen",
+    "cooking tool"
+  ],
+  "pizza-wheel": [
+    "Kitchen",
+    "cutter round blade"
+  ],
+  "kitchen-funnel": [
+    "Kitchen",
+    "liquid transfer"
+  ],
+  "mixing-bowl": [
+    "Kitchen",
+    "kitchen batter"
+  ],
+  "baking-tray": [
+    "Kitchen",
+    "cookies sheet pan"
+  ],
+  "cake-pan": [
+    "Kitchen",
+    "baking tin"
+  ],
+  "piping-bag": [
+    "Kitchen",
+    "icing decorating pastry"
+  ],
+  "mortar-pestle": [
+    "Kitchen",
+    "spice grinding"
+  ],
+  "kitchen-timer": [
+    "Kitchen",
+    "dial baking time"
+  ],
+  "french-press": [
+    "Kitchen",
+    "coffee plunger"
+  ],
+  "coffee-filter": [
+    "Kitchen",
+    "drip brewer cone"
+  ],
+  "coffee-grinder": [
+    "Kitchen",
+    "beans mill"
+  ],
+  "tea-infuser": [
+    "Kitchen",
+    "steep loose tea"
+  ],
+  "teapot": [
+    "Kitchen",
+    "brew tea kettle"
+  ],
+  "anatomical-heart": [
+    "Health",
+    "organ cardiology"
+  ],
+  "kidneys": [
+    "Health",
+    "organs renal"
+  ],
+  "stomach": [
+    "Health",
+    "digestion organ gastric"
+  ],
+  "liver": [
+    "Health",
+    "organ health digestion"
+  ],
+  "intestine": [
+    "Health",
+    "gut organ digestive"
+  ],
+  "spine": [
+    "Health",
+    "back posture vertebrae"
+  ],
+  "joint": [
+    "Health",
+    "knee anatomy bone"
+  ],
+  "rib-cage": [
+    "Health",
+    "skeleton chest anatomy"
+  ],
+  "skull": [
+    "Health",
+    "bone head anatomy"
+  ],
+  "brain-profile": [
+    "Health",
+    "mind mental cognition"
+  ],
+  "dental-floss": [
+    "Health",
+    "teeth hygiene care"
+  ],
+  "dentures": [
+    "Health",
+    "mouth teeth dental"
+  ],
+  "toothpaste": [
+    "Health",
+    "tube dental hygiene"
+  ],
+  "eye-chart": [
+    "Health",
+    "vision optician test"
+  ],
+  "contact-lens": [
+    "Health",
+    "vision eye care"
+  ],
+  "ear-protection": [
+    "Health",
+    "hearing earmuffs"
+  ],
+  "face-shield": [
+    "Health",
+    "visor protective equipment"
+  ],
+  "medical-gown": [
+    "Health",
+    "protective clothing doctor"
+  ],
+  "surgical-scalpel": [
+    "Health",
+    "knife operation"
+  ],
+  "reflex-hammer": [
+    "Health",
+    "neurology doctor exam"
+  ],
+  "blood-pressure": [
+    "Health",
+    "monitor cuff heart"
+  ],
+  "glucose-meter": [
+    "Health",
+    "sugar blood monitoring"
+  ],
+  "medical-records": [
+    "Health",
+    "patient health history"
+  ],
+  "poultice": [
+    "Health",
+    "wound dressing bandage"
+  ],
+  "medicine-dropper": [
+    "Health",
+    "pharmacy tincture"
+  ],
+  "bakery": [
+    "Places",
+    "shop bread storefront"
+  ],
+  "cafe": [
+    "Places",
+    "sidewalk coffee shop"
+  ],
+  "bookstore": [
+    "Places",
+    "books shop"
+  ],
+  "cinema": [
+    "Places",
+    "theater movie screening"
+  ],
+  "theatre": [
+    "Places",
+    "stage curtains drama"
+  ],
+  "concert-hall": [
+    "Places",
+    "venue orchestra"
+  ],
+  "gallery": [
+    "Places",
+    "fine art exhibition"
+  ],
+  "community-center": [
+    "Places",
+    "people meeting hall"
+  ],
+  "laundromat": [
+    "Places",
+    "laundry washer machine"
+  ],
+  "barbershop": [
+    "Places",
+    "salon hair pole"
+  ],
+  "dentist-clinic": [
+    "Places",
+    "tooth building"
+  ],
+  "vet-clinic": [
+    "Places",
+    "pet doctor animals"
+  ],
+  "hospital-wing": [
+    "Places",
+    "clinic medical center"
+  ],
+  "campus": [
+    "Places",
+    "college university school"
+  ],
+  "observing-deck": [
+    "Places",
+    "lookout tower"
+  ],
+  "bell-tower": [
+    "Places",
+    "church clock steeple"
+  ],
+  "clock-tower": [
+    "Places",
+    "landmark square"
+  ],
+  "pagoda": [
+    "Places",
+    "buddhist tower temple"
+  ],
+  "synagogue": [
+    "Places",
+    "worship building"
+  ],
+  "obelisk": [
+    "Places",
+    "stone memorial monument"
+  ],
+  "triumphal-arch": [
+    "Places",
+    "monument historic landmark"
+  ],
+  "fortress": [
+    "Places",
+    "fort battlements defensive"
+  ],
+  "townhouse": [
+    "Places",
+    "urban residential"
+  ],
+  "cabin-log": [
+    "Places",
+    "cabin holiday woods"
+  ],
+  "apartment-block": [
+    "Places",
+    "housing complex"
+  ],
+  "excavator": [
+    "Tools",
+    "digger construction machine"
+  ],
+  "bulldozer": [
+    "Tools",
+    "construction earth mover"
+  ],
+  "concrete-mixer": [
+    "Tools",
+    "cement truck"
+  ],
+  "tower-crane": [
+    "Tools",
+    "building construction lifting"
+  ],
+  "crane-hook": [
+    "Tools",
+    "industrial heavy lifting"
+  ],
+  "jackhammer": [
+    "Tools",
+    "breaker road construction"
+  ],
+  "pneumatic-drill": [
+    "Tools",
+    "air compressor tool"
+  ],
+  "impact-wrench": [
+    "Tools",
+    "power tool bolt"
+  ],
+  "bench-vise": [
+    "Tools",
+    "clamp metalwork workshop"
+  ],
+  "welding-mask": [
+    "Tools",
+    "metalwork safety helmet"
+  ],
+  "welder": [
+    "Tools",
+    "torch spark metalwork"
+  ],
+  "work-boots": [
+    "Tools",
+    "protective footwear construction"
+  ],
+  "safety-vest": [
+    "Tools",
+    "high visibility construction"
+  ],
+  "safety-goggles": [
+    "Tools",
+    "protective glasses eye"
+  ],
+  "ear-plugs": [
+    "Tools",
+    "hearing safety foam"
+  ],
+  "cement-bag": [
+    "Tools",
+    "construction concrete powder"
+  ],
+  "brick-wall": [
+    "Tools",
+    "masonry building blocks"
+  ],
+  "wood-plank": [
+    "Tools",
+    "timber construction lumber"
+  ],
+  "pipe-elbow": [
+    "Tools",
+    "plumbing fitting corner"
+  ],
+  "pipe-wrench": [
+    "Tools",
+    "plumber adjustable tool"
+  ],
+  "valve": [
+    "Tools",
+    "plumbing pipe control"
+  ],
+  "wire-cutter": [
+    "Tools",
+    "pliers electrician cable"
+  ],
+  "soldering-iron": [
+    "Tools",
+    "electronics repair tool"
+  ],
+  "multimeter": [
+    "Tools",
+    "electrical tester meter"
+  ],
+  "voltage-probe": [
+    "Tools",
+    "electrician circuit tester"
+  ],
+  "power-plant": [
+    "Energy",
+    "thermal generation"
+  ],
+  "wind-farm": [
+    "Energy",
+    "turbine renewable electricity"
+  ],
+  "solar-roof": [
+    "Energy",
+    "house photovoltaic renewable"
+  ],
+  "solar-cell": [
+    "Energy",
+    "renewable electricity panel"
+  ],
+  "battery-bank": [
+    "Energy",
+    "storage cells electric"
+  ],
+  "home-battery": [
+    "Energy",
+    "solar storage house"
+  ],
+  "battery-recycle": [
+    "Energy",
+    "green power cells"
+  ],
+  "inverter": [
+    "Energy",
+    "electricity transformer conversion"
+  ],
+  "power-meter": [
+    "Energy",
+    "electricity billing gauge"
+  ],
+  "circuit-breaker": [
+    "Energy",
+    "switch electrical fuse"
+  ],
+  "fuse": [
+    "Energy",
+    "safety electronic component"
+  ],
+  "electrical-ground": [
+    "Energy",
+    "earth safety circuit"
+  ],
+  "alternating-current": [
+    "Energy",
+    "electricity waveform"
+  ],
+  "direct-current": [
+    "Energy",
+    "electrical dc power"
+  ],
+  "heat-pump": [
+    "Energy",
+    "climate heating fan"
+  ],
+  "geothermal": [
+    "Energy",
+    "underground heat energy"
+  ],
+  "hydrogen": [
+    "Energy",
+    "molecule energy fuel"
+  ],
+  "water-turbine": [
+    "Energy",
+    "hydro rotor energy"
+  ],
+  "rainwater-harvest": [
+    "Energy",
+    "rooftop collection"
+  ],
+  "water-meter": [
+    "Energy",
+    "flow plumbing gauge"
+  ],
+  "reservoir": [
+    "Energy",
+    "dam water storage"
+  ],
+  "oil-barrel": [
+    "Energy",
+    "crude fuel industrial"
+  ],
+  "gas-cylinder": [
+    "Energy",
+    "fuel storage tank"
+  ],
+  "biofuel": [
+    "Energy",
+    "plant renewable gas"
+  ],
+  "energy-efficiency": [
+    "Energy",
+    "rating home savings"
+  ],
+  "graduated-cylinder": [
+    "Science",
+    "laboratory measure volume"
+  ],
+  "round-flask": [
+    "Science",
+    "chemistry laboratory liquid"
+  ],
+  "test-tubes": [
+    "Science",
+    "sample liquids chemistry"
+  ],
+  "pipette": [
+    "Science",
+    "sample lab precision"
+  ],
+  "bunsen-burner": [
+    "Science",
+    "flame lab chemistry"
+  ],
+  "lab-goggles": [
+    "Science",
+    "chemistry eye safety"
+  ],
+  "atom-core": [
+    "Science",
+    "physics nucleus protons"
+  ],
+  "electron-shell": [
+    "Science",
+    "orbit physics"
+  ],
+  "periodic-table": [
+    "Science",
+    "elements chemistry"
+  ],
+  "hex-molecule": [
+    "Science",
+    "chemistry benzene aromatic"
+  ],
+  "crystal-lattice": [
+    "Science",
+    "material structure solids"
+  ],
+  "prism-light": [
+    "Science",
+    "rainbow diffraction optics"
+  ],
+  "concave-lens": [
+    "Science",
+    "optical light focus"
+  ],
+  "horseshoe-magnet": [
+    "Science",
+    "poles force physics"
+  ],
+  "prism-spectrum": [
+    "Science",
+    "wavelength colors optical"
+  ],
+  "newton-cradle": [
+    "Science",
+    "pendulum physics balls"
+  ],
+  "cell-biology": [
+    "Science",
+    "microscope organelle"
+  ],
+  "chromosome": [
+    "Science",
+    "genetics dna"
+  ],
+  "fossil": [
+    "Science",
+    "archaeology spiral shell"
+  ],
+  "mineral": [
+    "Science",
+    "geology crystal cluster"
+  ],
+  "rock-layers": [
+    "Science",
+    "earth geology strata"
+  ],
+  "test-slide": [
+    "Science",
+    "microscope specimen glass"
+  ],
+  "magnifying-specimen": [
+    "Science",
+    "sample research biology"
+  ],
+  "lab-notes": [
+    "Science",
+    "research science report"
+  ],
+  "ruler-angle": [
+    "Science",
+    "measure degree geometry"
+  ],
+  "chat-threads": [
+    "Communication",
+    "messages discussions"
+  ],
+  "chat-audio": [
+    "Communication",
+    "speech voice message"
+  ],
+  "chat-video": [
+    "Communication",
+    "camera message"
+  ],
+  "chat-question": [
+    "Communication",
+    "help message support"
+  ],
+  "chat-smile": [
+    "Communication",
+    "reaction feedback message"
+  ],
+  "chat-location": [
+    "Communication",
+    "message place"
+  ],
+  "chat-off": [
+    "Communication",
+    "disable comments quiet"
+  ],
+  "pinned-message": [
+    "Communication",
+    "chat pushpin note"
+  ],
+  "mail-bulk": [
+    "Communication",
+    "newsletters messaging"
+  ],
+  "mail-reply": [
+    "Communication",
+    "inbox respond letter"
+  ],
+  "mail-forward": [
+    "Communication",
+    "send redirect mail"
+  ],
+  "mail-seal": [
+    "Communication",
+    "letter wax contract"
+  ],
+  "mailbox-flag": [
+    "Communication",
+    "post letter mail"
+  ],
+  "mailbox-drop": [
+    "Communication",
+    "letters postal service"
+  ],
+  "conference-call": [
+    "Communication",
+    "phone group"
+  ],
+  "phone-hold": [
+    "Communication",
+    "call pause"
+  ],
+  "phone-forward": [
+    "Communication",
+    "redirect call transfer"
+  ],
+  "phone-record": [
+    "Communication",
+    "call recording"
+  ],
+  "phone-dial": [
+    "Communication",
+    "retro landline call"
+  ],
+  "intercom": [
+    "Communication",
+    "doorbell visitor speaker"
+  ],
+  "video-conference": [
+    "Communication",
+    "remote work meeting"
+  ],
+  "screen-share": [
+    "Communication",
+    "monitor present upload"
+  ],
+  "live-caption": [
+    "Communication",
+    "transcription subtitle chat"
+  ],
+  "public-address": [
+    "Communication",
+    "outdoor announcement speaker"
+  ],
+  "satellite-phone": [
+    "Communication",
+    "remote signal communication"
+  ],
+  "person-walking": [
+    "People",
+    "pedestrian movement"
+  ],
+  "person-running": [
+    "People",
+    "sprint fast"
+  ],
+  "person-hiking": [
+    "People",
+    "trek backpack"
+  ],
+  "person-stretch": [
+    "People",
+    "yoga fitness exercise"
+  ],
+  "person-wave": [
+    "People",
+    "hello greet"
+  ],
+  "person-kneeling": [
+    "People",
+    "pose rest"
+  ],
+  "person-reading": [
+    "People",
+    "studying book"
+  ],
+  "person-working": [
+    "People",
+    "desk laptop office"
+  ],
+  "person-speaking": [
+    "People",
+    "presentation voice"
+  ],
+  "person-sleeping": [
+    "People",
+    "rest night bed"
+  ],
+  "person-cycling": [
+    "People",
+    "fitness bicycle rider"
+  ],
+  "person-swimming": [
+    "People",
+    "fitness pool water"
+  ],
+  "person-lifting": [
+    "People",
+    "weights gym"
+  ],
+  "person-dancing": [
+    "People",
+    "party movement"
+  ],
+  "person-falling": [
+    "People",
+    "caution slip"
+  ],
+  "person-waiting": [
+    "People",
+    "queue time"
+  ],
+  "person-tie": [
+    "People",
+    "employee professional"
+  ],
+  "person-hardhat": [
+    "People",
+    "construction worker"
+  ],
+  "person-medical": [
+    "People",
+    "doctor nurse"
+  ],
+  "person-student": [
+    "People",
+    "graduation teacher"
+  ],
+  "person-chef": [
+    "People",
+    "cooking kitchen"
+  ],
+  "person-crown": [
+    "People",
+    "admin leader"
+  ],
+  "person-location": [
+    "People",
+    "user map pin"
+  ],
+  "person-phone": [
+    "People",
+    "mobile user account"
+  ],
+  "person-window": [
+    "People",
+    "profile video browser"
+  ],
+  "jeans": [
+    "Clothing",
+    "denim pants pockets"
+  ],
+  "cardigan": [
+    "Clothing",
+    "knit sweater buttons"
+  ],
+  "trench-coat": [
+    "Clothing",
+    "belt outerwear"
+  ],
+  "poncho": [
+    "Clothing",
+    "cape shawl"
+  ],
+  "apron": [
+    "Clothing",
+    "kitchen chef cooking"
+  ],
+  "swimsuit": [
+    "Clothing",
+    "swim clothing beach"
+  ],
+  "jersey": [
+    "Clothing",
+    "team sports shirt"
+  ],
+  "puffer-jacket": [
+    "Clothing",
+    "winter coat warm"
+  ],
+  "gloves": [
+    "Clothing",
+    "hand winter fingers"
+  ],
+  "base-layer": [
+    "Clothing",
+    "thermal shirt clothes"
+  ],
+  "fedora": [
+    "Clothing",
+    "hat formal brim"
+  ],
+  "sun-hat": [
+    "Clothing",
+    "wide brim summer"
+  ],
+  "visor": [
+    "Clothing",
+    "tennis cap apparel"
+  ],
+  "party-mask": [
+    "Clothing",
+    "carnival masquerade"
+  ],
+  "backpack-hiking": [
+    "Clothing",
+    "camping bag travel"
+  ],
+  "duffel-bag": [
+    "Clothing",
+    "gym luggage sports"
+  ],
+  "clutch-bag": [
+    "Clothing",
+    "purse evening accessory"
+  ],
+  "tote-bag": [
+    "Clothing",
+    "fabric shopping reusable"
+  ],
+  "belt-buckle": [
+    "Clothing",
+    "waist accessory strap"
+  ],
+  "cufflink": [
+    "Clothing",
+    "suit accessory jewelry"
+  ],
+  "brooch": [
+    "Clothing",
+    "jewelry pin ornament"
+  ],
+  "lipstick": [
+    "Clothing",
+    "makeup cosmetics"
+  ],
+  "perfume": [
+    "Clothing",
+    "fragrance spray cosmetics"
+  ],
+  "nail-polish": [
+    "Clothing",
+    "manicure cosmetics bottle"
+  ],
+  "hair-clip": [
+    "Clothing",
+    "salon accessory"
+  ],
+  "sleeping-bag": [
+    "Travel",
+    "camping bedding"
+  ],
+  "camp-chair": [
+    "Travel",
+    "portable outdoor seat"
+  ],
+  "camp-table": [
+    "Travel",
+    "picnic portable fold"
+  ],
+  "tent-peg": [
+    "Travel",
+    "outdoor stake ground"
+  ],
+  "compass-rose": [
+    "Travel",
+    "cardinal directions north"
+  ],
+  "trail-mark": [
+    "Travel",
+    "hiking route sign"
+  ],
+  "binoculars": [
+    "Travel",
+    "scouting nature birding"
+  ],
+  "carabiner": [
+    "Travel",
+    "clip rock climbing"
+  ],
+  "rope-coil": [
+    "Travel",
+    "knot climbing safety"
+  ],
+  "climbing-pick": [
+    "Travel",
+    "ice mountaineering"
+  ],
+  "hiking-poles": [
+    "Travel",
+    "trekking walking support"
+  ],
+  "camp-stove": [
+    "Travel",
+    "gas portable cook"
+  ],
+  "firewood": [
+    "Travel",
+    "logs camp outdoor"
+  ],
+  "camp-lantern": [
+    "Travel",
+    "camping lamp"
+  ],
+  "headlamp": [
+    "Travel",
+    "hiking torch light"
+  ],
+  "water-bottle": [
+    "Travel",
+    "reusable flask travel"
+  ],
+  "canoe-life-ring": [
+    "Travel",
+    "rescue water throw"
+  ],
+  "fishing-reel": [
+    "Travel",
+    "rod line angling"
+  ],
+  "fishing-lure": [
+    "Travel",
+    "bait hook angling"
+  ],
+  "picnic-blanket": [
+    "Travel",
+    "camping rug"
+  ],
+  "canoe-rack": [
+    "Travel",
+    "water sports storage"
+  ],
+  "ski-goggles": [
+    "Travel",
+    "snow glasses sport"
+  ],
+  "ski-boot": [
+    "Travel",
+    "snow bindings sports"
+  ],
+  "snowshoe": [
+    "Travel",
+    "winter hiking footwear"
+  ],
+  "insect-repellent": [
+    "Travel",
+    "hiking spray bottle"
+  ],
+  "cursor-drag": [
+    "Actions",
+    "pointer move mouse"
+  ],
+  "cursor-help": [
+    "Actions",
+    "question tooltip pointer"
+  ],
+  "cursor-wait": [
+    "Actions",
+    "busy processing pointer"
+  ],
+  "cursor-text": [
+    "Actions",
+    "text selection caret"
+  ],
+  "pointer-target": [
+    "Actions",
+    "select aim click"
+  ],
+  "zoom-selection": [
+    "Actions",
+    "focus area magnifier"
+  ],
+  "click-ripple": [
+    "Actions",
+    "tap feedback touch"
+  ],
+  "drag-selection": [
+    "Actions",
+    "lasso resize select"
+  ],
+  "move-to-top": [
+    "Actions",
+    "arrange layer front"
+  ],
+  "move-to-bottom": [
+    "Actions",
+    "arrange layer back"
+  ],
+  "pan-view": [
+    "Actions",
+    "hand move canvas"
+  ],
+  "grab": [
+    "Actions",
+    "hand close drag"
+  ],
+  "rotate-gesture": [
+    "Actions",
+    "twist touch orientation"
+  ],
+  "swipe-back": [
+    "Actions",
+    "touch previous page"
+  ],
+  "pull-down": [
+    "Actions",
+    "drag sheet reveal"
+  ],
+  "tap-and-hold": [
+    "Actions",
+    "long press gesture"
+  ],
+  "copy-link": [
+    "Actions",
+    "clipboard url chain"
+  ],
+  "link-broken": [
+    "Actions",
+    "disconnect missing connection"
+  ],
+  "replace": [
+    "Actions",
+    "swap content arrows"
+  ],
+  "insert-above": [
+    "Actions",
+    "row table add"
+  ],
+  "insert-below": [
+    "Actions",
+    "table row add"
+  ],
+  "insert-column": [
+    "Actions",
+    "table grid add"
+  ],
+  "select-all": [
+    "Actions",
+    "check multiple choose"
+  ],
+  "deselect-all": [
+    "Actions",
+    "clear multiple selection"
+  ],
+  "resize-corner": [
+    "Actions",
+    "diagonal window grow"
+  ],
+  "pause-circle": [
+    "Media",
+    "audio control player"
+  ],
+  "play-circle": [
+    "Media",
+    "audio video player"
+  ],
+  "stop-circle": [
+    "Media",
+    "end recording player"
+  ],
+  "record-button": [
+    "Media",
+    "video capture recording"
+  ],
+  "repeat-one": [
+    "Media",
+    "loop audio track"
+  ],
+  "skip-silence": [
+    "Media",
+    "audio trim playback"
+  ],
+  "volume-low": [
+    "Media",
+    "sound quiet"
+  ],
+  "volume-high": [
+    "Media",
+    "sound loud"
+  ],
+  "microphone-off": [
+    "Media",
+    "mute audio input"
+  ],
+  "karaoke": [
+    "Media",
+    "singing voice microphone"
+  ],
+  "audio-spectrum": [
+    "Media",
+    "levels stereo"
+  ],
+  "sound-balance": [
+    "Media",
+    "left right stereo"
+  ],
+  "tape-recorder": [
+    "Media",
+    "audio recording deck"
+  ],
+  "cassette-reel": [
+    "Media",
+    "vintage tape analog"
+  ],
+  "compact-disc": [
+    "Media",
+    "music storage disc"
+  ],
+  "image-sequence": [
+    "Media",
+    "frames animation film"
+  ],
+  "camera-shutter": [
+    "Media",
+    "photo exposure"
+  ],
+  "camera-timer": [
+    "Media",
+    "timed photo capture"
+  ],
+  "camera-switch": [
+    "Media",
+    "flip lens selfie"
+  ],
+  "flash-on": [
+    "Media",
+    "camera lightning photo"
+  ],
+  "film-negative": [
+    "Media",
+    "analog photo strip"
+  ],
+  "movie-countdown": [
+    "Media",
+    "cinema film timer"
+  ],
+  "video-trim": [
+    "Media",
+    "editing cut clip"
+  ],
+  "subtitle-timing": [
+    "Media",
+    "captions text timeline"
+  ],
+  "broadcast-live": [
+    "Media",
+    "streaming signal antenna"
+  ],
+  "agent-assistant": [
+    "Intelligence",
+    "ai helper robot"
+  ],
+  "agent-team": [
+    "Intelligence",
+    "bots collaboration automation"
+  ],
+  "text-generation": [
+    "Intelligence",
+    "sparkles write draft"
+  ],
+  "code-generation": [
+    "Intelligence",
+    "automatic programming spark"
+  ],
+  "audio-generation": [
+    "Intelligence",
+    "voice synth ai"
+  ],
+  "video-generation": [
+    "Intelligence",
+    "movie ai clip"
+  ],
+  "smart-search": [
+    "Intelligence",
+    "intelligence find magnifier"
+  ],
+  "smart-reply": [
+    "Intelligence",
+    "instant response mail"
+  ],
+  "prompt-library": [
+    "Intelligence",
+    "templates saved instructions"
+  ],
+  "message-bot": [
+    "Intelligence",
+    "assistant chat"
+  ],
+  "reasoning-tree": [
+    "Intelligence",
+    "logic decision ai"
+  ],
+  "embedding-space": [
+    "Intelligence",
+    "model vector graph"
+  ],
+  "training-data": [
+    "Intelligence",
+    "dataset annotation labels"
+  ],
+  "model-layers": [
+    "Intelligence",
+    "ai stack layers"
+  ],
+  "model-parameters": [
+    "Intelligence",
+    "tuning sliders ai"
+  ],
+  "semantic-search": [
+    "Intelligence",
+    "meaning relationship discovery"
+  ],
+  "context-stack": [
+    "Intelligence",
+    "memory conversation history"
+  ],
+  "agent-tools": [
+    "Intelligence",
+    "settings automation bot"
+  ],
+  "ai-processor": [
+    "Intelligence",
+    "chip intelligence sparkle"
+  ],
+  "ai-writer": [
+    "Intelligence",
+    "compose text writing magic"
+  ],
+  "agent-loop": [
+    "Intelligence",
+    "repeat task automation"
+  ],
+  "machine-vision": [
+    "Intelligence",
+    "recognition scan eye"
+  ],
+  "data-spark": [
+    "Intelligence",
+    "analytics insight graph"
+  ],
+  "auto-crop": [
+    "Intelligence",
+    "image resize detection"
+  ],
+  "word-prediction": [
+    "Intelligence",
+    "autocomplete text suggestion"
+  ],
+  "checkout": [
+    "Commerce",
+    "pay cart complete"
+  ],
+  "cart-full": [
+    "Commerce",
+    "basket order items"
+  ],
+  "cart-speed": [
+    "Commerce",
+    "express checkout fast"
+  ],
+  "paper-bag": [
+    "Commerce",
+    "grocery carryout"
+  ],
+  "shop-open": [
+    "Commerce",
+    "hours store sign"
+  ],
+  "loyalty-card": [
+    "Commerce",
+    "rewards points customer"
+  ],
+  "discount-badge": [
+    "Commerce",
+    "percentage sale"
+  ],
+  "discount-ticket": [
+    "Commerce",
+    "price coupon percentage"
+  ],
+  "gift-bow": [
+    "Commerce",
+    "present ribbon decoration"
+  ],
+  "wrapped-box": [
+    "Commerce",
+    "package present delivery"
+  ],
+  "barcode-read": [
+    "Commerce",
+    "scan product tag"
+  ],
+  "in-stock": [
+    "Commerce",
+    "inventory check warehouse"
+  ],
+  "order-packed": [
+    "Commerce",
+    "box tape shipping"
+  ],
+  "delivery-bike": [
+    "Commerce",
+    "cargo cycle transport"
+  ],
+  "package-air": [
+    "Commerce",
+    "air freight shipping"
+  ],
+  "package-fragile": [
+    "Commerce",
+    "breakable shipping glass"
+  ],
+  "invoice-paid": [
+    "Commerce",
+    "receipt paid check"
+  ],
+  "cash-withdraw": [
+    "Finance",
+    "atm money banknote"
+  ],
+  "cash-deposit": [
+    "Finance",
+    "bank money insert"
+  ],
+  "contactless-card": [
+    "Finance",
+    "payment wireless"
+  ],
+  "split-payment": [
+    "Finance",
+    "expense divide bill"
+  ],
+  "fundraising": [
+    "Finance",
+    "campaign savings donations"
+  ],
+  "savings-goal": [
+    "Finance",
+    "piggy target finance"
+  ],
+  "investment-return": [
+    "Finance",
+    "chart arrow coin"
+  ],
+  "interest-cycle": [
+    "Finance",
+    "recurring savings"
+  ],
+  "musical-note": [
+    "Music",
+    "song melody"
+  ],
+  "treble-clef": [
+    "Music",
+    "music staff notation"
+  ],
+  "bass-clef": [
+    "Music",
+    "music staff notation"
+  ],
+  "music-rest": [
+    "Music",
+    "pause quarter silence"
+  ],
+  "sharp-note": [
+    "Music",
+    "accidental music pitch"
+  ],
+  "flat-note": [
+    "Music",
+    "accidental music pitch"
+  ],
+  "music-score": [
+    "Music",
+    "stave notes song"
+  ],
+  "electric-guitar": [
+    "Music",
+    "rock music"
+  ],
+  "banjo": [
+    "Music",
+    "strings folk music"
+  ],
+  "cello": [
+    "Music",
+    "orchestra strings instrument"
+  ],
+  "music-stand": [
+    "Music",
+    "orchestra sheet book"
+  ],
+  "xylophone": [
+    "Music",
+    "percussion bars music"
+  ],
+  "bongo": [
+    "Music",
+    "drums percussion rhythm"
+  ],
+  "snare": [
+    "Music",
+    "drum percussion sticks"
+  ],
+  "gong": [
+    "Music",
+    "instrument cymbal percussion"
+  ],
+  "harmonica": [
+    "Music",
+    "wind instrument blues"
+  ],
+  "kalimba": [
+    "Music",
+    "thumb piano instrument"
+  ],
+  "bagpipes": [
+    "Music",
+    "folk wind instrument"
+  ],
+  "synthesizer": [
+    "Music",
+    "audio keyboard electronic"
+  ],
+  "drum-machine": [
+    "Music",
+    "pads sequencer sampler"
+  ],
+  "audio-amplifier": [
+    "Music",
+    "amp speaker stage"
+  ],
+  "guitar-pick": [
+    "Music",
+    "plectrum strings"
+  ],
+  "guitar-pedal": [
+    "Music",
+    "effects stompbox"
+  ],
+  "tuning-pegs": [
+    "Music",
+    "guitar strings headstock"
+  ],
+  "musical-chime": [
+    "Music",
+    "hanging percussion"
+  ],
+  "lion": [
+    "Nature",
+    "animal safari mane"
+  ],
+  "tiger": [
+    "Nature",
+    "feline striped wildlife"
+  ],
+  "bear": [
+    "Nature",
+    "wildlife forest animal"
+  ],
+  "wolf": [
+    "Nature",
+    "forest canine wild"
+  ],
+  "boar": [
+    "Nature",
+    "wild pig snout"
+  ],
+  "cow": [
+    "Nature",
+    "milk dairy cattle farm"
+  ],
+  "sheep": [
+    "Nature",
+    "lamb wool farm"
+  ],
+  "goat": [
+    "Nature",
+    "mountain farm animal"
+  ],
+  "pig": [
+    "Nature",
+    "farm animal livestock"
+  ],
+  "horse": [
+    "Nature",
+    "stable equestrian farm"
+  ],
+  "duck": [
+    "Nature",
+    "pond bird water"
+  ],
+  "chicken": [
+    "Nature",
+    "hen farm poultry"
+  ],
+  "goose": [
+    "Nature",
+    "waterfowl long neck"
+  ],
+  "parrot": [
+    "Nature",
+    "tropical bird"
+  ],
+  "kiwi-bird": [
+    "Nature",
+    "flightless wildlife bird"
+  ],
+  "raven": [
+    "Nature",
+    "black bird crow"
+  ],
+  "safari-giraffe": [
+    "Nature",
+    "wildlife long neck"
+  ],
+  "rhino": [
+    "Nature",
+    "rhinoceros safari"
+  ],
+  "hippo": [
+    "Nature",
+    "hippopotamus river"
+  ],
+  "monkey": [
+    "Nature",
+    "primate jungle"
+  ],
+  "chameleon": [
+    "Nature",
+    "lizard reptile"
+  ],
+  "gecko": [
+    "Nature",
+    "reptile sticky lizard"
+  ],
+  "snake": [
+    "Nature",
+    "reptile serpent"
+  ],
+  "tortoise": [
+    "Nature",
+    "reptile shell land"
+  ],
+  "scorpion": [
+    "Nature",
+    "desert arachnid"
+  ],
+  "confetti": [
+    "Celebrations",
+    "celebration launch party"
+  ],
+  "party-horn": [
+    "Celebrations",
+    "blower noise celebration"
+  ],
+  "party-glasses": [
+    "Celebrations",
+    "costume fun"
+  ],
+  "birthday-candle": [
+    "Celebrations",
+    "cake flame"
+  ],
+  "birthday-card": [
+    "Celebrations",
+    "celebration greeting"
+  ],
+  "cake-slice": [
+    "Celebrations",
+    "dessert birthday"
+  ],
+  "party-balloons": [
+    "Celebrations",
+    "celebration birthday"
+  ],
+  "celebration-toast": [
+    "Celebrations",
+    "champagne cheers"
+  ],
+  "invitation": [
+    "Celebrations",
+    "wedding envelope heart"
+  ],
+  "wedding-bells": [
+    "Celebrations",
+    "marriage pair"
+  ],
+  "wedding-arch": [
+    "Celebrations",
+    "ceremony love flowers"
+  ],
+  "ring-box": [
+    "Celebrations",
+    "proposal engagement jewelry"
+  ],
+  "bouquet-wrap": [
+    "Celebrations",
+    "flowers gift celebration"
+  ],
+  "festival-lantern": [
+    "Celebrations",
+    "lights holiday celebration"
+  ],
+  "sky-lantern": [
+    "Celebrations",
+    "light festival flame"
+  ],
+  "firecracker": [
+    "Celebrations",
+    "festival spark fireworks"
+  ],
+  "firework-burst": [
+    "Celebrations",
+    "celebration sparkle"
+  ],
+  "mistletoe": [
+    "Celebrations",
+    "winter holly berries"
+  ],
+  "stocking": [
+    "Celebrations",
+    "holiday sock gift"
+  ],
+  "candy-cane": [
+    "Celebrations",
+    "sweet holiday treat"
+  ],
+  "snow-globe": [
+    "Celebrations",
+    "festive winter ornament"
+  ],
+  "pumpkin": [
+    "Celebrations",
+    "autumn harvest lantern"
+  ],
+  "easter-egg": [
+    "Celebrations",
+    "spring holiday decorated"
+  ],
+  "award-ribbon": [
+    "Celebrations",
+    "prize first place win"
+  ],
+  "laurel": [
+    "Celebrations",
+    "honor victory wreath"
+  ],
+  "sun-halo": [
+    "Weather",
+    "summer bright sunshine"
+  ],
+  "sunset-sea": [
+    "Weather",
+    "horizon ocean holiday"
+  ],
+  "moonrise": [
+    "Weather",
+    "night mountain dusk"
+  ],
+  "aurora": [
+    "Weather",
+    "northern lights sky"
+  ],
+  "snow-cloud": [
+    "Weather",
+    "winter flakes sky"
+  ],
+  "dust-storm": [
+    "Weather",
+    "desert sand weather"
+  ],
+  "wind-turbulence": [
+    "Weather",
+    "gust aviation breeze"
+  ],
+  "wind-chill": [
+    "Weather",
+    "cold breeze ice"
+  ],
+  "heat-index": [
+    "Weather",
+    "temperature sun hot"
+  ],
+  "flood": [
+    "Weather",
+    "high water warning house"
+  ],
+  "thunderstorm": [
+    "Weather",
+    "storm cloud rain"
+  ],
+  "thermometer-cold": [
+    "Weather",
+    "winter temperature"
+  ],
+  "cloud-moon": [
+    "Weather",
+    "overcast night"
+  ],
+  "timer-reset": [
+    "Time",
+    "countdown restart"
+  ],
+  "alarm-snooze": [
+    "Time",
+    "sleep wake clock"
+  ],
+  "alarm-digital": [
+    "Time",
+    "clock wake display"
+  ],
+  "time-forward": [
+    "Time",
+    "skip ahead clock"
+  ],
+  "time-back": [
+    "Time",
+    "rewind clock"
+  ],
+  "weekly-repeat": [
+    "Time",
+    "schedule recurring planner"
+  ],
+  "deadline-flag": [
+    "Time",
+    "schedule milestone calendar"
+  ],
+  "work-shift": [
+    "Time",
+    "day clock hours"
+  ],
+  "sandglass-flow": [
+    "Time",
+    "time running timer"
+  ],
+  "watch-pocket": [
+    "Time",
+    "chain clock antique"
+  ],
+  "time-split": [
+    "Time",
+    "lap timer intervals"
+  ],
+  "calendar-event": [
+    "Time",
+    "appointment reminder"
   ]
 }

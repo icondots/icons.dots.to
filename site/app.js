@@ -1,5 +1,5 @@
 import { loadExplorer } from "./catalog.js";
-import { local, presets } from "./motion.js";
+import { local, presets, motionIndex } from "./motion.js";
 import {
   families,
   sizes,
@@ -13,7 +13,12 @@ import {
   search,
 } from "./render.js";
 const $ = (id) => document.getElementById(id);
-const { icons, byId, ensureTerms, ensure: loadDrawing } = await loadExplorer();
+const {
+  icons,
+  byId,
+  ensureTerms,
+  ensure: loadDrawing,
+} = await loadExplorer(motionIndex, local, presets);
 
 // Module paths come only from the compiled motion table. Previews never
 // need the keyframes, but selection and direct links must await both.

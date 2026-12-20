@@ -1,7 +1,7 @@
-import { expandCatalog, explorer } from "../site/catalog.js";
+import { expandCatalog, explorer, registerEffects } from "../site/catalog.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { local } from "../site/motion.js";
+import { local, presets } from "../site/motion.js";
 import { readFileSync, statSync, readdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import {
@@ -97,12 +97,12 @@ test("compact catalog and original source counts", () => {
   const compact = JSON.parse(read("dist/site/catalog.json"));
   assert.deepEqual(expandCatalog(compact), all);
   const originals = all.filter((i) => !i.action);
-  assert(originals.length >= 1800);
+  assert(originals.length >= 2500);
   const names = new Set(
     originals.flatMap((i) => families.flatMap((f) => motions(i, f))),
   );
   names.delete("Still");
-  assert(names.size >= 800);
+  assert(names.size >= 1000);
   const byId = new Map(originals.map((i) => [i.id, i]));
   for (const row of all.filter((i) => i.action)) {
     assert(byId.has(row.base));
@@ -174,6 +174,7 @@ test("search loads all synonyms once and recovers from incomplete metadata", asy
 test("deferred effects match all canonical keyframes and pivots", async () => {
   const bundle = read("dist/site/app.js");
   const index = JSON.parse(read("dist/site/explorer.json"));
+  const files = Array(index.sheets.length).fill(null);
   const deferred = new Set(
     index.drawings
       .filter(([id, , , art]) => art.sheet !== undefined && local[id])
@@ -188,9 +189,38 @@ test("deferred effects match all canonical keyframes and pivots", async () => {
     for (const [id, motion] of Object.entries(effects)) {
       assert(deferred.delete(id), id);
       assert.deepEqual(motion, local[id], id);
+      const [, , , { sheet }] = index.drawings.find((row) => row[0] === id);
+      if (files[sheet]) assert.equal(files[sheet], file);
+      files[sheet] = file;
     }
   }
   assert.equal(deferred.size, 0);
+  assert(bundle.includes(index.revision));
+  const recovery = JSON.parse(read("dist/site/recovery.json"));
+  assert.deepEqual(
+    expandCatalog(recovery),
+    JSON.parse(read("dist/site/icons.json")),
+  );
+  assert.deepEqual(recovery.local, local);
+  assert.deepEqual(recovery.presets, presets);
+  // Preserve sheet order and empty slots so every deep link loads its own effects.
+  assert(bundle.includes(JSON.stringify(files)), "compiled motion sheet order");
+  const descriptors = {};
+  assert.throws(
+    () => registerEffects(index, { revision: "stale", files }, descriptors),
+    /Stale/,
+  );
+  assert.deepEqual(descriptors, {});
+  registerEffects(index, { revision: index.revision, files }, descriptors);
+  for (const [id, , , art] of index.drawings) {
+    if (art.sheet === undefined || !local[id]) assert(!descriptors[id], id);
+    else
+      assert.deepEqual(
+        descriptors[id],
+        [...local[id].slice(0, 2), null, null, files[art.sheet]],
+        id,
+      );
+  }
   assert(!bundle.includes(local["screen-reader"][2]));
 });
 test("client budget and per-icon isolation", () => {

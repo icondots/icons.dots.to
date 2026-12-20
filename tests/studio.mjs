@@ -213,7 +213,16 @@ try {
   await tab("Match");
   // Compare rendered samples against the complete index, including a
   // drawing at the end of the catalog, on cold and warm caches.
-  for (const id of ["observatory", "screen-reader", "sun", "integral"]) {
+  const lastDrawing = Object.keys(
+    JSON.parse(readFileSync("catalog.json", "utf8")),
+  ).at(-1);
+  for (const id of [
+    "observatory",
+    "screen-reader",
+    "sun",
+    "integral",
+    lastDrawing,
+  ]) {
     const name = await p.evaluate(async (id) => {
       const { svg } = await import("/render.js");
       const { raster } = await import("/export.js");

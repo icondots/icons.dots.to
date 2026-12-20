@@ -66,6 +66,8 @@ try {
       initialResources.add(new URL(r.url()).pathname);
     if (r.url().includes("/drawing-")) sheets.push(r.url());
   });
+  // A prior release cached at the bare script URL must never run here.
+  await p.route("**/app.js", (route) => route.abort());
   await p.goto(host);
   await p.waitForSelector(".tile", { timeout: 4000 });
   await p.evaluate(() => document.fonts.ready);
@@ -77,6 +79,72 @@ try {
     "/explorer.json",
     "/style.css",
   ]);
+  // A cached index or cached application may be older than the deployment.
+  for (const oldApp of [false, true]) {
+    const stale = await ctx.newPage();
+    const outdated = JSON.parse(
+      readFileSync("dist/site/explorer.json", "utf8"),
+    );
+    const revision = outdated.revision;
+    outdated.revision = "old";
+    const recovery = new Set();
+    stale.on("request", (request) =>
+      recovery.add(new URL(request.url()).pathname),
+    );
+    if (oldApp) {
+      const bundle = readFileSync("dist/site/app.js", "utf8");
+      await stale.route("**/app.js?v=*", (route) =>
+        route.fulfill({
+          contentType: "text/javascript",
+          body: bundle.replace(revision, "old"),
+        }),
+      );
+    } else
+      await stale.route("**/explorer.json", (route) =>
+        route.fulfill({ json: outdated }),
+      );
+    // Unversioned fallbacks can still be cached from an earlier release.
+    await stale.route("**/motion.js", (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: "export const local = {}, presets = {};",
+      }),
+    );
+    await stale.route("**/catalog.json", (route) =>
+      route.fulfill({ json: { drawings: [], actions: {} } }),
+    );
+    await stale.goto(host + "/?icon=calendar-event&motion=EventStar");
+    await stale.waitForSelector("#art svg .piece-mark", { timeout: 7500 });
+    assert.equal(await stale.inputValue("#motion"), "EventStar");
+    assert.equal(new URL(stale.url()).searchParams.get("motion"), "EventStar");
+    assert(recovery.has("/recovery.json"));
+    assert.equal(
+      await stale.locator(".tile").count(),
+      JSON.parse(readFileSync("dist/site/icons.json")).length,
+    );
+    await stale.close();
+  }
+  // A rollback may serve a revisionless index and only the older public files.
+  const rollback = await ctx.newPage();
+  const legacy = JSON.parse(readFileSync("dist/site/explorer.json", "utf8"));
+  delete legacy.revision;
+  await rollback.route("**/explorer.json", (route) =>
+    route.fulfill({ json: legacy }),
+  );
+  await rollback.route("**/recovery.json", (route) =>
+    route.fulfill({ status: 404 }),
+  );
+  const legacyIcons = JSON.parse(
+    readFileSync("dist/site/icons.json", "utf8"),
+  ).filter((i, index) => index < 128 || i.id === "screen-reader");
+  await rollback.route("**/icons.json", (route) =>
+    route.fulfill({ json: legacyIcons }),
+  );
+  await rollback.goto(host + "/?icon=screen-reader&motion=Narrate");
+  await rollback.waitForSelector("#art svg .piece-line", { timeout: 7500 });
+  assert.equal(await rollback.inputValue("#motion"), "Narrate");
+  assert.equal(await rollback.locator(".tile").count(), legacyIcons.length);
+  await rollback.close();
   const searchPage = await ctx.newPage();
   searchPage.setDefaultTimeout(7500);
   let queries = 0,
@@ -114,7 +182,10 @@ try {
   await searchPage
     .getByRole("button", { name: "Solar panel", exact: true })
     .waitFor();
-  assert.equal(await searchPage.locator(".tile").count(), 1);
+  assert.deepEqual(
+    (await searchPage.locator(".tile span").allTextContents()).sort(),
+    ["Solar panel", "Solar roof"],
+  );
   assert.equal(await searchPage.isVisible("#partial"), false);
   await searchPage.fill("#query", "eucalyptus");
   await searchPage
@@ -295,8 +366,15 @@ try {
   await p.keyboard.press("Tab");
   await p.keyboard.press("/");
   await p.keyboard.type("magnifier");
-  assert.equal(await tiles.count(), 1);
-  await tiles.first().click();
+  assert.deepEqual((await tiles.locator("span").allTextContents()).sort(), [
+    "Search",
+    "Smart search",
+    "Zoom selection",
+  ]);
+  await p
+    .locator("#gallery")
+    .getByRole("button", { name: "Search", exact: true })
+    .click();
   await p.click("#filter");
   await p.selectOption("#cat", "Time");
   assert.equal(await tiles.count(), 0);
@@ -306,7 +384,10 @@ try {
   await p.click('button[title="Favorites"]');
   assert.equal(await tiles.count(), 1);
   await p.click('button[title="All icons"]');
-  await p.click('.tile:has-text("Sun")');
+  await p
+    .locator("#gallery")
+    .getByRole("button", { name: "Sun", exact: true })
+    .click();
   await p.selectOption("#family", "Duet");
   await p.selectOption("#detail", "Detailed");
   await p.locator("#size").fill("6");

@@ -110,14 +110,49 @@ export function explorer(
   }
   return { icons, byId: (id) => byId.get(id), ensure, ensureTerms };
 }
-export async function loadExplorer() {
+export function registerEffects(index, manifest, local) {
+  if (!manifest) return;
+  if (index.revision !== manifest.revision) throw Error("Stale motion index");
+  for (const [id, , , art, name, part] of index.drawings) {
+    if (!name) continue;
+    const file = manifest.files[art.sheet];
+    if (!file) throw Error("Missing motion sheet");
+    local[id] = [name, part, null, null, file];
+  }
+}
+export async function loadExplorer(manifest, local, presets) {
   try {
     const response = await fetch("/explorer.json");
     if (!response.ok) throw Error("Unavailable index");
-    return explorer(await response.json());
+    const index = await response.json();
+    const result = explorer(index);
+    registerEffects(index, manifest, local);
+    return result;
   } catch {
-    // Older static caches may only contain the full compact index.
-    const icons = await loadCatalog();
+    // Either the app or the index may be older than the deployment.
+    // Fetch current geometry and effects together at a stable address.
+    let icons;
+    if (manifest) {
+      let full;
+      const fresh = { cache: "no-store" };
+      try {
+        const response = await fetch("/recovery.json", fresh);
+        if (!response.ok) throw Error("Unavailable recovery file");
+        full = await response.json();
+        icons = expandCatalog(full);
+      } catch {
+        // Releases before the combined file shipped both of these assets.
+        const response = await fetch("/icons.json", fresh);
+        if (!response.ok) throw Error("Could not load catalog");
+        icons = await response.json();
+        full = await import(
+          new URL("./motion.js?v=" + manifest.revision, import.meta.url).href
+        );
+      }
+      for (const id of Object.keys(local)) delete local[id];
+      Object.assign(local, full.local);
+      Object.assign(presets, full.presets);
+    } else icons = await loadCatalog();
     return {
       icons,
       byId: (id) => icons.find((i) => i.id === id),

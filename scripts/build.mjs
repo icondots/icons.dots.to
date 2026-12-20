@@ -94,7 +94,11 @@ for (let offset = initial; offset < drawings.length; offset += sheetSize) {
       4 * Number(layered(art, { size: 24 })) +
       8 * Number(layered(art, { size: 12 }));
     terms[id] = tags;
-    preview.push([id, category, "", { sheet, flags }]);
+    const row = [id, category, "", { sheet, flags }];
+    // The catalog already carries the ID. Keep filter labels beside it so
+    // the initial application bundle does not repeat every animated ID.
+    if (local[id]) row.push(local[id][0], local[id][1]);
+    preview.push(row);
   }
 }
 // Searching needs all synonyms. Opening a single drawing only needs its own sheet.
@@ -104,27 +108,21 @@ const synonyms =
   createHash("sha256").update(tags).digest("hex").slice(0, 16) +
   ".json";
 write(web + synonyms, tags);
-write(
-  web + "explorer.json",
-  JSON.stringify({
-    drawings: preview,
-    actions: compact.actions,
-    sheets,
-    synonyms,
-  }),
-);
 write(web + "icons.json", JSON.stringify(icons));
 
 // Only the gallery needs a compact renderer. Studio, public modules and
 // packages keep the complete synchronous implementation for offline use.
 const shared = { ...presets };
 const descriptors = { ...local };
+const motionSheets = [];
 for (let offset = initial; offset < drawings.length; offset += sheetSize) {
   const effects = {};
+  const sheet = motionSheets.push(null) - 1;
   for (const [id] of drawings.slice(offset, offset + sheetSize)) {
     if (!local[id]) continue;
     effects[id] = local[id];
     delete shared[local[id][0]];
+    delete descriptors[id];
   }
   if (!Object.keys(effects).length) continue;
   const source = "export default " + JSON.stringify(effects);
@@ -133,9 +131,28 @@ for (let offset = initial; offset < drawings.length; offset += sheetSize) {
     createHash("sha256").update(source).digest("hex").slice(0, 16) +
     ".js";
   write(web + chunk, source);
-  for (const [id, [name, part]] of Object.entries(effects))
-    descriptors[id] = [name, part, null, null, chunk];
+  motionSheets[sheet] = chunk;
 }
+// Cross-release caches must never pair an index with another build's
+// animation modules. Only the compiled bundle supplies import paths.
+const recovery = JSON.stringify({ ...compact, local, presets });
+const revision = createHash("sha256")
+  .update(recovery)
+  .update(JSON.stringify([sheets, motionSheets]))
+  .digest("hex")
+  .slice(0, 16);
+// Recover artwork and keyframes atomically when an old preview index is cached.
+write(web + "recovery.json", recovery);
+write(
+  web + "explorer.json",
+  JSON.stringify({
+    drawings: preview,
+    actions: compact.actions,
+    sheets,
+    synonyms,
+    revision,
+  }),
+);
 await build({
   entryPoints: ["site/app.js"],
   bundle: true,
@@ -150,6 +167,7 @@ await build({
           const data = {
             transitions,
             universal,
+            motionIndex: { revision, files: motionSheets },
             local: descriptors,
             presets: shared,
           };
@@ -165,6 +183,18 @@ await build({
     },
   ],
 });
+// Fresh HTML must not reuse a pre-revision explorer from a browser cache.
+const appHash = createHash("sha256")
+  .update(read(web + "app.js"))
+  .digest("hex")
+  .slice(0, 16);
+write(
+  web + "index.html",
+  read(web + "index.html", "utf8").replace(
+    'src="/app.js"',
+    'src="/app.js?v=' + appHash + '"',
+  ),
+);
 for (const name of [
   "render.js",
   "design.js",
