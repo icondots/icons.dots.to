@@ -2,7 +2,7 @@ import { zipSync } from "./zip.js";
 import { raster } from "./export.js";
 
 // Sample the actual browser animation at a deterministic series of times.
-export async function sequence(source, res, asArchive) {
+export async function sequence(source, res, asArchive, labels) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches)
     throw Error("Motion is disabled by your system preference");
   const holder = document.createElement("div");
@@ -32,6 +32,10 @@ export async function sequence(source, res, asArchive) {
       // Preserve the actual endpoint even for reverse playback.
       animation.effect.updateTiming({ fill: "both" });
     }
+    if (asArchive === "Vector Lottie") {
+      const { vector } = await import("./vector.js");
+      return vector(root.firstElementChild, animations, duration, res, labels);
+    }
     const count = Math.max(
       6,
       Math.min(72 - times.size + 2, Math.ceil((duration - start) * 0.024)),
@@ -46,6 +50,8 @@ export async function sequence(source, res, asArchive) {
       });
       const original = root.firstElementChild,
         copy = original.cloneNode(true);
+      // Resolve inherited currentColor consistently for whole and part motion.
+      copy.style.color = getComputedStyle(original).color;
       const nodes = [...original.querySelectorAll("*")],
         clones = copy.querySelectorAll("*");
       for (const element of new Set(animations.map((a) => a.effect.target))) {

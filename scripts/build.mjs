@@ -28,6 +28,14 @@ buildSync({
   minify: true,
   banner: { js: "/*! " + read("node_modules/fflate/LICENSE", "utf8") + " */" },
 });
+buildSync({
+  entryPoints: ["site/vector.js"],
+  bundle: true,
+  format: "esm",
+  outfile: web + "vector.js",
+  minify: true,
+  banner: { js: "/*! " + read("node_modules/svgpath/LICENSE", "utf8") + " */" },
+});
 for (const dir of ["react", "vue", "icons", "svg"])
   mkdir(pkg + dir, { recursive: true });
 const json = (file) => JSON.parse(read(file, "utf8"));

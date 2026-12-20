@@ -4,7 +4,7 @@ This update adds 236 original drawings. The catalog now has 500 standalone drawi
 
 ## Scope and next milestones
 
-The long-term targets of 2,500 and 10,000 independent designs are still open. Count new drawings separately from actions, styles and sizes. Additional native integrations, thousands of individually authored animations, synchronized team workspaces, editable vector Lottie and a complete translation catalog remain future work. Studio Gallery includes curated examples. Requests, gallery submissions and voting use GitHub issues. WebM uses a white background. Lottie uses embedded image layers. Avoid publishing unverifiable counts or promising registry availability.
+The long-term targets of 2,500 and 10,000 independent designs are still open. Count new drawings separately from actions, styles and sizes. Additional native integrations, thousands of individually authored animations, synchronized team workspaces and a complete translation catalog remain future work. Studio Gallery includes curated examples. Requests, gallery submissions and voting use GitHub issues. WebM uses a white background. Studio exports editable vector Lottie for compatible artwork and offers embedded PNG frames for browser effects. Avoid publishing unverifiable counts or promising registry availability.
 
 ## Checks
 
