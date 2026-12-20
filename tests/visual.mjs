@@ -1,4 +1,5 @@
 import { serve } from "../scripts/serve.mjs";
+import { families } from "../site/design.js";
 import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 import { once } from "node:events";
@@ -394,7 +395,18 @@ try {
     .locator("#gallery")
     .getByRole("button", { name: "Sun", exact: true })
     .click();
+  const styles = p.locator("#styles button");
+  assert.deepEqual(await styles.allTextContents(), families);
+  assert.equal(await p.locator("#allStyles").count(), 0);
+  const activeStyle = p.locator('#styles [aria-pressed="true"]');
+  for (const family of families) {
+    await p.locator(`#styles button[title="${family}"]`).press("Enter");
+    assert.equal(await activeStyle.textContent(), family);
+    assert.equal(await p.inputValue("#family"), family);
+    assert.equal(new URL(p.url()).searchParams.get("family"), family);
+  }
   await p.selectOption("#family", "Duet");
+  assert.equal(await activeStyle.textContent(), "Duet");
   await p.selectOption("#detail", "Detailed");
   await p.locator("#size").fill("6");
   await p.locator("#weight").fill("2");
@@ -446,8 +458,16 @@ try {
   }
   await p.keyboard.press("Escape");
   await p.click("#restore");
-  for (const width of [1440, 1024, 768, 428, 375, 320]) {
+  for (const width of [1440, 1024, 801, 768, 428, 375, 320]) {
     await p.setViewportSize({ width, height: 844 });
+    assert(
+      await styles.evaluateAll((buttons) =>
+        buttons.every(
+          (b) => b.clientWidth > 0 && b.scrollWidth <= b.clientWidth,
+        ),
+      ),
+      `Style labels must fit at ${width}px`,
+    );
     assert(
       await p.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
