@@ -2,6 +2,14 @@
 
 Run npm ci and npm run build. Start the local server with npm start. All archives are generated under dist/site. The public website uses root paths. Keep the loader and its sibling JSON files together when self-hosting. The versioned loader is a preview and older versions require retaining their directories on upgrades.
 
+## Team collections
+
+In Studio, open **Kits** and connect a dedicated folder on a shared drive or a locally synced folder. Give teammates read and write access through the storage provider. Each participant connects the same folder and grants access in their browser. This needs HTTPS or localhost and a browser with the File System Access directory picker. Reconnect after reloading the page. Other browsers can still exchange kit JSON.
+
+Choose **Share a copy of the local kit** to create a team collection. Local kits, favorites and drafts remain separate. Use the team controls to add the active drawing, replace or remove a member, or copy a team version back to local kits. Studio checks for incoming changes every six seconds while Kits is visible. The drive handles transport, permissions, availability and backups. Studio has no hosted team service.
+
+Each edit writes a new JSON revision. Anyone with folder access may see the entire history, including names, labels and removed drawings. Use a dedicated folder with trusted collaborators. Keep revision files intact. If two people save independently, compare the branches, copy both to local kits as needed, then select **Keep this version** on the desired branch. Add missing drawings back from your local copies. Earlier files remain on disk. A stale write pauses sync so you can refresh and retry. Each revision holds up to 128 drawings and 2 MB. Start a new folder before reaching 5,000 revision files.
+
 ## Web and design
 
 - The explorer can copy SVG, framework code, an image URL or a Web Component. Studio adds positioning, badges, tiling, gradient paint, mirroring, rotation, local history and project kits. The JSON export contains layer data. A kit is an array of those arrays.

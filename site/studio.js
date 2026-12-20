@@ -1,3 +1,4 @@
+import { teamPanel } from "./team.js";
 import { loadCatalog } from "./catalog.js";
 import {
   families,
@@ -547,6 +548,20 @@ try {
   message("Local kits unavailable");
 }
 const current = () => kits[selected].items;
+teamPanel({
+  validateKit,
+  local: () => kits[selected],
+  copy: create,
+  drawing: () => structuredClone(layers),
+  title: (list) => catalog.get(list[0].id).name,
+  open: (list) => {
+    remember();
+    layers = list;
+    index = 0;
+    refresh();
+  },
+  render,
+});
 function storageWarning(reason) {
   $("storageWarning").hidden = false;
   $("storageWarning").textContent =
