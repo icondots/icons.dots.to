@@ -1,10 +1,10 @@
 # Studio preview 0.2.0
 
-This update adds 236 original drawings. The catalog now has 500 standalone drawings and 259 composed actions, giving 759 addressable entries and 9,108 static SVGs across twelve treatments. 59 standalone designs have extra optical geometry. The renderer exposes 100 named motions across the catalog, plus Still. The studio supports original SVG, raster exports, local kits and editable compositions.
+This update adds 286 original drawings. The catalog now has 550 standalone drawings and 259 composed actions, giving 809 addressable entries and 9,708 static SVGs across twelve treatments. 68 standalone designs have extra optical geometry. The renderer exposes 150 named motions across the catalog, plus Still. The studio supports original SVG, raster exports, local kits and editable compositions.
 
 ## Scope and next milestones
 
-The long-term targets of 2,500 and 10,000 independent designs are still open. Count new drawings separately from actions, styles and sizes. Additional native integrations, thousands of individually authored animations, synchronized team workspaces and a complete translation catalog remain future work. Studio Gallery includes curated examples. Requests, gallery submissions and voting use GitHub issues. WebM uses a white background. Studio exports editable vector Lottie for compatible artwork and offers embedded PNG frames for browser effects. Avoid publishing unverifiable counts or promising registry availability.
+The next catalog targets are 2,500 independent drawings and 1,000 named animations. Count new drawings separately from actions, styles and sizes. Studio supports synchronized team collections through a shared folder in compatible browsers. Your storage provider handles access and file synchronization. Public package listings and native Figma verification remain pending. Studio Gallery includes curated examples. Requests, gallery submissions and voting use GitHub issues. WebM uses a white background. Studio exports editable vector Lottie for compatible artwork and offers embedded PNG frames for browser effects. Avoid publishing unverifiable counts or promising registry availability.
 
 ## Checks
 

@@ -9,7 +9,7 @@ export function readIcon(xml) {
   const icon = {};
   for (const row of lines) {
     const match =
-      /^  <path data-part="(body|mark|line|fine|etch|micro)" (?:opacity="0.8" |display="none" )?d="(M[0-9., aAzZqQhHvVlLcCsStTmM-]+)"\/>$/.exec(
+      /^  <path data-part="(body|mark|inset|line|fine|etch|micro)" (?:opacity="0.8" |display="none" )?d="(M[0-9., aAzZqQhHvVlLcCsStTmM-]+)"\/>$/.exec(
         row,
       );
     assert(match && row.length < 1600, row);
@@ -31,6 +31,6 @@ export function readIcon(xml) {
   }
   assert(icon.body || icon.line);
   assert(!icon.micro || icon.mark);
-  assert(icon.body || !(icon.mark || icon.etch));
+  assert(icon.body || !(icon.mark || icon.inset || icon.etch));
   return icon;
 }

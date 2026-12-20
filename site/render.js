@@ -216,6 +216,7 @@ export function svg(icon, options = {}) {
   const stroke = family === "Pop" ? o.third : secondary;
   const marks = [
     (level === "Micro" && icon.micro) || icon.mark,
+    ink && icon.inset,
     level === "Detailed" && icon.etch,
   ]
     .filter(Boolean)
@@ -241,7 +242,11 @@ export function svg(icon, options = {}) {
       morphNames.has(motion) && role === "line"
         ? ' class="morph"'
         : role === part
-          ? ' class="piece-' + part + '" style="transform-origin:12px 12px"'
+          ? ' class="piece-' +
+            part +
+            '" style="transform-origin:' +
+            (local[icon.id][3] ?? "12px 12px") +
+            '"'
           : "";
     return '<path d="' + d + '"' + attrs + draw + klass + "/>";
   }
@@ -251,7 +256,7 @@ export function svg(icon, options = {}) {
       '<defs><mask id="' +
       id +
       '" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="white" stroke="none"/>' +
-      path(marks, ' stroke="black" stroke-width="1.65"') +
+      path(marks, ' stroke="black" stroke-width="1.65"', "mask") +
       "</mask></defs>";
   }
   inner += path(
@@ -266,9 +271,23 @@ export function svg(icon, options = {}) {
           '"'
         : "",
   );
-  if (!ink) inner += path(marks, duo ? ' stroke="' + stroke + '"' : "", "mark");
+  // A body carries its markings. Ink cutouts already follow the body
+  // through its mask and must not be transformed a second time.
+  if (!ink)
+    inner += path(
+      marks,
+      duo ? ' stroke="' + stroke + '"' : "",
+      part === "body" ? "body" : "mark",
+    );
+  if (!ink && icon.inset) inner += path(icon.inset, "", "inset");
   const accentStroke = ' stroke="' + secondary + '"';
-  if (part === "arrow") {
+  if (part === "line" && local[icon.id][3] && icon.fine) {
+    // Pivot-based line effects move the primary detail only. Auxiliary
+    // geometry (handles, levers, etc.) stays fixed at larger optical sizes.
+    const attrs = duo && icon.body ? ' stroke="' + stroke + '"' : "";
+    inner += path(icon.line, attrs, "line");
+    if (level !== "Micro") inner += path(icon.fine, attrs, "fine");
+  } else if (part === "arrow") {
     const [shaft, head, tray] = lines.match(/M[^M]+/g);
     const attrs = twoStrokes ? accentStroke : "";
     inner +=

@@ -236,6 +236,56 @@ try {
         el.remove();
       }
     }
+    const { local } = await import("/motion.js");
+    for (const i of icons.filter((i) => local[i.id]?.[3])) {
+      const [motion, part] = local[i.id];
+      const holder = document.createElement("div");
+      holder.innerHTML = svg(i, {
+        family: "Line",
+        motion,
+        size: 24,
+        weight: 2.25,
+      });
+      document.body.append(holder);
+      const path = holder.querySelector(".piece-" + part);
+      const [animation] = path.getAnimations();
+      animation.pause();
+      animation.effect.updateTiming({ fill: "both" });
+      const states = new Set();
+      const points = [];
+      const length = path.getTotalLength();
+      for (let j = 0; j <= 250; j++)
+        points.push(path.getPointAtLength((j * length) / 250));
+      const fractions = new Set([
+        ...animation.effect.getKeyframes().map((k) => k.computedOffset),
+        ...Array.from({ length: 21 }, (_, j) => j / 20),
+      ]);
+      for (const f of fractions) {
+        animation.currentTime = f * animation.effect.getTiming().duration;
+        const style = getComputedStyle(path);
+        states.add(style.transform + style.opacity);
+        const m = path.getCTM();
+        if (+style.opacity < 0.01) continue;
+        const rx = 1.125 * Math.hypot(m.a, m.c),
+          ry = 1.125 * Math.hypot(m.b, m.d);
+        if (
+          points.some((p) => {
+            const { x, y } = p.matrixTransform(m);
+            return (
+              x - rx < -0.01 ||
+              y - ry < -0.01 ||
+              x + rx > 24.01 ||
+              y + ry > 24.01
+            );
+          })
+        ) {
+          failures.push(i.id + " clips at " + f);
+          break;
+        }
+      }
+      if (states.size < 2) failures.push(i.id + " missing motion");
+      holder.remove();
+    }
     const parser = new DOMParser();
     for (const i of icons)
       for (const family of families) {
