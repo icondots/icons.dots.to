@@ -1,0 +1,23 @@
+name: Submit a Studio composition
+description: Suggest an original combination of Dots drawings for the gallery
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Composition title
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: Studio share link or drawing JSON
+      description: Include only public artwork made with Dots Icons. Review all badges before sharing.
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Artwork rights
+      options:
+        - label: I made this composition and dedicate my original artwork under CC0 1.0.
+          required: true

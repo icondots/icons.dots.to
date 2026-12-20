@@ -9,10 +9,24 @@ import {
 import assert from "node:assert/strict";
 import { readIcon } from "./validate.mjs";
 import { svg, families, details, motions } from "../site/render.js";
+import { plugins } from "./plugins.mjs";
+import { distribute } from "./distribute.mjs";
 const pkg = "dist/library/",
   web = "dist/site/";
 rmSync("dist", { recursive: true, force: true });
 copy("site", web, { recursive: true });
+import { buildSync } from "esbuild";
+buildSync({
+  stdin: {
+    contents: "export {zipSync,strToU8,gzipSync} from 'fflate'",
+    resolveDir: process.cwd(),
+  },
+  bundle: true,
+  format: "esm",
+  outfile: web + "zip.js",
+  minify: true,
+  banner: { js: "/*! " + read("node_modules/fflate/LICENSE", "utf8") + " */" },
+});
 for (const dir of ["react", "vue", "icons", "svg"])
   mkdir(pkg + dir, { recursive: true });
 const json = (file) => JSON.parse(read(file, "utf8"));
@@ -47,8 +61,32 @@ const icons = Object.entries(meta).map(([id, [category, words]]) => {
     ...art,
   };
 });
+const actions = json("actions.json");
+for (const [action, names] of Object.entries(actions))
+  for (const base of names) {
+    const source = icons.find((i) => i.id === base);
+    const id = base + "-" + action;
+    assert(source && !icons.some((i) => i.id === id), id);
+    const name = source.name + " " + action;
+    icons.push({
+      ...source,
+      id,
+      name,
+      action,
+      base,
+      keywords: base + " " + action + " " + source.category.toLowerCase(),
+      tags: [base, action],
+    });
+  }
 write(web + "icons.json", JSON.stringify(icons));
-copy("site/render.js", pkg + "render.js");
+for (const name of [
+  "render.js",
+  "design.js",
+  "motion.js",
+  "search.js",
+  "icons.json",
+])
+  copy(web + name, pkg + name);
 write(
   pkg + "package.json",
   JSON.stringify(
@@ -58,6 +96,7 @@ write(
       private: true,
       type: "module",
       license: json("package.json").license,
+      bin: { "dots-icons": "./cli.mjs" },
       sideEffects: false,
       peerDependencies: { react: ">=19", vue: ">=3.5" },
       peerDependenciesMeta: {
@@ -72,7 +111,24 @@ write(
 write(
   pkg + "options.d.ts",
   `export interface Options {
-family?: 'Line'|'Duet'|'Ink'
+family?: ${families.map((f) => "'" + f + "'").join("|")}
+third?:string
+paper?:string
+tile?:'None'|'Circle'|'Square'|'Squircle'|'Diamond'
+radius?:number
+paint?:'Flat'|'Linear'|'Radial'
+finish?:'Plain'|'Shadow'|'Glow'
+pattern?:'Solid'|'Dashed'|'Dotted'
+cap?:'Default'|'round'|'butt'|'square'
+join?:'Default'|'round'|'bevel'|'miter'
+alpha?:number
+rotation?:number
+padding?:number
+mirror?:'None'|'Horizontal'|'Vertical'|'Both'
+badge?:string
+indicator?:'None'|'Online'|'Offline'|'Verified'|'Error'|'Disabled'|'Progress'
+corner?:'NE'|'NW'|'SE'|'SW'
+value?:number
 detail?: 'Auto'|'Micro'|'Standard'|'Detailed'
 size?:number
 weight?:number
@@ -154,7 +210,8 @@ for (const [font, out] of [
   copy(dir + "LICENSE", web + out + ".txt");
   copy(dir + "files/" + out + ".woff2", web + out + ".woff2");
 }
-for (const file of ["README.md", "NOTICE.md"]) copy(file, pkg + file);
+for (const file of ["README.md", "NOTICE.md", "LICENSE", "LICENSE-ARTWORK"])
+  copy(file, pkg + file);
 write(
   web + "mask.css",
   icons
@@ -169,6 +226,10 @@ write(
     .join("\n"),
 );
 copy(web + "mask.css", pkg + "mask.css");
+for (const file of ["LICENSE", "LICENSE-ARTWORK"])
+  copy(file, web + file + ".txt");
+distribute(icons, web, pkg, json("package.json").version);
+plugins(icons, web, pkg);
 console.log(
   icons.length +
     " icons, " +

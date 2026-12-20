@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio · Dots Icons</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script type="module" src="studio.js"></script>
+  </head>
+  <body class="studio">
+    <header>
+      <nav>
+        <a href="/" class="brand"
+          ><img src="mark.svg" width="32" alt="" />Dots Icons</a
+        ><a href="/">Library</a><a href="/developers.html">Developers</a
+        ><button id="link">Share</button
+        ><button class="primary" id="download">Save SVG ↓</button>
+      </nav>
+    </header>
+    <main>
+      <section class="work" aria-label="Canvas">
+        <div class="between">
+          <div>
+            <small>DOTS / STUDIO</small>
+            <h1 id="title"></h1>
+          </div>
+          <div class="row">
+            <button id="undo">Undo</button><button id="redo">Redo</button>
+          </div>
+        </div>
+        <div class="board" id="board">
+          <div id="object"></div>
+          <div id="ruler"></div>
+        </div>
+        <div class="between tools">
+          <label
+            >Surface<select id="ground">
+              <option>Paper</option>
+              <option>Dark</option>
+              <option>Checker</option>
+              <option>Grid</option>
+              <option>Photo</option>
+            </select></label
+          ><label
+            >Zoom<input
+              id="zoom"
+              type="range"
+              min="60"
+              max="280"
+              value="180" /></label
+          ><label><input id="guide" type="checkbox" />Bounds</label
+          ><button id="center">Center</button>
+        </div>
+        <label id="photoLabel" hidden
+          >Local background<input
+            type="file"
+            id="photo"
+            accept="image/png,image/jpeg,image/webp"
+        /></label>
+        <div id="actual"></div>
+        <div class="between stats">
+          <span id="bytes"></span><span id="contrast"></span>
+        </div>
+      </section>
+      <section class="bench" aria-label="Drawing controls">
+        <div class="row ribbon" id="ribbon"></div>
+        <div id="controls">
+          <div class="row">
+            <label class="picker"
+              >Find a drawing<input
+                id="find"
+                placeholder="Search by name or meaning"
+                type="search" /></label
+            ><button class="box" id="add">+ Layer</button>
+          </div>
+          <div class="picks" id="picks"></div>
+          <div id="Design"></div>
+          <div id="Gallery" hidden>
+            <h2>Remix a drawing</h2>
+            <p>
+              Choose an example to edit its layers. Use Undo to restore your
+              work.
+            </p>
+            <div id="showcase"></div>
+            <a
+              class="box"
+              href="https://github.com/marktopper/icons.dots.to/issues/new?template=showcase.yml"
+              >Submit a composition on GitHub ↗</a
+            >
+          </div>
+          <div id="Layers" hidden>
+            <h2>Layers</h2>
+            <p>
+              Choose a layer to edit. Drag the selected drawing on the canvas or
+              adjust its coordinates. Higher rows paint on top.
+            </p>
+            <div id="stack"></div>
+            <div id="position" class="pair"></div>
+            <button id="duplicate" class="box">Duplicate layer</button>
+          </div>
+          <div id="Motion" hidden>
+            <h2>Motion</h2>
+            <div class="pair" id="moves"></div>
+            <div class="row">
+              <button class="box" id="replay">Replay</button
+              ><button id="hold">Pause</button
+              ><label
+                ><input type="checkbox" id="still" /> Reduced preview</label
+              >
+            </div>
+            <label
+              >Timeline<input
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+                id="time"
+            /></label>
+            <p>
+              Scrub one iteration of the active layer. System reduced motion
+              stays in effect. Choose Still for static exports.
+            </p>
+          </div>
+          <div id="Kits" hidden>
+            <h2>Project kits</h2>
+            <p id="storageWarning" role="alert" hidden></p>
+            <p>
+              Save your composition locally or start with a curated set. Exports
+              include individual drawings, a static sprite and design tokens.
+            </p>
+            <div class="pair">
+              <label>Collection<select id="kit"></select></label
+              ><label>Starter pack<select id="pack"></select></label>
+            </div>
+            <div class="row">
+              <button id="new">New kit</button
+              ><button id="clone">Duplicate</button
+              ><button id="fav">Use favorites</button
+              ><button id="rename">Rename</button
+              ><button id="removeKit">Delete kit</button>
+            </div>
+            <div class="row">
+              <button class="primary" id="keep">Save to kit</button
+              ><button class="box" id="batch">Apply look to kit</button>
+            </div>
+            <div id="members"></div>
+            <p id="budget"></p>
+            <div class="row">
+              <button class="box" id="zip">ZIP</button
+              ><button id="manifest">JSON</button
+              ><button id="shareKit">Share kit</button>
+            </div>
+            <label
+              >Import a kit or drawing<input
+                type="file"
+                id="importKit"
+                accept=".json"
+            /></label>
+          </div>
+          <div id="Match" hidden>
+            <h2>Find a similar silhouette</h2>
+            <p>
+              Sketch on the square or select a tightly cropped image. A local
+              comparison ranks nearby shapes. Your image stays in this browser.
+            </p>
+            <canvas
+              id="sketch"
+              aria-label="Sketch a silhouette with your pointer"
+              width="192"
+              height="192"
+            ></canvas
+            ><input
+              id="sample"
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              aria-label="Image for matching"
+            />
+            <div class="row">
+              <button class="box" id="match">Find matches</button
+              ><button id="wipe">Clear sketch</button>
+            </div>
+            <div id="hits" class="picks"></div>
+          </div>
+          <div id="Play" hidden>
+            <h2>In context</h2>
+            <div id="mock"></div>
+            <h3>Compare styles</h3>
+            <div id="compare"></div>
+            <h3>Vision preview</h3>
+            <label
+              >Simulation<select id="vision">
+                <option>Normal</option>
+                <option>Grayscale</option>
+                <option>Low acuity</option>
+                <option>High contrast</option>
+              </select></label
+            >
+            <p>
+              Simulation is illustrative. Test the actual colors, text labels
+              and focus behavior in your interface.
+            </p>
+          </div>
+          <div id="Export" hidden>
+            <h2>Export</h2>
+            <label>Output<select id="format"></select></label>
+            <label id="actionField" hidden
+              >Button action<input type="text" id="actionName" maxlength="120"
+            /></label>
+            <p id="hint"></p>
+            <div class="row">
+              <button class="box" id="copy">Copy text</button
+              ><button class="primary" id="export">Download</button>
+            </div>
+            <label
+              >Generated source<textarea id="source" readonly></textarea>
+            </label>
+            <p>
+              Original artwork is CC0. Library and animation code are MIT. Theme
+              fonts retain their own licenses.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="status" role="status"></div>
+  </body>
+</html>

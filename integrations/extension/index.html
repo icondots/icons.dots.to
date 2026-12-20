@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dots Icons</title>
+    <style>
+      body {
+        width: 280px;
+        color: #242321;
+        font: 14px system-ui;
+        margin: 16px;
+      }
+      input {
+        font: inherit;
+        width: 100%;
+        padding: 8px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        max-height: 300px;
+        overflow: auto;
+      }
+      button {
+        background: white;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        height: 44px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #ffead9;
+      }
+    </style>
+  </head>
+  <body>
+    <input
+      type="search"
+      aria-label="Find icons"
+      placeholder="Find an icon"
+      autofocus
+    />
+    <p role="status">Choose an SVG</p>
+    <main></main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -42,11 +42,12 @@ test("canonical source grammar", () => {
 });
 test("metadata, names, generated files and sizes", () => {
   assert.deepEqual(
-    all.map((i) => i.id),
+    all.filter((i) => !i.action).map((i) => i.id),
     Object.keys(JSON.parse(read("catalog.json"))),
   );
   const sprite = read("dist/library/sprite.svg");
   for (const i of all) {
+    assert.equal(search(all, i.id)[0], i);
     assert(search(all, i.tags[0]).includes(i));
     for (const family of families) {
       const key = i.id + "-" + family.toLowerCase();
@@ -82,8 +83,11 @@ test("client budget and per-icon isolation", () => {
     "render.js",
     "style.css",
     "icons.json",
+    "design.js",
+    "search.js",
+    "motion.js",
   ].reduce((n, f) => n + gzipSync(read("dist/site/" + f)).length, 0);
-  assert(bytes < 40000, bytes + " gzip bytes");
+  assert(bytes < 55000, bytes + " gzip bytes");
   assert(statSync("dist/library/icons/sun.js").size < 2000);
   assert(!read("dist/library/icons/sun.js").includes("icons.json"));
   console.log(bytes + " gzip bytes excluding fonts");

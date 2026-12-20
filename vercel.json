@@ -1,0 +1,24 @@
+{
+  "functions": {
+    "api/icon.js": {
+      "includeFiles": "dist/site/icons.json"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/i/:icon.svg",
+      "destination": "/api/icon?icon=:icon"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
+  ]
+}

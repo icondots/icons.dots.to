@@ -1,4 +1,8 @@
-export const families = ["Line", "Ink", "Duet"];
+import { families, styleOptions, hex } from "./design.js";
+import { presets, local, universal, transitions } from "./motion.js";
+import { decorate } from "./design.js";
+export { families };
+export { search } from "./search.js";
 export const sizes = [12, 16, 20, 24, 32, 48, 64, 96, 128];
 export const easings = ["ease-in-out", "ease-in", "ease-out", "linear"];
 export const defaults = {
@@ -16,8 +20,7 @@ export const defaults = {
   ease: "ease-in-out",
   trigger: "auto",
 };
-export const color = (x, f) =>
-  /^#[0-9a-f]{6}$/i.test(x) || x === "currentColor" ? x : f;
+export const color = hex;
 const clamp = (v, min, max, f) =>
   Number.isFinite(+v) ? Math.min(max, Math.max(min, +v)) : f;
 const choose = (a, b) => (a.includes(b) ? b : a[0]);
@@ -52,8 +55,11 @@ export function layered(icon, options = {}) {
   );
 }
 export function motions(icon, family) {
-  let x = ["Still", "Appear", "Fade", "Pulse", "Tint"];
-  if (family === "Line") x.push("Draw");
+  let x = ["Still", "Appear", "Fade", "Pulse", "Tint", ...universal];
+  if (transitions[icon.id]) x.push(transitions[icon.id][0]);
+  const custom = local[icon.id];
+  if (custom && (family !== "Ink" || custom[1] !== "mark")) x.push(custom[0]);
+  if (family === "Line") x.push("Draw", "Trace", "Erase", "March");
   if (["sync", "sun", "loader", "flower", "compass", "clock"].includes(icon.id))
     x.push("Spin", "Turn");
   if (
@@ -96,6 +102,7 @@ export function motions(icon, family) {
 export function normalize(icon, o = {}) {
   let family = choose(families, o.family);
   return {
+    ...styleOptions(o),
     family,
     detail: choose(details(icon), o.detail),
     size: clamp(o.size, 12, 512, 24),
@@ -115,6 +122,7 @@ export function normalize(icon, o = {}) {
   };
 }
 const frames = {
+  ...presets,
   Appear: "from{opacity:0;transform:scale(.7)}",
   Fade: "50%{opacity:.15}",
   Pulse: "50%{transform:scale(.82)}",
@@ -127,16 +135,37 @@ const frames = {
   Bounce: "35%{transform:translateY(-1px) scale(.91)}70%{transform:scaleY(.9)}",
   Close: 'to{d:path("M5 5H5L19 19M12 12H12L12 12M5 19H5L19 5")}',
 };
-function animation(o) {
+const morphEnds = { Close: "M5 5H5L19 19M12 12H12L12 12M5 19H5L19 5" };
+const morphNames = new Set(["Close"]);
+for (const [name, , end] of Object.values(transitions)) {
+  morphNames.add(name);
+  morphEnds[name] = end;
+  frames[name] = 'to{d:path("' + end + '")}';
+}
+function animation(o, part, segment = "") {
   if (o.motion === "Still") return "";
   let m = o.motion,
     name = "dots" + m,
-    selector = "." + name + o.trigger + (m === "Close" ? " path" : "");
+    selector =
+      "." + name + o.trigger + (morphNames.has(m) ? " .morph" + segment : "");
+  let keyframes = frames[m];
+  if (segment) {
+    const end = morphEnds[m];
+    const split = end.indexOf("M", 1);
+    name += segment;
+    keyframes =
+      'to{d:path("' +
+      (segment === "First" ? end.slice(0, split) : end.slice(split)) +
+      '")}';
+  }
+  if (part) selector += " .piece-" + part;
   const base = selector;
   if (o.trigger !== "auto")
     selector =
       "svg" +
-      (o.trigger === "hover" ? ":is(:hover,:focus-visible)" : ":active") +
+      (o.trigger === "hover"
+        ? ":is(:hover,:focus-visible,.dots-hover,.dots-replay)"
+        : ":is(:active,.dots-press,.dots-replay)") +
       " " +
       selector +
       ",:is(button,a)" +
@@ -147,37 +176,75 @@ function animation(o) {
     "<style>@keyframes " +
     name +
     "{" +
-    frames[m] +
+    keyframes +
     "}@media (prefers-reduced-motion:no-preference){" +
     selector +
     "{animation: " +
     name +
     " var(--dt) var(--de) var(--dl) var(--dn) var(--dd) " +
-    (m === "Close" ? "both" : "backwards") +
+    (morphNames.has(m) ? "both" : "backwards") +
     "}}</style>"
   );
+}
+export function accessibility(text) {
+  const label = String(text || "")
+    .replace(/[\x00-\x1f]/g, " ")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll('"', "&quot;");
+  return label ? 'role="img" aria-label="' + label + '"' : 'aria-hidden="true"';
 }
 export function svg(icon, options = {}) {
   const o = normalize(icon, options),
     { family, size, weight, motion } = o;
   const level = opticalLevel(o);
   const ink = family === "Ink",
-    duo = family === "Duet",
+    duo = ["Duet", "Pop", "Glass", "Blueprint"].includes(family),
     id = "d" + String(options.uid ?? ++svg.seq).replace(/[^a-zA-Z0-9_-]/g, "_");
-  const width = ink ? (icon.body ? 1.5 : 2.7) : weight;
+  const width = ink
+    ? icon.body
+      ? 1.5
+      : 2.7
+    : family === "Soft"
+      ? Math.min(weight * 1.45, 3)
+      : ["Blueprint", "Sketch"].includes(family)
+        ? weight * 0.74
+        : weight;
+  const part = local[icon.id]?.[0] === motion ? local[icon.id][1] : null;
   const primary = "var(--dots-primary," + o.color + ")",
     secondary = "var(--dots-secondary," + o.accent + ")";
+  const stroke = family === "Pop" ? o.third : secondary;
   const marks = [
     (level === "Micro" && icon.micro) || icon.mark,
     level === "Detailed" && icon.etch,
   ]
     .filter(Boolean)
     .join(" ");
-  const parts = lineParts(icon, level);
-  const lines = duo && !icon.body && parts.length > 1 ? parts : parts.join(" ");
-  const draw = motion === "Draw" ? ' pathLength="1" stroke-dasharray="1"' : "";
-  const path = (d, attrs = "") =>
-    d ? '<path d="' + d + '"' + attrs + draw + "/>" : "";
+  const sourceParts = lineParts(icon, level);
+  const morphStart =
+    motion === "Close"
+      ? "M3 6H3L21 6M3 12H3L21 12M3 18H3L21 18"
+      : transitions[icon.id]?.[0] === motion
+        ? transitions[icon.id][1]
+        : null;
+  const lines = morphStart || sourceParts.join(" ");
+  const twoStrokes = duo && !icon.body && sourceParts.length > 1;
+  const splitMorph = morphStart && twoStrokes;
+  const draw = ["Draw", "Trace", "Erase"].includes(motion)
+    ? ' pathLength="1" stroke-dasharray="1"'
+    : motion === "March"
+      ? ' stroke-dasharray="3 2"'
+      : "";
+  function path(d, attrs = "", role = "body") {
+    if (!d) return "";
+    const klass =
+      morphNames.has(motion) && role === "line"
+        ? ' class="morph"'
+        : role === part
+          ? ' class="piece-' + part + '" style="transform-origin:12px 12px"'
+          : "";
+    return '<path d="' + d + '"' + attrs + draw + klass + "/>";
+  }
   let inner = "";
   if (ink && marks) {
     inner =
@@ -192,25 +259,44 @@ export function svg(icon, options = {}) {
     ink
       ? ' fill="currentColor"' + (marks ? ' mask="url(#' + id + ')"' : "")
       : duo
-        ? ' fill="' + secondary + '" fill-opacity=".32"'
+        ? ' fill="' +
+          secondary +
+          '" fill-opacity="' +
+          (family === "Pop" ? ".7" : family === "Glass" ? ".18" : ".32") +
+          '"'
         : "",
   );
-  if (!ink) inner += path(marks, duo ? ' stroke="' + secondary + '"' : "");
-  if (Array.isArray(lines) && motion !== "Close")
-    inner += path(lines[0]) + path(lines[1], ' stroke="' + secondary + '"');
-  else
+  if (!ink) inner += path(marks, duo ? ' stroke="' + stroke + '"' : "", "mark");
+  const accentStroke = ' stroke="' + secondary + '"';
+  if (part === "arrow") {
+    const [shaft, head, tray] = lines.match(/M[^M]+/g);
+    const attrs = twoStrokes ? accentStroke : "";
+    inner +=
+      path(shaft, "", "arrow") +
+      path(head, attrs, "arrow") +
+      path(tray, attrs, "tray");
+  } else if (splitMorph) {
+    const split = morphStart.indexOf("M", 1);
+    inner +=
+      path(morphStart.slice(0, split), ' class="morphFirst"') +
+      path(morphStart.slice(split), ' class="morphRest"' + accentStroke);
+  } else if (twoStrokes && !morphStart) {
+    inner +=
+      path(sourceParts[0], "", "line") +
+      path(sourceParts[1], accentStroke, "line");
+  } else
     inner += path(
-      motion === "Close" ? "M3 6H3L21 6M3 12H3L21 12M3 18H3L21 18" : lines,
-      duo && icon.body ? ' stroke="' + secondary + '"' : "",
+      lines,
+      duo && icon.body ? ' stroke="' + stroke + '"' : "",
+      "line",
     );
-  const label = String(options.label || "")
-    .replace(/[\x00-\x1f]/g, " ")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll('"', "&quot;");
-  const access = label
-    ? 'role="img" aria-label="' + label + '"'
-    : 'aria-hidden="true"';
+  if (
+    Object.keys(styleOptions({})).some((k) => o[k] !== plain[k]) ||
+    icon.action ||
+    !["Line", "Ink", "Duet"].includes(family)
+  )
+    inner = decorate(inner, o, id, icon, primary, secondary);
+  const access = accessibility(options.label);
   const anim =
     motion === "Still"
       ? ""
@@ -237,10 +323,16 @@ export function svg(icon, options = {}) {
     size +
     '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' +
     width +
-    '" stroke-linecap="round" stroke-linejoin="round" ' +
+    '" stroke-linecap="' +
+    (o.cap === "Default" ? (family === "Sharp" ? "square" : "round") : o.cap) +
+    '" stroke-linejoin="' +
+    (o.join === "Default" ? (family === "Sharp" ? "miter" : "round") : o.join) +
+    '" stroke-miterlimit="2" ' +
     access +
     ">" +
-    animation(o) +
+    (splitMorph
+      ? animation(o, part, "First") + animation(o, part, "Rest")
+      : animation(o, part)) +
     '<g style="color:' +
     primary +
     '"><g' +
@@ -251,11 +343,4 @@ export function svg(icon, options = {}) {
   );
 }
 svg.seq = 0;
-export function search(icons, q) {
-  const terms = q
-    .toLowerCase()
-    .trim()
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
-  return icons.filter((x) => terms.every((t) => x.keywords.includes(t)));
-}
+const plain = styleOptions({});

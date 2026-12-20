@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Dots Icons",
+  "version": "0.2.0",
+  "description": "Search and copy original SVGs offline",
+  "action": {
+    "default_popup": "index.html"
+  }
+}

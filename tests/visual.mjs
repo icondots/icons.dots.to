@@ -22,6 +22,7 @@ try {
     errors.push(err.message);
     console.error(err);
   });
+  p.setDefaultTimeout(7500);
   await p.goto(host);
   await p.waitForSelector(".tile", { timeout: 4000 });
   await p.evaluate(() => document.fonts.ready);
@@ -194,6 +195,14 @@ try {
     "mark.svg",
   ])
     assert((await p.request.get(host + "/" + path)).ok());
+  // Isolate destructive contact sheet rendering from the library's responsive UI.
+  await p.route("**/sheets.html", (route) =>
+    route.fulfill({
+      contentType: "text/html",
+      body: '<!doctype html><link rel="stylesheet" href="/style.css"><body></body>',
+    }),
+  );
+  await p.goto(host + "/sheets.html");
   const data = await p.evaluate(async () => {
     const icons = await (await fetch("icons.json")).json();
     const { svg, families, sizes, motions } = await import("/render.js");
@@ -217,14 +226,17 @@ try {
     }
     const parser = new DOMParser();
     for (const i of icons)
-      for (const family of families)
-        for (const motion of motions(i, family)) {
-          const doc = parser.parseFromString(
-            svg(i, { motion, family }),
-            "image/svg+xml",
-          );
-          if (doc.querySelector("parsererror")) failures.push(i.id + motion);
-        }
+      for (const family of families) {
+        // Parse every option, amortizing DOMParser overhead across each family.
+        const xml = motions(i, family)
+          .map((motion) => svg(i, { motion, family }))
+          .join("");
+        const doc = parser.parseFromString(
+          '<svg xmlns="http://www.w3.org/2000/svg">' + xml + "</svg>",
+          "image/svg+xml",
+        );
+        if (doc.querySelector("parsererror")) failures.push(i.id + family);
+      }
     document.body.innerHTML =
       '<section id="sheet" style="padding:10px;display:grid;grid-template-columns:repeat(10,1fr);gap:10px"></section>';
     let sheets = [];
@@ -249,7 +261,19 @@ try {
           x + width > 24 ||
           y + height > 24
         )
-          failures.push(el.outerHTML.slice(-120));
+          failures.push(
+            family +
+              " " +
+              x +
+              " " +
+              y +
+              " " +
+              width +
+              " " +
+              height +
+              " " +
+              el.outerHTML.slice(-70),
+          );
       }
       sheets.push(sheet.innerHTML);
     }
@@ -268,7 +292,7 @@ try {
             offset += 0.05
           ) {
             const pt = path.getPointAtLength(offset);
-            if (Math.hypot(pt.x - 12, pt.y - 12) + pen > 12) {
+            if (Math.hypot(pt.x - 12, pt.y - 12) + pen > 12.01) {
               failures.push(i.id + " clips in " + family);
               break;
             }

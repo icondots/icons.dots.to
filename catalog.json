@@ -426,5 +426,633 @@
   "accessibility": [
     "Life",
     "inclusive person access"
+  ],
+  "terminal": [
+    "Development",
+    "shell cli console command"
+  ],
+  "branch": [
+    "Development",
+    "git fork version control"
+  ],
+  "commit": [
+    "Development",
+    "git version change"
+  ],
+  "merge": [
+    "Development",
+    "git combine join"
+  ],
+  "pull-request": [
+    "Development",
+    "git review diff"
+  ],
+  "server": [
+    "Development",
+    "hosting backend rack"
+  ],
+  "bug": [
+    "Development",
+    "defect insect test"
+  ],
+  "braces": [
+    "Development",
+    "json object variable"
+  ],
+  "api": [
+    "Development",
+    "integration plug interface"
+  ],
+  "deploy": [
+    "Development",
+    "release server push"
+  ],
+  "container": [
+    "Development",
+    "docker module cargo"
+  ],
+  "webhook": [
+    "Development",
+    "event callback integration"
+  ],
+  "bot": [
+    "Intelligence",
+    "robot assistant agent ai"
+  ],
+  "brain": [
+    "Intelligence",
+    "neural intelligence ai health"
+  ],
+  "prompt": [
+    "Intelligence",
+    "ai input text command"
+  ],
+  "nodes": [
+    "Intelligence",
+    "network model connect graph"
+  ],
+  "token": [
+    "Intelligence",
+    "ai credit coin usage"
+  ],
+  "wand": [
+    "Intelligence",
+    "generate edit magic effects"
+  ],
+  "scan": [
+    "Intelligence",
+    "focus detect vision ai"
+  ],
+  "chevron-left": [
+    "Navigation",
+    "previous collapse back"
+  ],
+  "chevron-up": [
+    "Navigation",
+    "open expand dropdown"
+  ],
+  "arrow-up-right": [
+    "Navigation",
+    "diagonal external growth"
+  ],
+  "arrow-down-left": [
+    "Navigation",
+    "diagonal incoming"
+  ],
+  "arrow-up-left": [
+    "Navigation",
+    "diagonal back"
+  ],
+  "arrow-down-right": [
+    "Navigation",
+    "diagonal outgoing"
+  ],
+  "expand": [
+    "Navigation",
+    "fullscreen enlarge maximize"
+  ],
+  "collapse": [
+    "Navigation",
+    "exit fullscreen minimize"
+  ],
+  "swap": [
+    "Navigation",
+    "exchange transfer arrows"
+  ],
+  "undo": [
+    "Navigation",
+    "reverse action back"
+  ],
+  "redo": [
+    "Navigation",
+    "repeat action forward"
+  ],
+  "login": [
+    "Navigation",
+    "authentication sign in enter"
+  ],
+  "logout": [
+    "Navigation",
+    "authentication sign out exit"
+  ],
+  "settings": [
+    "Organization",
+    "gear preferences config"
+  ],
+  "more": [
+    "Organization",
+    "ellipsis menu options"
+  ],
+  "dashboard": [
+    "Organization",
+    "layout panels view"
+  ],
+  "columns": [
+    "Organization",
+    "layout split view"
+  ],
+  "sidebar": [
+    "Organization",
+    "layout panel drawer"
+  ],
+  "table": [
+    "Organization",
+    "spreadsheet cells data"
+  ],
+  "kanban": [
+    "Organization",
+    "board tasks workflow"
+  ],
+  "tag": [
+    "Organization",
+    "label sale price"
+  ],
+  "flag": [
+    "Organization",
+    "report milestone goal"
+  ],
+  "task": [
+    "Organization",
+    "todo checkbox done"
+  ],
+  "checklist": [
+    "Organization",
+    "tasks todo planning"
+  ],
+  "archive": [
+    "Organization",
+    "storage box files"
+  ],
+  "folder-open": [
+    "Organization",
+    "directory browse files"
+  ],
+  "eye-closed": [
+    "Organization",
+    "hide hidden visibility privacy"
+  ],
+  "unlock": [
+    "Security",
+    "authentication password open"
+  ],
+  "fingerprint": [
+    "Security",
+    "touch biometric authentication"
+  ],
+  "passkey": [
+    "Security",
+    "authentication login password"
+  ],
+  "face-scan": [
+    "Security",
+    "biometric authentication identity"
+  ],
+  "verified": [
+    "Security",
+    "badge certified trust"
+  ],
+  "bold": [
+    "Editing",
+    "text font weight"
+  ],
+  "italic": [
+    "Editing",
+    "font emphasis type"
+  ],
+  "underline": [
+    "Editing",
+    "font formatting text"
+  ],
+  "align-left": [
+    "Editing",
+    "paragraph justify text"
+  ],
+  "align-center": [
+    "Editing",
+    "paragraph justify text"
+  ],
+  "align-right": [
+    "Editing",
+    "paragraph justify text"
+  ],
+  "crop": [
+    "Editing",
+    "image trim resize"
+  ],
+  "brush": [
+    "Editing",
+    "paint art creative"
+  ],
+  "eraser": [
+    "Editing",
+    "remove clear drawing"
+  ],
+  "scissors": [
+    "Editing",
+    "cut trim split"
+  ],
+  "ruler": [
+    "Editing",
+    "length measure design"
+  ],
+  "paint-drop": [
+    "Editing",
+    "water ink color"
+  ],
+  "stop": [
+    "Media",
+    "end playback media"
+  ],
+  "next": [
+    "Media",
+    "skip forward track"
+  ],
+  "previous": [
+    "Media",
+    "skip backward track"
+  ],
+  "mute": [
+    "Media",
+    "volume silent audio"
+  ],
+  "headphones": [
+    "Media",
+    "music sound listen"
+  ],
+  "podcast": [
+    "Media",
+    "broadcast radio stream"
+  ],
+  "shuffle": [
+    "Media",
+    "random playback order"
+  ],
+  "film": [
+    "Media",
+    "cinema movie"
+  ],
+  "battery": [
+    "Technology",
+    "charge energy power"
+  ],
+  "signal": [
+    "Technology",
+    "cellular reception network"
+  ],
+  "laptop": [
+    "Technology",
+    "computer notebook device"
+  ],
+  "keyboard": [
+    "Technology",
+    "hardware typing device"
+  ],
+  "mouse": [
+    "Technology",
+    "device pointer computer"
+  ],
+  "watch": [
+    "Technology",
+    "wearable time device"
+  ],
+  "bluetooth": [
+    "Technology",
+    "wireless pairing device"
+  ],
+  "plug": [
+    "Technology",
+    "electricity power connector"
+  ],
+  "router": [
+    "Technology",
+    "network modem hardware"
+  ],
+  "wallet": [
+    "Finance",
+    "money payment purse"
+  ],
+  "bank": [
+    "Finance",
+    "finance institution money"
+  ],
+  "coin": [
+    "Finance",
+    "money cash currency"
+  ],
+  "cash": [
+    "Finance",
+    "bill notes payment"
+  ],
+  "percent": [
+    "Finance",
+    "discount interest fee"
+  ],
+  "pie": [
+    "Finance",
+    "chart investment analytics"
+  ],
+  "store": [
+    "Finance",
+    "shop commerce business"
+  ],
+  "trophy": [
+    "Gaming",
+    "win cup award game"
+  ],
+  "crown": [
+    "Gaming",
+    "king queen premium"
+  ],
+  "sword": [
+    "Gaming",
+    "weapon battle rpg"
+  ],
+  "gem": [
+    "Gaming",
+    "diamond loot treasure"
+  ],
+  "gamepad": [
+    "Gaming",
+    "console controller play"
+  ],
+  "dice": [
+    "Gaming",
+    "game random chance"
+  ],
+  "ghost": [
+    "Gaming",
+    "monster costume halloween"
+  ],
+  "castle": [
+    "Gaming",
+    "kingdom tower fantasy"
+  ],
+  "chest": [
+    "Gaming",
+    "treasure reward loot"
+  ],
+  "medal": [
+    "Gaming",
+    "prize achievement award"
+  ],
+  "target": [
+    "Gaming",
+    "goal aim focus"
+  ],
+  "puzzle": [
+    "Gaming",
+    "piece extension game"
+  ],
+  "gift": [
+    "Celebrations",
+    "present surprise reward"
+  ],
+  "balloon": [
+    "Celebrations",
+    "party birthday fun"
+  ],
+  "cake": [
+    "Celebrations",
+    "birthday dessert sweet"
+  ],
+  "fire": [
+    "Celebrations",
+    "hot flame streak"
+  ],
+  "rocket": [
+    "Travel",
+    "launch startup space"
+  ],
+  "car": [
+    "Travel",
+    "vehicle drive ride"
+  ],
+  "truck": [
+    "Travel",
+    "delivery shipping logistics"
+  ],
+  "plane": [
+    "Travel",
+    "flight airport travel"
+  ],
+  "bicycle": [
+    "Travel",
+    "bike cycle sport"
+  ],
+  "boat": [
+    "Travel",
+    "ship marine sailing"
+  ],
+  "suitcase": [
+    "Travel",
+    "luggage holiday baggage"
+  ],
+  "ticket": [
+    "Travel",
+    "admission train pass"
+  ],
+  "tent": [
+    "Travel",
+    "camp outdoors holiday"
+  ],
+  "route": [
+    "Travel",
+    "journey directions path"
+  ],
+  "flask": [
+    "Science",
+    "lab chemistry experiment"
+  ],
+  "atom": [
+    "Science",
+    "physics science orbit"
+  ],
+  "dna": [
+    "Science",
+    "helix biology genetics"
+  ],
+  "magnet": [
+    "Science",
+    "physics attract force"
+  ],
+  "planet": [
+    "Science",
+    "saturn astronomy orbit"
+  ],
+  "thermometer": [
+    "Science",
+    "temperature heat sensor"
+  ],
+  "pill": [
+    "Health",
+    "medicine pharmacy capsule"
+  ],
+  "hospital": [
+    "Health",
+    "medical clinic building"
+  ],
+  "bandage": [
+    "Health",
+    "wound plaster aid"
+  ],
+  "syringe": [
+    "Health",
+    "injection vaccine healthcare"
+  ],
+  "wheelchair": [
+    "Health",
+    "accessibility mobility person"
+  ],
+  "rain": [
+    "Weather",
+    "shower cloud wet"
+  ],
+  "snow": [
+    "Weather",
+    "winter ice cold"
+  ],
+  "wind": [
+    "Weather",
+    "weather breeze air"
+  ],
+  "umbrella": [
+    "Weather",
+    "rain protect shelter"
+  ],
+  "sunrise": [
+    "Weather",
+    "dawn morning weather"
+  ],
+  "tree": [
+    "Nature",
+    "forest outdoors wood"
+  ],
+  "mountain": [
+    "Nature",
+    "hiking summit alpine"
+  ],
+  "fish": [
+    "Nature",
+    "sea animal pet"
+  ],
+  "cat": [
+    "Nature",
+    "pet animal kitten"
+  ],
+  "butterfly": [
+    "Nature",
+    "insect summer wings"
+  ],
+  "sprout": [
+    "Nature",
+    "growth plant seedling"
+  ],
+  "pizza": [
+    "Food",
+    "slice italian food"
+  ],
+  "burger": [
+    "Food",
+    "food fast lunch"
+  ],
+  "fork": [
+    "Food",
+    "food restaurant cutlery"
+  ],
+  "wine": [
+    "Food",
+    "drink glass party"
+  ],
+  "ball": [
+    "Sports",
+    "basketball sport game"
+  ],
+  "dumbbell": [
+    "Sports",
+    "gym weights fitness"
+  ],
+  "stopwatch": [
+    "Sports",
+    "race timer speed"
+  ],
+  "graduate": [
+    "Education",
+    "school hat university"
+  ],
+  "bulb": [
+    "Education",
+    "idea light innovation"
+  ],
+  "calculator": [
+    "Education",
+    "math numbers count"
+  ],
+  "briefcase": [
+    "Business",
+    "work job business"
+  ],
+  "presentation": [
+    "Business",
+    "slides projector meeting"
+  ],
+  "handshake": [
+    "Business",
+    "agreement deal partner"
+  ],
+  "lightning-cable": [
+    "Objects",
+    "usb charging wire"
+  ],
+  "chair": [
+    "Objects",
+    "furniture seat home"
+  ],
+  "hammer": [
+    "Objects",
+    "construction tool work"
+  ],
+  "light": [
+    "Objects",
+    "lamp lighting room"
+  ],
+  "glasses": [
+    "Objects",
+    "vision read accessory"
+  ],
+  "call": [
+    "People",
+    "telephone support ring"
+  ],
+  "sad": [
+    "People",
+    "face feedback frown"
+  ],
+  "laugh": [
+    "People",
+    "emoji happy joy"
+  ],
+  "speech": [
+    "People",
+    "quote text feedback"
   ]
 }

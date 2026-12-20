@@ -1,0 +1,398 @@
+[
+  {
+    "title": "Midnight forecast",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "moon",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Duet",
+          "color": "#392271",
+          "accent": "#8f82ff",
+          "size": 48
+        }
+      },
+      {
+        "id": "cloud",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Float",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#392271",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Safe delivery",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "box",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Depth",
+          "color": "#352813",
+          "accent": "#ffc635",
+          "size": 48
+        }
+      },
+      {
+        "id": "shield",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Confirm",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#352813",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Player reward",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "trophy",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Pop",
+          "color": "#793110",
+          "accent": "#ffb900",
+          "size": 48
+        }
+      },
+      {
+        "id": "star",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Pulse",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#793110",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "New message",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "mail",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Sticker",
+          "color": "#ab2b55",
+          "accent": "#ff8bb2",
+          "size": 48
+        }
+      },
+      {
+        "id": "heart",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Beat",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#ab2b55",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Night mode",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "desktop",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Sharp",
+          "color": "#2a3870",
+          "accent": "#708bff",
+          "size": 48
+        }
+      },
+      {
+        "id": "moon",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Tilt",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#2a3870",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Field notes",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "book",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Duet",
+          "color": "#025341",
+          "accent": "#1ae5a2",
+          "size": 48
+        }
+      },
+      {
+        "id": "leaf",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Swing",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#025341",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Live recording",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "mic",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Soft",
+          "color": "#43234a",
+          "accent": "#ff4078",
+          "size": 48
+        }
+      },
+      {
+        "id": "record",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Pulse",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#43234a",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Trip planner",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "suitcase",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Ink",
+          "color": "#105150",
+          "accent": "#11be96",
+          "size": 48
+        }
+      },
+      {
+        "id": "plane",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Rise",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#105150",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Focus session",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "clock",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Duet",
+          "color": "#16275a",
+          "accent": "#3d9bff",
+          "size": 48
+        }
+      },
+      {
+        "id": "bolt",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Pop",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#16275a",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Pet profile",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "user",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Soft",
+          "color": "#352c60",
+          "accent": "#ad87fe",
+          "size": 48
+        }
+      },
+      {
+        "id": "paw",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Wiggle",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#352c60",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Growing savings",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "bank",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Depth",
+          "color": "#96501b",
+          "accent": "#fca025",
+          "size": 48
+        }
+      },
+      {
+        "id": "sprout",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Unfold",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#96501b",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  },
+  {
+    "title": "Spaceship",
+    "author": "Dots Icons",
+    "layers": [
+      {
+        "id": "planet",
+        "x": -2,
+        "y": -2,
+        "scale": 0.82,
+        "options": {
+          "family": "Glass",
+          "color": "#1f2459",
+          "accent": "#dc3380",
+          "size": 48
+        }
+      },
+      {
+        "id": "rocket",
+        "x": 6,
+        "y": 6,
+        "scale": 0.47,
+        "options": {
+          "family": "Line",
+          "motion": "Launch",
+          "trigger": "hover",
+          "tile": "Circle",
+          "paper": "#1f2459",
+          "color": "#ffffff",
+          "size": 48
+        }
+      }
+    ]
+  }
+]

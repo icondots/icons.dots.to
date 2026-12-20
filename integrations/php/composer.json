@@ -1,0 +1,23 @@
+{
+  "name": "marktopper/dots-icons",
+  "description": "Static Dots Icons for PHP and Laravel Blade",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1"
+  },
+  "suggest": {
+    "illuminate/view": "For the Blade component"
+  },
+  "autoload": {
+    "psr-4": {
+      "Dots\\Icons\\": "./"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Dots\\Icons\\IconsServiceProvider"
+      ]
+    }
+  }
+}
