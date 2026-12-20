@@ -40,6 +40,18 @@ try {
   assert.equal(await p.evaluate(() => document.activeElement.id), "panel");
   await p.keyboard.press("Escape");
   assert(await tiles.first().evaluate((b) => b === document.activeElement));
+  for (const [id, family, motion] of [
+    ["menu", "Duet", "Close"],
+    ["user-add", "Sketch", "Still"],
+    ["user-add", "Sticker", "Still"],
+  ]) {
+    await p.fill("#query", id);
+    await tiles.first().click();
+    await p.selectOption("#family", family);
+    await p.selectOption("#motion", motion);
+    assert(await p.isVisible("#accent"), id + " " + family);
+  }
+  await p.click("#restore");
   await p.fill("#query", "loader");
   await tiles.first().click();
   await p.selectOption("#family", "Duet");

@@ -1,3 +1,4 @@
+import { loadCatalog } from "./catalog.js";
 import {
   families,
   sizes,
@@ -12,7 +13,7 @@ import { cost, download, raster, ico, bundle, exportId } from "./export.js";
 import { sequence } from "./frames.js";
 import { similar } from "./match.js";
 const $ = (id) => document.getElementById(id);
-const icons = await (await fetch("/icons.json")).json();
+const icons = await loadCatalog();
 const { clean, normalizeLayers, render, catalog } = engine(icons);
 let params = Object.fromEntries(new URLSearchParams(location.search));
 const initial = catalog.has(params.icon) ? params.icon : "flower";

@@ -6,7 +6,7 @@
 
 ## Studio preview 0.2.0
 
-Browse 264 original drawings and 259 composed actions in 12 treatments. The 100 named motion choices include 36 part-specific effects. Availability varies by drawing and style. Some optical sizes share geometry. [Release notes and verification](docs/release.md) describe scope and limitations.
+Browse 500 original drawings and 259 composed actions in 12 treatments. The 100 named motion choices include 36 part-specific effects. Availability varies by drawing and style. Some optical sizes share geometry. [Release notes and verification](docs/release.md) describe scope and limitations.
 
 Open /studio.html locally to arrange up to twelve layers, preview them at actual sizes, scrub motion, save project kits or start with one of 18 curated packs. Share links carry drawing data in the URL fragment. Keep a downloaded JSON backup of your work. The sketch matcher compares silhouettes locally. Color and vision simulations are approximations.
 

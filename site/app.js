@@ -1,3 +1,4 @@
+import { loadCatalog } from "./catalog.js";
 import {
   families,
   sizes,
@@ -11,7 +12,7 @@ import {
   search,
 } from "./render.js";
 const $ = (id) => document.getElementById(id);
-const icons = await (await fetch("icons.json")).json();
+const icons = await loadCatalog();
 const byId = (id) => icons.find((i) => i.id === id);
 const read = (k) => {
   try {
@@ -289,8 +290,8 @@ function preview(force = false) {
     (["Duet", "Pop", "Glass", "Blueprint", "Isometric", "Depth"].includes(
       o.family,
     ) &&
-      o.motion !== "Close" &&
-      (layered(icon, o) || o.family !== "Duet")) ||
+      (layered(icon, o) || o.family !== "Duet" || icon.action)) ||
+    (icon.action && ["Sketch", "Sticker"].includes(o.family)) ||
     o.motion === "Tint"
   );
   $("size").setAttribute("aria-valuetext", o.size + " pixels");

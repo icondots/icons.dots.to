@@ -1,10 +1,10 @@
 # Studio preview 0.2.0
 
-The catalog adds 157 new standalone concepts and 259 curated action combinations. The result is 264 standalone drawings, 523 addressable entries and 6,276 static SVGs across twelve shared-geometry treatments. 42 standalone designs have extra optical geometry. The renderer exposes 100 named motions across the catalog, plus Still. The studio supports original SVG, raster exports, local kits and editable compositions.
+This update adds 236 original drawings. The catalog now has 500 standalone drawings and 259 composed actions, giving 759 addressable entries and 9,108 static SVGs across twelve treatments. 59 standalone designs have extra optical geometry. The renderer exposes 100 named motions across the catalog, plus Still. The studio supports original SVG, raster exports, local kits and editable compositions.
 
 ## Scope and next milestones
 
-The long-term targets of 500, 2,500 and 10,000 independent designs are still open. Count new drawings separately from actions, styles and sizes. Additional native integrations, thousands of individually authored animations, synchronized team workspaces, editable vector Lottie and a complete translation catalog remain future work. Studio Gallery includes curated examples. Requests, gallery submissions and voting use GitHub issues. WebM uses a white background. Lottie uses embedded image layers. Avoid publishing unverifiable counts or promising registry availability.
+The long-term targets of 2,500 and 10,000 independent designs are still open. Count new drawings separately from actions, styles and sizes. Additional native integrations, thousands of individually authored animations, synchronized team workspaces, editable vector Lottie and a complete translation catalog remain future work. Studio Gallery includes curated examples. Requests, gallery submissions and voting use GitHub issues. WebM uses a white background. Lottie uses embedded image layers. Avoid publishing unverifiable counts or promising registry availability.
 
 ## Checks
 

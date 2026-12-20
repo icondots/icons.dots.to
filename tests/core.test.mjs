@@ -1,3 +1,4 @@
+import { expandCatalog } from "../site/catalog.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
@@ -76,13 +77,25 @@ test("metadata, names, generated files and sizes", () => {
     }
   }
 });
+test("compact catalog and original source counts", () => {
+  const compact = JSON.parse(read("dist/site/catalog.json"));
+  assert.deepEqual(expandCatalog(compact), all);
+  const originals = all.filter((i) => !i.action);
+  assert(originals.length >= 500);
+  const byId = new Map(originals.map((i) => [i.id, i]));
+  for (const row of all.filter((i) => i.action)) {
+    assert(byId.has(row.base));
+    assert.equal(row.id, row.base + "-" + row.action);
+  }
+});
 test("client budget and per-icon isolation", () => {
   const bytes = [
     "index.html",
     "app.js",
     "render.js",
     "style.css",
-    "icons.json",
+    "catalog.js",
+    "catalog.json",
     "design.js",
     "search.js",
     "motion.js",

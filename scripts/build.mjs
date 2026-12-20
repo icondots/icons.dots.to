@@ -1,3 +1,4 @@
+import { expandCatalog } from "../site/catalog.js";
 import {
   readFileSync as read,
   writeFileSync as write,
@@ -42,7 +43,7 @@ assert.deepEqual(
     .sort(),
 );
 const seen = new Set();
-const icons = Object.entries(meta).map(([id, [category, words]]) => {
+const drawings = Object.entries(meta).map(([id, [category, words]]) => {
   assert(
     /^[a-z]+(-[a-z]+)*$/.test(id) &&
       /^[A-Z][a-z]+$/.test(category) &&
@@ -51,33 +52,11 @@ const icons = Object.entries(meta).map(([id, [category, words]]) => {
   const art = readIcon(read("artwork/" + id + ".svg", "utf8"));
   assert(!seen.has(JSON.stringify(art)), id);
   seen.add(JSON.stringify(art));
-  const name = id.replaceAll("-", " ").replace(/^./, (s) => s.toUpperCase());
-  return {
-    id,
-    name,
-    category,
-    tags: words.split(" "),
-    keywords: [id, category, words].join(" ").toLowerCase(),
-    ...art,
-  };
+  return [id, category, words, art];
 });
-const actions = json("actions.json");
-for (const [action, names] of Object.entries(actions))
-  for (const base of names) {
-    const source = icons.find((i) => i.id === base);
-    const id = base + "-" + action;
-    assert(source && !icons.some((i) => i.id === id), id);
-    const name = source.name + " " + action;
-    icons.push({
-      ...source,
-      id,
-      name,
-      action,
-      base,
-      keywords: base + " " + action + " " + source.category.toLowerCase(),
-      tags: [base, action],
-    });
-  }
+const compact = { drawings, actions: json("actions.json") };
+const icons = expandCatalog(compact);
+write(web + "catalog.json", JSON.stringify(compact));
 write(web + "icons.json", JSON.stringify(icons));
 for (const name of [
   "render.js",

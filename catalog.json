@@ -1054,5 +1054,949 @@
   "speech": [
     "People",
     "quote text feedback"
+  ],
+  "cursor": [
+    "Navigation",
+    "pointer select click"
+  ],
+  "crosshair": [
+    "Navigation",
+    "locate aim position"
+  ],
+  "signpost": [
+    "Navigation",
+    "destination directions road"
+  ],
+  "return": [
+    "Navigation",
+    "enter carriage keyboard"
+  ],
+  "corner-up-right": [
+    "Navigation",
+    "turn reply route"
+  ],
+  "repeat": [
+    "Navigation",
+    "loop playback cycle"
+  ],
+  "reorder": [
+    "Navigation",
+    "drag vertical arrows"
+  ],
+  "move-horizontal": [
+    "Navigation",
+    "resize width axis"
+  ],
+  "move-vertical": [
+    "Navigation",
+    "height axis resize"
+  ],
+  "waypoints": [
+    "Navigation",
+    "path stops connected"
+  ],
+  "pinboard": [
+    "Organization",
+    "pushpin fix tack"
+  ],
+  "list-ordered": [
+    "Organization",
+    "numbering sequence steps"
+  ],
+  "grip": [
+    "Organization",
+    "drag handle reorder"
+  ],
+  "toggle": [
+    "Organization",
+    "switch enabled on"
+  ],
+  "radio-button": [
+    "Organization",
+    "choice option selected"
+  ],
+  "panel-top": [
+    "Organization",
+    "navigation header window"
+  ],
+  "panel-bottom": [
+    "Organization",
+    "dock footer window"
+  ],
+  "split": [
+    "Organization",
+    "compare panes divider"
+  ],
+  "masonry": [
+    "Organization",
+    "layout blocks staggered"
+  ],
+  "timeline": [
+    "Organization",
+    "milestones events history"
+  ],
+  "hierarchy": [
+    "Organization",
+    "tree sitemap structure"
+  ],
+  "palette-grid": [
+    "Organization",
+    "swatches theme colors"
+  ],
+  "stack": [
+    "Organization",
+    "pile cards deck"
+  ],
+  "folder-tree": [
+    "Organization",
+    "directory nested filesystem"
+  ],
+  "reply": [
+    "Actions",
+    "answer respond message"
+  ],
+  "forward": [
+    "Actions",
+    "redirect send message"
+  ],
+  "unlink": [
+    "Actions",
+    "broken chain disconnect"
+  ],
+  "rotate-left": [
+    "Actions",
+    "counterclockwise image undo"
+  ],
+  "rotate-right": [
+    "Actions",
+    "clockwise image redo"
+  ],
+  "refresh": [
+    "Actions",
+    "reload circular retry"
+  ],
+  "zoom-in": [
+    "Actions",
+    "enlarge scale inspect"
+  ],
+  "zoom-out": [
+    "Actions",
+    "reduce scale inspect"
+  ],
+  "drag": [
+    "Actions",
+    "hand pan touch"
+  ],
+  "scan-line": [
+    "Actions",
+    "capture barcode reader"
+  ],
+  "cutout": [
+    "Actions",
+    "selection marquee dashed"
+  ],
+  "ban": [
+    "Actions",
+    "prohibit forbidden disabled"
+  ],
+  "power": [
+    "Actions",
+    "shutdown start standby"
+  ],
+  "maximize-window": [
+    "Actions",
+    "popout enlarge open"
+  ],
+  "document": [
+    "Files",
+    "page paper report"
+  ],
+  "spreadsheet": [
+    "Files",
+    "workbook cells table"
+  ],
+  "notebook": [
+    "Files",
+    "journal diary notes"
+  ],
+  "scroll": [
+    "Files",
+    "manuscript parchment terms"
+  ],
+  "zip": [
+    "Files",
+    "compressed archive zipper"
+  ],
+  "files": [
+    "Files",
+    "documents copies pages"
+  ],
+  "hard-drive": [
+    "Files",
+    "storage disk backup"
+  ],
+  "sd-card": [
+    "Files",
+    "memory flash storage"
+  ],
+  "newspaper": [
+    "Files",
+    "news article press"
+  ],
+  "sticky-note": [
+    "Files",
+    "memo reminder post"
+  ],
+  "rewind": [
+    "Media",
+    "backward seek player"
+  ],
+  "fast-forward": [
+    "Media",
+    "seek skip ahead"
+  ],
+  "eject": [
+    "Media",
+    "player disc remove"
+  ],
+  "captions": [
+    "Media",
+    "subtitles accessibility video"
+  ],
+  "broadcast": [
+    "Media",
+    "live transmitter streaming"
+  ],
+  "radio": [
+    "Media",
+    "tuner music antenna"
+  ],
+  "vinyl": [
+    "Media",
+    "album record disc"
+  ],
+  "cassette": [
+    "Media",
+    "tape recording audio"
+  ],
+  "speaker": [
+    "Media",
+    "stereo woofer sound"
+  ],
+  "waveform": [
+    "Media",
+    "recording audio equalizer"
+  ],
+  "clapperboard": [
+    "Media",
+    "cinema movie slate"
+  ],
+  "playlist": [
+    "Media",
+    "songs queue tracks"
+  ],
+  "projector": [
+    "Media",
+    "screen slides cinema"
+  ],
+  "television": [
+    "Media",
+    "tv display retro"
+  ],
+  "tablet": [
+    "Technology",
+    "device touchscreen mobile"
+  ],
+  "usb": [
+    "Technology",
+    "cable universal connector"
+  ],
+  "webcam": [
+    "Technology",
+    "camera meeting call"
+  ],
+  "printer-ink": [
+    "Technology",
+    "toner cartridge supply"
+  ],
+  "sim-card": [
+    "Technology",
+    "mobile network cellular"
+  ],
+  "satellite": [
+    "Technology",
+    "orbit communication space"
+  ],
+  "antenna": [
+    "Technology",
+    "tower network signal"
+  ],
+  "ethernet": [
+    "Technology",
+    "lan cable socket"
+  ],
+  "power-cord": [
+    "Technology",
+    "charger cable electrical"
+  ],
+  "joystick": [
+    "Technology",
+    "arcade controller gaming"
+  ],
+  "drone": [
+    "Technology",
+    "quadcopter flying camera"
+  ],
+  "virtual-reality": [
+    "Technology",
+    "headset immersive goggles"
+  ],
+  "binary": [
+    "Development",
+    "bits digits data"
+  ],
+  "hash": [
+    "Development",
+    "number hashtag tag"
+  ],
+  "command": [
+    "Development",
+    "shortcut keyboard modifier"
+  ],
+  "brackets": [
+    "Development",
+    "array square syntax"
+  ],
+  "regex": [
+    "Development",
+    "expression wildcard search"
+  ],
+  "diff": [
+    "Development",
+    "changes compare patch"
+  ],
+  "git-fork": [
+    "Development",
+    "source repository split"
+  ],
+  "cpu-fan": [
+    "Development",
+    "cooling blades thermal"
+  ],
+  "library": [
+    "Development",
+    "books framework documentation"
+  ],
+  "network": [
+    "Development",
+    "topology lan graph"
+  ],
+  "maximize": [
+    "Navigation",
+    "full screen zoom diagonal"
+  ],
+  "minimize": [
+    "Navigation",
+    "shrink compact inset"
+  ],
+  "inbox": [
+    "Organization",
+    "receive tray mail"
+  ],
+  "restore": [
+    "Actions",
+    "backup time recover"
+  ],
+  "aperture": [
+    "Media",
+    "camera lens exposure"
+  ],
+  "usb-drive": [
+    "Technology",
+    "flash memory storage"
+  ],
+  "code-block": [
+    "Development",
+    "snippet syntax embed"
+  ],
+  "modules": [
+    "Development",
+    "packages dependency blocks"
+  ],
+  "web-layout": [
+    "Development",
+    "wireframe browser design"
+  ],
+  "bus": [
+    "Travel",
+    "transit public coach"
+  ],
+  "taxi": [
+    "Travel",
+    "cab rideshare ride"
+  ],
+  "motorcycle": [
+    "Travel",
+    "bike rider road"
+  ],
+  "scooter": [
+    "Travel",
+    "kick electric transport"
+  ],
+  "helicopter": [
+    "Travel",
+    "flight rescue air"
+  ],
+  "tram": [
+    "Travel",
+    "cable streetcar rail"
+  ],
+  "ferry": [
+    "Travel",
+    "ship cruise sea"
+  ],
+  "anchor": [
+    "Travel",
+    "harbor nautical dock"
+  ],
+  "passport": [
+    "Travel",
+    "travel id visa"
+  ],
+  "luggage": [
+    "Travel",
+    "baggage rolling travel"
+  ],
+  "backpack": [
+    "Travel",
+    "school bag hike"
+  ],
+  "fuel": [
+    "Travel",
+    "petrol gas pump"
+  ],
+  "charging-station": [
+    "Travel",
+    "electric vehicle battery"
+  ],
+  "steering-wheel": [
+    "Travel",
+    "driver vehicle car"
+  ],
+  "traffic-light": [
+    "Travel",
+    "road signal crossing"
+  ],
+  "road": [
+    "Travel",
+    "highway motorway drive"
+  ],
+  "parking": [
+    "Travel",
+    "car lot garage"
+  ],
+  "tunnel": [
+    "Travel",
+    "subway path passage"
+  ],
+  "bridge": [
+    "Places",
+    "crossing landmark river"
+  ],
+  "hotel": [
+    "Places",
+    "accommodation stay rooms"
+  ],
+  "bed": [
+    "Places",
+    "sleep rest bedroom"
+  ],
+  "factory": [
+    "Places",
+    "production industry plant"
+  ],
+  "warehouse": [
+    "Places",
+    "logistics inventory storage"
+  ],
+  "church": [
+    "Places",
+    "chapel religion worship"
+  ],
+  "lighthouse": [
+    "Places",
+    "beacon coast navigation"
+  ],
+  "stadium": [
+    "Places",
+    "arena venue sports"
+  ],
+  "windmill": [
+    "Places",
+    "renewable mill wind"
+  ],
+  "treehouse": [
+    "Places",
+    "cabin forest cottage"
+  ],
+  "fence": [
+    "Places",
+    "garden boundary picket"
+  ],
+  "door": [
+    "Places",
+    "entrance exit room"
+  ],
+  "stairs": [
+    "Places",
+    "climb steps floor"
+  ],
+  "elevator": [
+    "Places",
+    "lift floor building"
+  ],
+  "dollar": [
+    "Finance",
+    "currency money usd"
+  ],
+  "euro": [
+    "Finance",
+    "currency money eur"
+  ],
+  "pound": [
+    "Finance",
+    "currency money sterling"
+  ],
+  "yen": [
+    "Finance",
+    "currency money jpy"
+  ],
+  "exchange": [
+    "Finance",
+    "convert rates currency"
+  ],
+  "piggy-bank": [
+    "Finance",
+    "savings money coin"
+  ],
+  "safe": [
+    "Finance",
+    "vault deposit secure"
+  ],
+  "coins": [
+    "Finance",
+    "cash stack savings"
+  ],
+  "invoice": [
+    "Finance",
+    "bill payment document"
+  ],
+  "balance": [
+    "Finance",
+    "scales justice law"
+  ],
+  "basket": [
+    "Commerce",
+    "goods shop groceries"
+  ],
+  "barcode": [
+    "Commerce",
+    "scan price product"
+  ],
+  "coupon": [
+    "Commerce",
+    "discount voucher sale"
+  ],
+  "shopping-list": [
+    "Commerce",
+    "groceries products checklist"
+  ],
+  "hanger": [
+    "Commerce",
+    "clothing wardrobe fashion"
+  ],
+  "shirt": [
+    "Commerce",
+    "apparel clothing tshirt"
+  ],
+  "shoe": [
+    "Commerce",
+    "sneaker footwear sport"
+  ],
+  "carton": [
+    "Commerce",
+    "milk box packaging"
+  ],
+  "stamp": [
+    "Commerce",
+    "approved post rubber"
+  ],
+  "scale": [
+    "Commerce",
+    "weight shipping device"
+  ],
+  "stethoscope": [
+    "Health",
+    "medical doctor clinic"
+  ],
+  "ambulance": [
+    "Health",
+    "emergency rescue vehicle"
+  ],
+  "tooth": [
+    "Health",
+    "dentist dental molar"
+  ],
+  "bone": [
+    "Health",
+    "skeleton veterinary dog"
+  ],
+  "first-aid": [
+    "Health",
+    "medical kit cross"
+  ],
+  "heart-rate": [
+    "Health",
+    "pulse health beat"
+  ],
+  "lungs": [
+    "Health",
+    "breathing air organs"
+  ],
+  "medical-mask": [
+    "Health",
+    "protection health face"
+  ],
+  "blood": [
+    "Health",
+    "donation drop test"
+  ],
+  "crutch": [
+    "Health",
+    "injury walking support"
+  ],
+  "hearing": [
+    "Health",
+    "ear sound accessibility"
+  ],
+  "person": [
+    "Health",
+    "walking pedestrian body"
+  ],
+  "coffee": [
+    "Food",
+    "espresso mug hot"
+  ],
+  "tea": [
+    "Food",
+    "teapot kettle brew"
+  ],
+  "ice-cream": [
+    "Food",
+    "gelato cone dessert"
+  ],
+  "donut": [
+    "Food",
+    "pastry doughnut dessert"
+  ],
+  "bread": [
+    "Food",
+    "loaf bakery toast"
+  ],
+  "cheese": [
+    "Food",
+    "dairy wedge food"
+  ],
+  "egg": [
+    "Food",
+    "breakfast oval shell"
+  ],
+  "carrot": [
+    "Food",
+    "vegetable produce organic"
+  ],
+  "cherries": [
+    "Food",
+    "fruit cherry summer"
+  ],
+  "lemon": [
+    "Food",
+    "citrus lime fruit"
+  ],
+  "grapes": [
+    "Food",
+    "fruit vineyard bunch"
+  ],
+  "pepper": [
+    "Food",
+    "chili spice hot"
+  ],
+  "bowl": [
+    "Food",
+    "soup meal noodles"
+  ],
+  "restaurant": [
+    "Food",
+    "dining cloche meal serving"
+  ],
+  "bottle": [
+    "Food",
+    "water beverage drink"
+  ],
+  "beer": [
+    "Food",
+    "pint alcohol drink"
+  ],
+  "dog": [
+    "Nature",
+    "puppy pet canine"
+  ],
+  "bird": [
+    "Nature",
+    "songbird wing feather"
+  ],
+  "rabbit": [
+    "Nature",
+    "bunny pet animal"
+  ],
+  "snail": [
+    "Nature",
+    "shell garden slow"
+  ],
+  "bee": [
+    "Nature",
+    "honey insect pollinator"
+  ],
+  "whale": [
+    "Nature",
+    "marine ocean mammal"
+  ],
+  "turtle": [
+    "Nature",
+    "shell reptile slow"
+  ],
+  "jellyfish": [
+    "Nature",
+    "ocean sea marine"
+  ],
+  "mushroom": [
+    "Nature",
+    "forest fungus food"
+  ],
+  "cactus": [
+    "Nature",
+    "desert succulent plant"
+  ],
+  "pine": [
+    "Nature",
+    "evergreen forest tree"
+  ],
+  "palm": [
+    "Nature",
+    "island tropical tree"
+  ],
+  "wheat": [
+    "Nature",
+    "grain agriculture crop"
+  ],
+  "feather": [
+    "Nature",
+    "quill writing bird"
+  ],
+  "shell": [
+    "Nature",
+    "beach ocean scallop"
+  ],
+  "waves": [
+    "Nature",
+    "water sea ocean"
+  ],
+  "basketball": [
+    "Sports",
+    "tournament hoops sport"
+  ],
+  "baseball": [
+    "Sports",
+    "sports pitch league"
+  ],
+  "tennis": [
+    "Sports",
+    "racket ball court"
+  ],
+  "golf": [
+    "Sports",
+    "hole course flag"
+  ],
+  "bowling": [
+    "Sports",
+    "pins alley ball"
+  ],
+  "skateboard": [
+    "Sports",
+    "skate wheels ramp"
+  ],
+  "boxing": [
+    "Sports",
+    "glove fight punch"
+  ],
+  "whistle": [
+    "Sports",
+    "referee coach alert"
+  ],
+  "pencil": [
+    "Education",
+    "writing school stationery"
+  ],
+  "pen-nib": [
+    "Education",
+    "vector ink typography"
+  ],
+  "blackboard": [
+    "Education",
+    "teacher school lesson"
+  ],
+  "abacus": [
+    "Education",
+    "math beads counting"
+  ],
+  "diploma": [
+    "Education",
+    "certificate achievement award"
+  ],
+  "globe-stand": [
+    "Education",
+    "geography earth atlas"
+  ],
+  "triangle-ruler": [
+    "Education",
+    "geometry angle measure"
+  ],
+  "microscope": [
+    "Science",
+    "biology laboratory research"
+  ],
+  "test-tube": [
+    "Science",
+    "lab experiment chemistry"
+  ],
+  "beaker": [
+    "Science",
+    "liquid chemistry laboratory"
+  ],
+  "telescope": [
+    "Science",
+    "astronomy stars space"
+  ],
+  "orbit": [
+    "Science",
+    "trajectory solar system"
+  ],
+  "comet": [
+    "Science",
+    "meteor space asteroid"
+  ],
+  "prism": [
+    "Science",
+    "optics refraction light"
+  ],
+  "infinity": [
+    "Science",
+    "endless continuous mathematics"
+  ],
+  "sunset": [
+    "Weather",
+    "evening dusk horizon"
+  ],
+  "thermostat": [
+    "Weather",
+    "temperature climate dial"
+  ],
+  "tornado": [
+    "Weather",
+    "cyclone vortex storm"
+  ],
+  "fog": [
+    "Weather",
+    "mist haze cloudy"
+  ],
+  "rainbow": [
+    "Weather",
+    "spectrum arch weather"
+  ],
+  "humidity": [
+    "Weather",
+    "moisture weather percentage"
+  ],
+  "office": [
+    "Business",
+    "workspace desk computer"
+  ],
+  "megaphone": [
+    "Business",
+    "announcement marketing promotion"
+  ],
+  "contact-card": [
+    "Business",
+    "business address phone"
+  ],
+  "contract": [
+    "Business",
+    "agreement sign document"
+  ],
+  "calendar-range": [
+    "Business",
+    "dates duration schedule"
+  ],
+  "scatter-plot": [
+    "Data",
+    "graph statistics points"
+  ],
+  "line-chart": [
+    "Data",
+    "graph metrics analytics"
+  ],
+  "area-chart": [
+    "Data",
+    "graph trend statistics"
+  ],
+  "donut-chart": [
+    "Data",
+    "ring ratio analytics"
+  ],
+  "funnel": [
+    "Data",
+    "sales conversion stages"
+  ],
+  "sofa": [
+    "Objects",
+    "couch living furniture"
+  ],
+  "lamp": [
+    "Objects",
+    "desk light shade"
+  ],
+  "keyhole": [
+    "Objects",
+    "privacy entry door"
+  ],
+  "umbrella-beach": [
+    "Objects",
+    "summer parasol sand"
+  ],
+  "keyring": [
+    "Objects",
+    "keys access object"
+  ],
+  "paint-roller": [
+    "Objects",
+    "home decoration color"
+  ],
+  "comb": [
+    "Objects",
+    "grooming haircut salon"
+  ],
+  "hourglass": [
+    "Objects",
+    "timer waiting sand"
   ]
 }
