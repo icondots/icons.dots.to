@@ -5598,5 +5598,1605 @@
   "space-telescope": [
     "Space",
     "astronomy lens universe"
+  ],
+  "single-bed": [
+    "Home",
+    "rest sleep bedroom"
+  ],
+  "double-bed": [
+    "Home",
+    "bedroom hotel sleep"
+  ],
+  "bunk-bed": [
+    "Home",
+    "hostel sleep furniture"
+  ],
+  "nightstand": [
+    "Home",
+    "bedside drawers furniture"
+  ],
+  "headboard": [
+    "Home",
+    "cushion bed bedroom"
+  ],
+  "mattress": [
+    "Home",
+    "spring bedding sleep"
+  ],
+  "crib": [
+    "Home",
+    "nursery baby bed"
+  ],
+  "desk": [
+    "Home",
+    "workspace table office"
+  ],
+  "dining-table": [
+    "Home",
+    "dinner chairs room"
+  ],
+  "coffee-table": [
+    "Home",
+    "furniture living room"
+  ],
+  "stool": [
+    "Home",
+    "chair bar seat"
+  ],
+  "office-chair": [
+    "Home",
+    "work swivel seat"
+  ],
+  "folding-chair": [
+    "Home",
+    "outdoor seat"
+  ],
+  "floor-lamp": [
+    "Home",
+    "lighting furniture"
+  ],
+  "wall-sconce": [
+    "Home",
+    "light interior"
+  ],
+  "mirror": [
+    "Home",
+    "reflection vanity furniture"
+  ],
+  "mirror-hand": [
+    "Home",
+    "reflection beauty"
+  ],
+  "carpet": [
+    "Home",
+    "rug textile floor"
+  ],
+  "shelf": [
+    "Home",
+    "books wall hanging"
+  ],
+  "dresser-mirror": [
+    "Home",
+    "vanity cabinet"
+  ],
+  "curtains": [
+    "Home",
+    "theater window drapes"
+  ],
+  "radiant-floor": [
+    "Home",
+    "heating house warmth"
+  ],
+  "coat-hook": [
+    "Home",
+    "peg hallway hang"
+  ],
+  "floor-plan": [
+    "Home",
+    "architecture room layout"
+  ],
+  "dressing-screen": [
+    "Home",
+    "privacy divider furniture"
+  ],
+  "sink": [
+    "Home",
+    "basin wash bathroom"
+  ],
+  "toilet": [
+    "Home",
+    "bathroom restroom wc"
+  ],
+  "faucet": [
+    "Home",
+    "tap water plumbing"
+  ],
+  "soap": [
+    "Home",
+    "hygiene cleaning bar"
+  ],
+  "soap-dispenser": [
+    "Home",
+    "lotion hygiene pump"
+  ],
+  "towel": [
+    "Home",
+    "bath fabric hanger"
+  ],
+  "toilet-paper": [
+    "Home",
+    "roll restroom tissue"
+  ],
+  "plunger": [
+    "Home",
+    "drain cleaning tool"
+  ],
+  "broom": [
+    "Home",
+    "cleaning sweep floor"
+  ],
+  "dustpan": [
+    "Home",
+    "cleaning sweep dirt"
+  ],
+  "mop": [
+    "Home",
+    "cleaning floor handle"
+  ],
+  "sponge": [
+    "Home",
+    "dish cleaning scrub"
+  ],
+  "detergent": [
+    "Home",
+    "wash bottle laundry"
+  ],
+  "spray-bottle": [
+    "Home",
+    "cleaner disinfectant mist"
+  ],
+  "clothesline": [
+    "Home",
+    "laundry drying garments"
+  ],
+  "iron": [
+    "Home",
+    "laundry clothes heat"
+  ],
+  "ironing-board": [
+    "Home",
+    "clothes laundry"
+  ],
+  "laundry-basket": [
+    "Home",
+    "clothes wash hamper"
+  ],
+  "dry-clean": [
+    "Home",
+    "care label garment"
+  ],
+  "bucket": [
+    "Home",
+    "water cleaning pail"
+  ],
+  "laundry-pods": [
+    "Home",
+    "capsules washing"
+  ],
+  "radiator-valve": [
+    "Home",
+    "thermostat heat dial"
+  ],
+  "air-conditioner": [
+    "Home",
+    "cooling climate"
+  ],
+  "wall-outlet": [
+    "Home",
+    "electrical socket power"
+  ],
+  "door-handle": [
+    "Home",
+    "entrance lever knob"
+  ],
+  "blazer": [
+    "Clothing",
+    "business suit formal"
+  ],
+  "overalls": [
+    "Clothing",
+    "denim work wear"
+  ],
+  "skirt": [
+    "Clothing",
+    "fashion pleats clothing"
+  ],
+  "sweater": [
+    "Clothing",
+    "pullover wool winter"
+  ],
+  "polo": [
+    "Clothing",
+    "collar shirt casual"
+  ],
+  "raincoat": [
+    "Clothing",
+    "waterproof hood jacket"
+  ],
+  "tank-top": [
+    "Clothing",
+    "sport sleeveless jersey"
+  ],
+  "bathrobe": [
+    "Clothing",
+    "lounge spa robe"
+  ],
+  "purse": [
+    "Clothing",
+    "clutch bag formal"
+  ],
+  "pocket": [
+    "Clothing",
+    "denim stitching clothing"
+  ],
+  "beret": [
+    "Clothing",
+    "hat fashion cap"
+  ],
+  "cowboy-hat": [
+    "Clothing",
+    "western ranch stetson"
+  ],
+  "winter-hat": [
+    "Clothing",
+    "earflaps warm snow"
+  ],
+  "high-heel": [
+    "Clothing",
+    "shoe fashion footwear"
+  ],
+  "slipper": [
+    "Clothing",
+    "indoor footwear home"
+  ],
+  "running-shoe": [
+    "Clothing",
+    "sneaker athletic sport"
+  ],
+  "ballet-shoe": [
+    "Clothing",
+    "dance pointe slipper"
+  ],
+  "necklace": [
+    "Clothing",
+    "jewelry pendant chain"
+  ],
+  "earrings": [
+    "Clothing",
+    "jewelry accessory pair"
+  ],
+  "bowler-hat": [
+    "Clothing",
+    "formal cap headwear"
+  ],
+  "button-sewn": [
+    "Clothing",
+    "tailor clothing sewing"
+  ],
+  "zipper": [
+    "Clothing",
+    "jacket close fastener"
+  ],
+  "safety-pin": [
+    "Clothing",
+    "fastener needle clothing"
+  ],
+  "hairbrush": [
+    "Clothing",
+    "grooming beauty comb"
+  ],
+  "makeup": [
+    "Clothing",
+    "compact mirror cosmetic"
+  ],
+  "stroller": [
+    "Life",
+    "baby pram family"
+  ],
+  "pacifier": [
+    "Life",
+    "baby soother child"
+  ],
+  "diaper": [
+    "Life",
+    "infant care nappy"
+  ],
+  "rattle": [
+    "Life",
+    "baby toy sound"
+  ],
+  "baby-bib": [
+    "Life",
+    "infant food clothes"
+  ],
+  "rocking-horse": [
+    "Life",
+    "nursery toy child"
+  ],
+  "toy-blocks": [
+    "Life",
+    "nursery play stack"
+  ],
+  "teddy-bear": [
+    "Life",
+    "toy plush childhood"
+  ],
+  "pet-collar": [
+    "Life",
+    "tag dog cat"
+  ],
+  "dog-house": [
+    "Life",
+    "kennel pet"
+  ],
+  "pet-bowl": [
+    "Life",
+    "food dog feeding"
+  ],
+  "fish-bowl": [
+    "Life",
+    "aquarium pet water"
+  ],
+  "leash": [
+    "Life",
+    "dog walk animal"
+  ],
+  "cat-tree": [
+    "Life",
+    "scratch post pet"
+  ],
+  "birdhouse": [
+    "Life",
+    "garden shelter feeder"
+  ],
+  "pet-carrier": [
+    "Life",
+    "transport crate animal"
+  ],
+  "yoga-block": [
+    "Life",
+    "workout stretching fitness"
+  ],
+  "picnic-basket": [
+    "Life",
+    "park food outdoors"
+  ],
+  "lunch-bag": [
+    "Life",
+    "school food takeaway"
+  ],
+  "shopping-list-pad": [
+    "Life",
+    "groceries checklist home"
+  ],
+  "tombstone": [
+    "Life",
+    "memorial cemetery stone"
+  ],
+  "engagement-ring": [
+    "Life",
+    "proposal diamond jewelry"
+  ],
+  "wedding-cake": [
+    "Life",
+    "tiers ceremony dessert"
+  ],
+  "bouquet": [
+    "Life",
+    "gift flowers arrangement"
+  ],
+  "photo-frame": [
+    "Life",
+    "family picture wall"
+  ],
+  "accordion-menu": [
+    "Organization",
+    "collapse sections list"
+  ],
+  "tabs-browser": [
+    "Organization",
+    "switch tabs web"
+  ],
+  "breadcrumb-home": [
+    "Organization",
+    "navigation path hierarchy"
+  ],
+  "input-field": [
+    "Organization",
+    "text form cursor"
+  ],
+  "dropdown-select": [
+    "Organization",
+    "combo box choose"
+  ],
+  "slider-horizontal": [
+    "Organization",
+    "input range control"
+  ],
+  "slider-vertical": [
+    "Organization",
+    "input range volume"
+  ],
+  "segments": [
+    "Organization",
+    "switch options bar"
+  ],
+  "toggle-off": [
+    "Organization",
+    "settings inactive switch"
+  ],
+  "checkbox-empty": [
+    "Organization",
+    "unselected option form"
+  ],
+  "checkbox-mixed": [
+    "Organization",
+    "indeterminate form partial"
+  ],
+  "check-group": [
+    "Organization",
+    "survey form tasks"
+  ],
+  "radio-group": [
+    "Organization",
+    "survey select form"
+  ],
+  "multi-select": [
+    "Organization",
+    "list input tags"
+  ],
+  "tooltip": [
+    "Organization",
+    "help hint bubble"
+  ],
+  "dialog": [
+    "Organization",
+    "modal window popup"
+  ],
+  "drawer-left": [
+    "Organization",
+    "tray menu panel"
+  ],
+  "side-panel-close": [
+    "Organization",
+    "collapse sidebar"
+  ],
+  "side-panel-open": [
+    "Organization",
+    "expand sidebar"
+  ],
+  "carousel": [
+    "Organization",
+    "slides gallery images"
+  ],
+  "pagination": [
+    "Organization",
+    "pager pages next"
+  ],
+  "progress-steps": [
+    "Organization",
+    "stages wizard sequence"
+  ],
+  "tree-view": [
+    "Organization",
+    "expanded folder nested list"
+  ],
+  "floating-panel": [
+    "Organization",
+    "picture overlay layout"
+  ],
+  "editable-grid": [
+    "Organization",
+    "cells cursor spreadsheet"
+  ],
+  "file-image": [
+    "Files",
+    "picture photo"
+  ],
+  "file-movie": [
+    "Files",
+    "video playback"
+  ],
+  "file-font": [
+    "Files",
+    "typeface typography"
+  ],
+  "file-chart": [
+    "Files",
+    "report analytics"
+  ],
+  "file-key": [
+    "Files",
+    "private access credentials"
+  ],
+  "file-binary": [
+    "Files",
+    "machine data bytes"
+  ],
+  "file-archive": [
+    "Files",
+    "compressed zipper"
+  ],
+  "file-music": [
+    "Files",
+    "song score"
+  ],
+  "file-vector": [
+    "Files",
+    "design bezier"
+  ],
+  "file-table": [
+    "Files",
+    "data rows cells"
+  ],
+  "file-question": [
+    "Files",
+    "unknown missing format"
+  ],
+  "file-settings": [
+    "Files",
+    "preferences configuration"
+  ],
+  "file-hidden": [
+    "Files",
+    "secret visibility off"
+  ],
+  "file-signed": [
+    "Files",
+    "approval contract"
+  ],
+  "folder-music": [
+    "Files",
+    "sounds playlist"
+  ],
+  "folder-code": [
+    "Files",
+    "project source"
+  ],
+  "folder-people": [
+    "Files",
+    "group team shared"
+  ],
+  "folder-images": [
+    "Files",
+    "album pictures"
+  ],
+  "folder-cloud": [
+    "Files",
+    "online sync backup"
+  ],
+  "directory-up": [
+    "Files",
+    "parent browse back"
+  ],
+  "paper-stack": [
+    "Files",
+    "pages ream print"
+  ],
+  "continuous-paper": [
+    "Files",
+    "perforated print feed"
+  ],
+  "print-preview": [
+    "Files",
+    "proof zoom paper"
+  ],
+  "document-scan-bed": [
+    "Files",
+    "flatbed digitize copy"
+  ],
+  "page-margins": [
+    "Files",
+    "bleed print trim"
+  ],
+  "accessible-ramp": [
+    "Accessibility",
+    "wheelchair entrance slope"
+  ],
+  "accessible-parking": [
+    "Accessibility",
+    "wheelchair accessible entrance mobility disabled"
+  ],
+  "hearing-loop": [
+    "Accessibility",
+    "assistive listening induction"
+  ],
+  "large-print": [
+    "Accessibility",
+    "reading type size"
+  ],
+  "reading-guide": [
+    "Accessibility",
+    "line focus ruler"
+  ],
+  "focus-ring": [
+    "Accessibility",
+    "tab selection outline"
+  ],
+  "cursor-size": [
+    "Accessibility",
+    "pointer magnify"
+  ],
+  "keyboard-only": [
+    "Accessibility",
+    "tab shortcut navigation"
+  ],
+  "dwell-click": [
+    "Accessibility",
+    "timer pointer mouse"
+  ],
+  "touch-target": [
+    "Accessibility",
+    "tap gesture zone"
+  ],
+  "mono-audio": [
+    "Accessibility",
+    "combine channels sound"
+  ],
+  "voice-control": [
+    "Accessibility",
+    "speak commands"
+  ],
+  "subtitles-off": [
+    "Accessibility",
+    "captions hidden"
+  ],
+  "transcript": [
+    "Accessibility",
+    "speech text audio"
+  ],
+  "audio-guide": [
+    "Accessibility",
+    "museum tour listening"
+  ],
+  "walking-frame": [
+    "Accessibility",
+    "walker mobility aid"
+  ],
+  "mobility-scooter": [
+    "Accessibility",
+    "transport seat wheels"
+  ],
+  "service-dog": [
+    "Accessibility",
+    "assistance animal harness"
+  ],
+  "tactile-paving": [
+    "Accessibility",
+    "guidance crossing path"
+  ],
+  "escalator": [
+    "Places",
+    "public stairs shopping"
+  ],
+  "moving-walkway": [
+    "Places",
+    "airport travelator"
+  ],
+  "restroom": [
+    "Places",
+    "facilities person wc"
+  ],
+  "water-fountain": [
+    "Places",
+    "drinking refill station"
+  ],
+  "baby-changing": [
+    "Places",
+    "family restroom nursery"
+  ],
+  "quiet-zone": [
+    "Places",
+    "silence speaker mute"
+  ],
+  "lesson-plan": [
+    "Education",
+    "class schedule teaching"
+  ],
+  "lecture-hall": [
+    "Education",
+    "students auditorium"
+  ],
+  "school-desk": [
+    "Education",
+    "classroom seat student"
+  ],
+  "chalk-eraser": [
+    "Education",
+    "blackboard wipe"
+  ],
+  "lined-pad": [
+    "Education",
+    "notes stationery writing"
+  ],
+  "spiral-binding": [
+    "Education",
+    "notebook rings"
+  ],
+  "protractor": [
+    "Education",
+    "angle measure mathematics"
+  ],
+  "compass-drawing": [
+    "Education",
+    "drafting geometry circle"
+  ],
+  "pencil-sharpener": [
+    "Education",
+    "stationery blade"
+  ],
+  "wax-crayon": [
+    "Education",
+    "art drawing school"
+  ],
+  "glue-stick": [
+    "Education",
+    "adhesive craft stationery"
+  ],
+  "pencil-pot": [
+    "Education",
+    "supplies desk organizer"
+  ],
+  "schoolbag": [
+    "Education",
+    "classroom satchel student"
+  ],
+  "report-card": [
+    "Education",
+    "grade marks evaluation"
+  ],
+  "class-timetable": [
+    "Education",
+    "weekly lessons periods"
+  ],
+  "word-cards": [
+    "Education",
+    "language vocabulary alphabet"
+  ],
+  "reading-lamp": [
+    "Education",
+    "study desk light"
+  ],
+  "paper-punch": [
+    "Office",
+    "hole binder stationery"
+  ],
+  "rubber-stamp": [
+    "Office",
+    "approval ink seal"
+  ],
+  "signature-line": [
+    "Office",
+    "sign contract field"
+  ],
+  "desk-trays": [
+    "Office",
+    "papers inbox stack"
+  ],
+  "file-divider": [
+    "Office",
+    "organizer index"
+  ],
+  "whiteboard-stand": [
+    "Office",
+    "presentation canvas"
+  ],
+  "nameplate": [
+    "Office",
+    "desk title badge"
+  ],
+  "paper-roll": [
+    "Office",
+    "stationery receipt"
+  ],
+  "bank-cheque": [
+    "Finance",
+    "payment signature"
+  ],
+  "atm": [
+    "Finance",
+    "cash withdrawal machine"
+  ],
+  "money-order": [
+    "Finance",
+    "postal remittance currency"
+  ],
+  "interest-rate": [
+    "Finance",
+    "growth savings percent"
+  ],
+  "mortgage": [
+    "Finance",
+    "house loan finance"
+  ],
+  "tax": [
+    "Finance",
+    "form percentage filing"
+  ],
+  "banknote-bundle": [
+    "Finance",
+    "bills currency payout"
+  ],
+  "credit-limit": [
+    "Finance",
+    "spending gauge"
+  ],
+  "savings-jar": [
+    "Finance",
+    "deposit money coin"
+  ],
+  "charity": [
+    "Finance",
+    "donation heart giving"
+  ],
+  "gold-bar": [
+    "Finance",
+    "bullion commodity ingot"
+  ],
+  "financial-year": [
+    "Finance",
+    "annual quarter statement"
+  ],
+  "boardroom": [
+    "Business",
+    "meeting conference table"
+  ],
+  "conference-badge": [
+    "Business",
+    "event attendee pass"
+  ],
+  "portfolio": [
+    "Business",
+    "work samples case"
+  ],
+  "pitch-deck": [
+    "Business",
+    "slides startup"
+  ],
+  "business-hours": [
+    "Business",
+    "opening times shop"
+  ],
+  "size-guide": [
+    "Commerce",
+    "fit ruler clothing"
+  ],
+  "fitting-room": [
+    "Commerce",
+    "retail try clothes"
+  ],
+  "fragile": [
+    "Commerce",
+    "glass handle care"
+  ],
+  "keep-dry": [
+    "Commerce",
+    "shipping umbrella protection"
+  ],
+  "this-way-up": [
+    "Commerce",
+    "shipping arrows handling"
+  ],
+  "shipping-crate": [
+    "Commerce",
+    "wooden freight box"
+  ],
+  "board-director": [
+    "Business",
+    "manager hierarchy"
+  ],
+  "card-key": [
+    "Finance",
+    "secure payments"
+  ],
+  "keypad": [
+    "Security",
+    "pin number access"
+  ],
+  "key-card": [
+    "Security",
+    "hotel access pass"
+  ],
+  "deadbolt": [
+    "Security",
+    "latch door lock"
+  ],
+  "security-fence": [
+    "Security",
+    "perimeter gate"
+  ],
+  "restricted-area": [
+    "Security",
+    "no entry access"
+  ],
+  "pin-entry": [
+    "Security",
+    "password code input"
+  ],
+  "document-shield": [
+    "Security",
+    "privacy policy protection"
+  ],
+  "door-chain": [
+    "Security",
+    "safety latch"
+  ],
+  "privacy-blur": [
+    "Security",
+    "redact hide"
+  ],
+  "face-id": [
+    "Security",
+    "biometric identity portrait verified recognition"
+  ],
+  "key-fob": [
+    "Security",
+    "remote car unlock"
+  ],
+  "padlock-combination": [
+    "Security",
+    "code dial lock"
+  ],
+  "server-blade": [
+    "Technology",
+    "data storage rack"
+  ],
+  "computer-mouse": [
+    "Technology",
+    "pointer wired"
+  ],
+  "network-switch": [
+    "Technology",
+    "ethernet router ports"
+  ],
+  "audio-cable": [
+    "Technology",
+    "jack stereo plug"
+  ],
+  "display-cable": [
+    "Technology",
+    "monitor video connector"
+  ],
+  "sim-tray": [
+    "Technology",
+    "phone eject chip"
+  ],
+  "earphone-wire": [
+    "Technology",
+    "headphones cable music"
+  ],
+  "power-strip": [
+    "Technology",
+    "electrical extension sockets"
+  ],
+  "keyboard-split": [
+    "Technology",
+    "ergonomic keys typing"
+  ],
+  "computer-dock": [
+    "Technology",
+    "hub connections ports"
+  ],
+  "scan-gun": [
+    "Technology",
+    "barcode reader handheld"
+  ],
+  "data-tape": [
+    "Technology",
+    "storage cartridge backup"
+  ],
+  "solid-state-drive": [
+    "Technology",
+    "storage disk ssd"
+  ],
+  "table-tennis": [
+    "Sports",
+    "paddle ping pong"
+  ],
+  "rugby-ball": [
+    "Sports",
+    "field team sport"
+  ],
+  "soccer-goal": [
+    "Sports",
+    "football net match"
+  ],
+  "baseball-bat": [
+    "Sports",
+    "diamond hitter"
+  ],
+  "baseball-mitt": [
+    "Sports",
+    "catch glove leather"
+  ],
+  "fencing": [
+    "Sports",
+    "foil duel saber"
+  ],
+  "archery-target": [
+    "Sports",
+    "bullseye aim outdoor"
+  ],
+  "climbing-wall": [
+    "Sports",
+    "bouldering grip rocks"
+  ],
+  "boxing-ring": [
+    "Sports",
+    "ropes combat arena"
+  ],
+  "punching-bag": [
+    "Sports",
+    "heavy workout boxing"
+  ],
+  "curling-stone": [
+    "Sports",
+    "ice winter rock"
+  ],
+  "ski-lift": [
+    "Sports",
+    "mountain chair snow"
+  ],
+  "snowboard": [
+    "Sports",
+    "winter mountain powder"
+  ],
+  "skate-ramp": [
+    "Sports",
+    "halfpipe park"
+  ],
+  "surf-wave": [
+    "Sports",
+    "ocean water wave"
+  ],
+  "rowing-oars": [
+    "Sports",
+    "crew paddle crossing"
+  ],
+  "canoe": [
+    "Sports",
+    "paddle river lake"
+  ],
+  "swim-goggles": [
+    "Sports",
+    "pool glasses"
+  ],
+  "diving-board": [
+    "Sports",
+    "spring pool water"
+  ],
+  "water-polo": [
+    "Sports",
+    "pool ball team"
+  ],
+  "roller-skate": [
+    "Sports",
+    "wheels derby"
+  ],
+  "cycling-helmet": [
+    "Sports",
+    "bike road safety"
+  ],
+  "finish-line": [
+    "Sports",
+    "race timing track"
+  ],
+  "podium-winners": [
+    "Sports",
+    "medals ranking prizes"
+  ],
+  "coach-board": [
+    "Sports",
+    "tactics strategy sport"
+  ],
+  "orca": [
+    "Nature",
+    "killer whale sea"
+  ],
+  "dolphin": [
+    "Nature",
+    "sea animal marine"
+  ],
+  "shark": [
+    "Nature",
+    "ocean predator fish"
+  ],
+  "pufferfish": [
+    "Nature",
+    "balloon sea creature"
+  ],
+  "clownfish": [
+    "Nature",
+    "reef striped orange"
+  ],
+  "squid": [
+    "Nature",
+    "ocean tentacles animal"
+  ],
+  "starfish": [
+    "Nature",
+    "shore tide pool"
+  ],
+  "lobster": [
+    "Nature",
+    "seafood crustacean"
+  ],
+  "shrimp": [
+    "Nature",
+    "seafood prawn"
+  ],
+  "coral": [
+    "Nature",
+    "sea ocean reef"
+  ],
+  "seaweed": [
+    "Nature",
+    "kelp marine grass"
+  ],
+  "beetle": [
+    "Nature",
+    "insect bug"
+  ],
+  "spider": [
+    "Nature",
+    "arachnid web bug"
+  ],
+  "spider-web": [
+    "Nature",
+    "cobweb insect web"
+  ],
+  "caterpillar": [
+    "Nature",
+    "larva insect garden"
+  ],
+  "grasshopper": [
+    "Nature",
+    "cricket insect"
+  ],
+  "honeycomb": [
+    "Nature",
+    "bee wax hive"
+  ],
+  "dragon-fruit": [
+    "Nature",
+    "tropical fruit pitaya"
+  ],
+  "pine-forest": [
+    "Nature",
+    "woods trees trail"
+  ],
+  "willow": [
+    "Nature",
+    "tree branches riverside"
+  ],
+  "maple-leaf": [
+    "Nature",
+    "autumn tree season"
+  ],
+  "poppy": [
+    "Nature",
+    "bloom flower garden"
+  ],
+  "dandelion": [
+    "Nature",
+    "flower seeds wind"
+  ],
+  "moss-stone": [
+    "Nature",
+    "rocks forest garden"
+  ],
+  "frogspawn": [
+    "Nature",
+    "frog eggs pond amphibian spawn"
+  ],
+  "macaron": [
+    "Food",
+    "sweet pastry dessert"
+  ],
+  "cupcake": [
+    "Food",
+    "pastry icing bakery"
+  ],
+  "cinnamon-roll": [
+    "Food",
+    "bakery pastry bun"
+  ],
+  "cookie": [
+    "Food",
+    "snack biscuit chocolate"
+  ],
+  "candy": [
+    "Food",
+    "wrapped sweet treat"
+  ],
+  "lollipop": [
+    "Food",
+    "sweet stick candy"
+  ],
+  "ice-pop": [
+    "Food",
+    "frozen summer popsicle"
+  ],
+  "sundae": [
+    "Food",
+    "dessert ice cream"
+  ],
+  "pie-slice-fruit": [
+    "Food",
+    "tart dessert bakery"
+  ],
+  "jelly-pudding": [
+    "Food",
+    "custard sweet mold"
+  ],
+  "croquette": [
+    "Food",
+    "snack fried food"
+  ],
+  "bagel": [
+    "Food",
+    "bread ring breakfast"
+  ],
+  "toast": [
+    "Food",
+    "breakfast bread butter"
+  ],
+  "hot-dog": [
+    "Food",
+    "sausage bun street"
+  ],
+  "taco": [
+    "Food",
+    "shell mexican lunch"
+  ],
+  "dumpling": [
+    "Food",
+    "steamed food dough"
+  ],
+  "onigiri": [
+    "Food",
+    "rice snack seaweed"
+  ],
+  "kebab": [
+    "Food",
+    "grilled skewer meat"
+  ],
+  "steak": [
+    "Food",
+    "grilled meat dinner"
+  ],
+  "fried-chicken": [
+    "Food",
+    "drumstick meal"
+  ],
+  "fish-fillet": [
+    "Food",
+    "salmon seafood meal"
+  ],
+  "egg-cup": [
+    "Food",
+    "soft boiled breakfast"
+  ],
+  "butter": [
+    "Food",
+    "dairy block dish"
+  ],
+  "milk-carton": [
+    "Food",
+    "dairy drink"
+  ],
+  "lemonade": [
+    "Food",
+    "citrus drink straw"
+  ],
+  "spinner-orbit": [
+    "Status",
+    "waiting progress loader"
+  ],
+  "spinner-bars": [
+    "Status",
+    "waiting loading progress"
+  ],
+  "spinner-steps": [
+    "Status",
+    "load work queued"
+  ],
+  "loading-blocks": [
+    "Status",
+    "progress wait squares"
+  ],
+  "loading-ring": [
+    "Status",
+    "progress donut wait"
+  ],
+  "loading-wave": [
+    "Status",
+    "progress waiting"
+  ],
+  "loading-hourglass": [
+    "Status",
+    "wait progress timer"
+  ],
+  "indeterminate-bar": [
+    "Status",
+    "progress loading meter"
+  ],
+  "signal-search": [
+    "Status",
+    "wifi waiting connection"
+  ],
+  "pending-cloud": [
+    "Status",
+    "upload waiting processing"
+  ],
+  "transfer-progress": [
+    "Status",
+    "sending data syncing"
+  ],
+  "server-online": [
+    "Status",
+    "healthy available status"
+  ],
+  "network-ping": [
+    "Status",
+    "latency response pulse"
+  ],
+  "capacity": [
+    "Status",
+    "storage disk quota"
+  ],
+  "draft": [
+    "Status",
+    "pending writing pencil"
+  ],
+  "pinch-in": [
+    "Actions",
+    "touch gesture zoom shrink"
+  ],
+  "pinch-out": [
+    "Actions",
+    "touch gesture zoom expand"
+  ],
+  "double-tap": [
+    "Actions",
+    "touch gesture select"
+  ],
+  "swipe-up": [
+    "Actions",
+    "touch gesture move"
+  ],
+  "swipe-down": [
+    "Actions",
+    "touch gesture move"
+  ],
+  "scroll-wheel": [
+    "Actions",
+    "mouse vertical input"
+  ],
+  "drag-to-resize": [
+    "Actions",
+    "corners stretch scale"
+  ],
+  "marquee-select": [
+    "Actions",
+    "rectangle selection drag"
+  ],
+  "snap-selection": [
+    "Actions",
+    "align magnet guide"
+  ],
+  "reorder-vertical": [
+    "Actions",
+    "move sort order"
+  ],
+  "airport-control-tower": [
+    "Travel",
+    "flight radar"
+  ],
+  "boarding-pass": [
+    "Travel",
+    "flight airport gate"
+  ],
+  "baggage-carousel": [
+    "Travel",
+    "conveyor luggage claim"
+  ],
+  "airplane-window": [
+    "Travel",
+    "cabin view flight"
+  ],
+  "airplane-seat": [
+    "Travel",
+    "flight chair recline"
+  ],
+  "seat-belt": [
+    "Travel",
+    "buckle safety flight"
+  ],
+  "wayfinding-sign": [
+    "Travel",
+    "airport terminal directions"
+  ],
+  "departure-board": [
+    "Travel",
+    "flight time information"
+  ],
+  "runway": [
+    "Travel",
+    "airport landing lights"
+  ],
+  "windscreen": [
+    "Travel",
+    "car windshield wiper"
+  ],
+  "car-door": [
+    "Travel",
+    "vehicle window entry"
+  ],
+  "engine-check": [
+    "Travel",
+    "dashboard warning vehicle"
+  ],
+  "tire-pressure": [
+    "Travel",
+    "vehicle air warning"
+  ],
+  "car-battery": [
+    "Travel",
+    "power starter"
+  ],
+  "gear-shift": [
+    "Travel",
+    "transmission manual car"
+  ],
+  "taxi-meter": [
+    "Travel",
+    "car fare ride"
+  ],
+  "camper-van": [
+    "Travel",
+    "road trip rv"
+  ],
+  "travel-trailer": [
+    "Travel",
+    "caravan camping"
+  ],
+  "train-track": [
+    "Travel",
+    "rail sleeper travel"
+  ],
+  "high-speed-train": [
+    "Travel",
+    "rail fast bullet"
+  ],
+  "funicular": [
+    "Travel",
+    "tram mountain railway"
+  ],
+  "canoe-paddle": [
+    "Travel",
+    "boat oar river"
+  ],
+  "diving-mask": [
+    "Travel",
+    "snorkel sea ocean"
+  ],
+  "fishing-hook": [
+    "Travel",
+    "catch bait sport"
+  ],
+  "sailing-flag": [
+    "Travel",
+    "regatta sea nautical"
+  ],
+  "health-bar": [
+    "Gaming",
+    "player life meter"
+  ],
+  "extra-life": [
+    "Gaming",
+    "heart bonus player"
+  ],
+  "mana-drop": [
+    "Gaming",
+    "magic energy spell"
+  ],
+  "quest-scroll": [
+    "Gaming",
+    "task adventure mission"
+  ],
+  "battle-axe": [
+    "Gaming",
+    "weapon melee fantasy"
+  ],
+  "crossed-swords": [
+    "Gaming",
+    "duel combat fight"
+  ],
+  "knight-helmet": [
+    "Gaming",
+    "armor medieval warrior"
+  ],
+  "quiver": [
+    "Gaming",
+    "arrows archery equipment"
+  ],
+  "magic-staff": [
+    "Gaming",
+    "wizard spell rod"
+  ],
+  "mana-bottle": [
+    "Gaming",
+    "potion flask elixir"
+  ],
+  "level-up": [
+    "Gaming",
+    "rank progression reward"
+  ],
+  "dungeon-gate": [
+    "Gaming",
+    "stone castle door"
+  ],
+  "die-twenty": [
+    "Gaming",
+    "rpg tabletop dice"
+  ],
+  "card-spade": [
+    "Gaming",
+    "suit deck solitaire"
+  ],
+  "card-club": [
+    "Gaming",
+    "suit deck poker"
+  ],
+  "poker-chip": [
+    "Gaming",
+    "casino token game"
+  ],
+  "jackpot-coins": [
+    "Gaming",
+    "bonus prize reward"
+  ],
+  "game-controller-stick": [
+    "Gaming",
+    "joystick arcade player"
+  ],
+  "vr-hand-controller": [
+    "Gaming",
+    "virtual reality motion"
+  ],
+  "game-disc": [
+    "Gaming",
+    "optical media console"
+  ],
+  "racing-wheel": [
+    "Gaming",
+    "controller drive simulator"
+  ],
+  "pixel-heart": [
+    "Gaming",
+    "retro health love"
+  ],
+  "pixel-alien": [
+    "Gaming",
+    "retro invader space"
+  ],
+  "save-point": [
+    "Gaming",
+    "checkpoint flag game"
+  ],
+  "portal": [
+    "Gaming",
+    "gateway teleport magic"
   ]
 }

@@ -466,6 +466,68 @@ try {
       }
     }
     const { local } = await import("/motion.js");
+    // Guards and grips should stay attached to their blades at impact.
+    const swords = icons.find((i) => i.id === "crossed-swords");
+    for (const family of ["Line", "Duet", "Ink"]) {
+      const holder = document.createElement("div");
+      holder.innerHTML = svg(swords, { family, motion: "SwordClash" });
+      document.body.append(holder);
+      const paths = [...holder.querySelectorAll("path")];
+      for (const path of paths) {
+        const [animation] = path.getAnimations();
+        if (!animation) throw Error(family + " has stationary sword geometry");
+        animation.pause();
+        animation.currentTime = animation.effect.getTiming().duration * 0.32;
+      }
+      const first = paths[0].getCTM();
+      const keys = ["a", "b", "c", "d", "e", "f"];
+      if (
+        paths.some((path) => {
+          const matrix = path.getCTM();
+          return keys.some((k) => Math.abs(matrix[k] - first[k]) > 1e-6);
+        })
+      )
+        failures.push(family + " sword paths separated");
+      holder.remove();
+    }
+    // A turn that ends early can rewind to zero during the final frames.
+    for (const id of [
+      "cinnamon-roll",
+      "lollipop",
+      "spinner-orbit",
+      "spinner-bars",
+      "loading-blocks",
+      "loading-ring",
+      "die-twenty",
+      "poker-chip",
+      "game-disc",
+      "portal",
+    ]) {
+      const [motion, part] = local[id];
+      const holder = document.createElement("div");
+      holder.innerHTML = svg(
+        icons.find((i) => i.id === id),
+        { motion, speed: 10000, ease: "linear" },
+      );
+      document.body.append(holder);
+      const path = holder.querySelector(".piece-" + part);
+      const [animation] = path.getAnimations();
+      animation.pause();
+      animation.effect.updateTiming({ fill: "both" });
+      const duration = animation.effect.getTiming().duration;
+      let previous = -Infinity;
+      for (let step = 950; step <= 1000; step++) {
+        animation.currentTime = (duration * step) / 1000;
+        const { a, b } = path.getCTM();
+        const angle = Math.atan2(b, a);
+        if (angle < previous - 0.001 || Math.abs(angle) > Math.PI / 2) {
+          failures.push(id + " rewound at " + step + "/1000");
+          break;
+        }
+        previous = angle;
+      }
+      holder.remove();
+    }
     // A transform can change while a symmetric icon looks stationary.
     // Compare the rendered stroke at Micro sizes before and during rotation.
     for (const id of ["vinyl-player", "desktop-tower"]) {

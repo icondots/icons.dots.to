@@ -150,6 +150,13 @@ try {
       ["waffle", "WaffleFlip"],
       ["oscilloscope", "SignalTrace"],
       ["dizzy", "Dazed"],
+      ["punching-bag", "HeavyBag", { family: "Duet" }],
+      ["squid", "SquidJet"],
+      ["ice-pop", "IceWobble"],
+      ["baggage-carousel", "BagBelt", { family: "Duet" }],
+      ["pixel-heart", "PixelBeat"],
+      ["card-club", "ClubFlip"],
+      ["crossed-swords", "SwordClash", { family: "Duet" }],
       ["garden-swing", "SeatSwing", { family: "Duet" }],
       ["moth", "MothWings"],
       ["wind-up-key", "TurnKey"],
@@ -262,6 +269,23 @@ try {
         s.ty === "tr" && s[key].a ? [s[key].k] : tracks(s.it || [], key),
       );
     }
+    // A horizontal flip must keep its height when it passes through zero width.
+    const flip = JSON.parse(
+      await (
+        await sequence(
+          render([
+            { id: "card-club", options: { motion: "ClubFlip", speed: 10000 } },
+          ]),
+          size,
+          "Vector Lottie",
+        )
+      ).text(),
+    );
+    const scales = tracks(flip.layers[0].shapes, "s").find((track) =>
+      track.some((frame) => frame.s[0] < 0),
+    );
+    if (!scales || scales.some((frame) => Math.abs(frame.s[1] - 100) > 0.01))
+      throw Error("ClubFlip lost its height at the turn");
     const angles = tracks(mixed.layers[2].shapes, "r")[0];
     const positions = tracks(mixed.layers[1].shapes, "p")[0];
     if (
