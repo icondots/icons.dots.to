@@ -191,11 +191,11 @@ try {
           pixels(new Blob([p], { type: "image/png" })),
         ),
       );
-      const [start, middle, end] = await play(data, [0, 24, 48]);
+      const [start, quarter, middle, end] = await play(data, [0, 12, 24, 48]);
       results[id + motion] = [
         difference(start, targets[0], end),
         difference(end, targets[1], start),
-        difference(start, middle),
+        Math.max(difference(start, middle), difference(start, quarter)),
         difference(middle, targets[2], start),
       ];
       if (id === "bell" && motion === "Pulse") {
