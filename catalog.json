@@ -3598,5 +3598,805 @@
   "observatory": [
     "Space",
     "astronomy telescope dome"
+  ],
+  "hoodie": [
+    "Clothing",
+    "sweatshirt casual hood"
+  ],
+  "dress": [
+    "Clothing",
+    "gown fashion skirt"
+  ],
+  "trousers": [
+    "Clothing",
+    "pants denim jeans"
+  ],
+  "shorts": [
+    "Clothing",
+    "summer pants sport"
+  ],
+  "jacket": [
+    "Clothing",
+    "winter coat zip"
+  ],
+  "vest": [
+    "Clothing",
+    "clothing sleeveless uniform"
+  ],
+  "tie": [
+    "Clothing",
+    "business necktie formal"
+  ],
+  "bow-tie": [
+    "Clothing",
+    "tuxedo formal suit"
+  ],
+  "scarf": [
+    "Clothing",
+    "winter neckwear wrap"
+  ],
+  "mitten": [
+    "Clothing",
+    "glove winter hands"
+  ],
+  "beanie": [
+    "Clothing",
+    "knit hat winter"
+  ],
+  "baseball-cap": [
+    "Clothing",
+    "hat visor sport"
+  ],
+  "top-hat": [
+    "Clothing",
+    "formal tall hat"
+  ],
+  "sock": [
+    "Clothing",
+    "foot footwear clothing"
+  ],
+  "boot": [
+    "Clothing",
+    "shoe outdoor hiking"
+  ],
+  "sandal": [
+    "Clothing",
+    "footwear summer beach"
+  ],
+  "belt": [
+    "Clothing",
+    "waist leather buckle"
+  ],
+  "handbag": [
+    "Clothing",
+    "purse fashion accessory"
+  ],
+  "hair-dryer": [
+    "Clothing",
+    "salon beauty styling"
+  ],
+  "sunglasses": [
+    "Clothing",
+    "shades fashion sun"
+  ],
+  "courthouse": [
+    "Places",
+    "justice government law"
+  ],
+  "museum": [
+    "Places",
+    "history exhibit art"
+  ],
+  "apartment": [
+    "Places",
+    "city housing block"
+  ],
+  "bungalow": [
+    "Places",
+    "house property suburb"
+  ],
+  "cottage": [
+    "Places",
+    "cabin rural house"
+  ],
+  "skyscraper": [
+    "Places",
+    "skyline city tower"
+  ],
+  "barn": [
+    "Places",
+    "agriculture farm rural"
+  ],
+  "silo": [
+    "Places",
+    "grain farm storage"
+  ],
+  "warehouse-rack": [
+    "Places",
+    "shelves pallet logistics"
+  ],
+  "luggage-locker": [
+    "Places",
+    "left bags station"
+  ],
+  "bus-shelter": [
+    "Places",
+    "stop bench transit"
+  ],
+  "subway": [
+    "Places",
+    "underground metro station"
+  ],
+  "fountain": [
+    "Places",
+    "water plaza park"
+  ],
+  "bench": [
+    "Places",
+    "seat garden park"
+  ],
+  "picnic-table": [
+    "Places",
+    "park outdoor seating"
+  ],
+  "gazebo": [
+    "Places",
+    "pavilion park shelter"
+  ],
+  "playground": [
+    "Places",
+    "slide children recreation"
+  ],
+  "camping-site": [
+    "Places",
+    "tent trees outdoors"
+  ],
+  "parking-garage": [
+    "Places",
+    "car covered vehicle"
+  ],
+  "gate": [
+    "Places",
+    "entrance fence property"
+  ],
+  "rupee": [
+    "Finance",
+    "india currency inr"
+  ],
+  "won": [
+    "Finance",
+    "korea currency krw"
+  ],
+  "ruble": [
+    "Finance",
+    "currency rub russia"
+  ],
+  "peso": [
+    "Finance",
+    "currency php philippines"
+  ],
+  "lira": [
+    "Finance",
+    "currency turkey try"
+  ],
+  "baht": [
+    "Finance",
+    "currency thailand thb"
+  ],
+  "franc": [
+    "Finance",
+    "currency switzerland chf"
+  ],
+  "naira": [
+    "Finance",
+    "currency nigeria ngn"
+  ],
+  "cent": [
+    "Finance",
+    "cents currency change"
+  ],
+  "shekel": [
+    "Finance",
+    "currency israel ils"
+  ],
+  "capsules": [
+    "Health",
+    "medicine prescription tablets"
+  ],
+  "medicine-bottle": [
+    "Health",
+    "pharmacy prescription pills"
+  ],
+  "prescription": [
+    "Health",
+    "rx note medical"
+  ],
+  "blood-bag": [
+    "Health",
+    "donation transfusion hospital"
+  ],
+  "plaster": [
+    "Health",
+    "medical tape injury"
+  ],
+  "patient-bed": [
+    "Health",
+    "care clinic ward"
+  ],
+  "pills-organizer": [
+    "Health",
+    "medication daily schedule"
+  ],
+  "dental-mirror": [
+    "Health",
+    "dentist oral exam"
+  ],
+  "orthopedics": [
+    "Health",
+    "joint knee anatomy"
+  ],
+  "medical-chart": [
+    "Health",
+    "clinical record care"
+  ],
+  "map-folded": [
+    "Navigation",
+    "atlas directions paper"
+  ],
+  "distance": [
+    "Navigation",
+    "route length measure"
+  ],
+  "bearing": [
+    "Navigation",
+    "north direction arrow"
+  ],
+  "roundabout": [
+    "Navigation",
+    "traffic junction circle"
+  ],
+  "turn-left": [
+    "Navigation",
+    "route direction road"
+  ],
+  "turn-right": [
+    "Navigation",
+    "route direction road"
+  ],
+  "detour": [
+    "Navigation",
+    "bypass alternate route"
+  ],
+  "trail": [
+    "Navigation",
+    "hiking path footsteps"
+  ],
+  "map-grid": [
+    "Navigation",
+    "geography coordinates square"
+  ],
+  "milestone": [
+    "Navigation",
+    "roadside marker distance"
+  ],
+  "chess-pawn": [
+    "Gaming",
+    "board strategy game"
+  ],
+  "chess-knight": [
+    "Gaming",
+    "board strategy horse"
+  ],
+  "chess-rook": [
+    "Gaming",
+    "board fortress tower"
+  ],
+  "chess-bishop": [
+    "Gaming",
+    "board strategy game"
+  ],
+  "chess-king": [
+    "Gaming",
+    "board strategy royal"
+  ],
+  "chess-queen": [
+    "Gaming",
+    "board strategy royal"
+  ],
+  "playing-cards": [
+    "Gaming",
+    "deck poker game"
+  ],
+  "domino": [
+    "Gaming",
+    "tile board game"
+  ],
+  "checkerboard": [
+    "Gaming",
+    "board chess checkers"
+  ],
+  "jigsaw": [
+    "Gaming",
+    "game puzzle piece"
+  ],
+  "hexagon": [
+    "Shapes",
+    "polygon six sides"
+  ],
+  "octagon": [
+    "Shapes",
+    "polygon eight stop"
+  ],
+  "pentagon": [
+    "Shapes",
+    "polygon five corners"
+  ],
+  "triangle": [
+    "Shapes",
+    "polygon three sides"
+  ],
+  "trapezoid": [
+    "Shapes",
+    "geometry shape quadrilateral"
+  ],
+  "parallelogram": [
+    "Shapes",
+    "geometry slant shape"
+  ],
+  "semicircle": [
+    "Shapes",
+    "geometry arc half"
+  ],
+  "ellipse": [
+    "Shapes",
+    "oval geometry shape"
+  ],
+  "pyramid": [
+    "Shapes",
+    "solid geometry volume"
+  ],
+  "cone": [
+    "Shapes",
+    "solid geometry volume"
+  ],
+  "infant": [
+    "People",
+    "baby child family"
+  ],
+  "parent": [
+    "People",
+    "guardian family child"
+  ],
+  "family": [
+    "People",
+    "adults children household"
+  ],
+  "portrait": [
+    "People",
+    "profile avatar frame"
+  ],
+  "user-circle": [
+    "People",
+    "account avatar person"
+  ],
+  "person-standing": [
+    "People",
+    "human full body"
+  ],
+  "person-seated": [
+    "People",
+    "waiting passenger chair"
+  ],
+  "group-chat": [
+    "People",
+    "discussion team conversation"
+  ],
+  "nametag": [
+    "People",
+    "attendee introduction event"
+  ],
+  "user-rounds": [
+    "People",
+    "contacts community people"
+  ],
+  "solar-panel": [
+    "Energy",
+    "sun renewable photovoltaic electricity"
+  ],
+  "turbine": [
+    "Energy",
+    "wind renewable generator"
+  ],
+  "battery-leaf": [
+    "Energy",
+    "renewable green power charge"
+  ],
+  "power-pylon": [
+    "Energy",
+    "transmission tower grid"
+  ],
+  "electric-car": [
+    "Energy",
+    "green transport charging"
+  ],
+  "hydro-dam": [
+    "Energy",
+    "water power reservoir"
+  ],
+  "recycle": [
+    "Energy",
+    "reuse reduce arrows triangle"
+  ],
+  "rain-barrel": [
+    "Energy",
+    "water conservation reservoir"
+  ],
+  "energy-meter": [
+    "Energy",
+    "usage electricity gauge"
+  ],
+  "water-drop": [
+    "Energy",
+    "liquid droplet purity"
+  ],
+  "kettlebell": [
+    "Sports",
+    "weight strength gym"
+  ],
+  "pull-up": [
+    "Sports",
+    "gym horizontal bar strength"
+  ],
+  "treadmill": [
+    "Sports",
+    "workout running cardio"
+  ],
+  "fitness-mat": [
+    "Sports",
+    "yoga pilates exercise"
+  ],
+  "protein-shaker": [
+    "Sports",
+    "gym bottle drink"
+  ],
+  "hockey": [
+    "Sports",
+    "ice stick puck"
+  ],
+  "ice-skate": [
+    "Sports",
+    "winter shoe blade"
+  ],
+  "surfboard": [
+    "Sports",
+    "beach sea sport"
+  ],
+  "basketball-hoop": [
+    "Sports",
+    "sports net basket"
+  ],
+  "volleyball": [
+    "Sports",
+    "court team sport"
+  ],
+  "tripod": [
+    "Media",
+    "photography mount support"
+  ],
+  "zoom-lens": [
+    "Media",
+    "photo optics telephoto"
+  ],
+  "flash-light": [
+    "Media",
+    "camera strobe photography"
+  ],
+  "softbox": [
+    "Media",
+    "lighting studio photography"
+  ],
+  "camcorder": [
+    "Media",
+    "video tape camera"
+  ],
+  "photo-stack": [
+    "Media",
+    "album pictures collection"
+  ],
+  "light-meter": [
+    "Media",
+    "photography exposure reading"
+  ],
+  "film-canister": [
+    "Media",
+    "analog photography negative"
+  ],
+  "focus-peaking": [
+    "Media",
+    "capture photography sharpness"
+  ],
+  "studio-backdrop": [
+    "Media",
+    "photography background screen"
+  ],
+  "stapler": [
+    "Office",
+    "staple stationery fasten"
+  ],
+  "filing-cabinet": [
+    "Office",
+    "documents storage archive"
+  ],
+  "shredder": [
+    "Office",
+    "paper disposal office"
+  ],
+  "tape-dispenser": [
+    "Office",
+    "adhesive roll stationery"
+  ],
+  "corkboard": [
+    "Office",
+    "notice pin bulletin"
+  ],
+  "binder-clip": [
+    "Office",
+    "clamp stationery documents"
+  ],
+  "eraser-block": [
+    "Office",
+    "rubber stationery remove"
+  ],
+  "desk-calendar": [
+    "Office",
+    "date scheduler planner"
+  ],
+  "index-tabs": [
+    "Office",
+    "page bookmark labels"
+  ],
+  "envelope-opener": [
+    "Office",
+    "knife mail office"
+  ],
+  "snorkel": [
+    "Travel",
+    "scuba mask diving"
+  ],
+  "flip-flop": [
+    "Travel",
+    "sandal beach footwear"
+  ],
+  "sandcastle": [
+    "Travel",
+    "beach fort vacation"
+  ],
+  "beach-ball": [
+    "Travel",
+    "inflatable summer toy"
+  ],
+  "lifebuoy": [
+    "Travel",
+    "rescue ring safety"
+  ],
+  "deck-chair": [
+    "Travel",
+    "beach recliner summer"
+  ],
+  "sand-bucket": [
+    "Travel",
+    "spade beach toy"
+  ],
+  "flippers": [
+    "Travel",
+    "swim fins diving"
+  ],
+  "hammock": [
+    "Travel",
+    "camping relaxation rest"
+  ],
+  "coconut": [
+    "Travel",
+    "tropical drink fruit"
+  ],
+  "koala": [
+    "Nature",
+    "marsupial eucalyptus bear"
+  ],
+  "panda": [
+    "Nature",
+    "bear bamboo wildlife"
+  ],
+  "deer": [
+    "Nature",
+    "antlers forest stag"
+  ],
+  "squirrel": [
+    "Nature",
+    "acorn woodland animal"
+  ],
+  "otter": [
+    "Nature",
+    "river mammal whiskers"
+  ],
+  "bat": [
+    "Nature",
+    "nocturnal flying cave"
+  ],
+  "seal": [
+    "Nature",
+    "ocean mammal flipper"
+  ],
+  "stingray": [
+    "Nature",
+    "ocean ray sea"
+  ],
+  "seahorse": [
+    "Nature",
+    "coral reef ocean"
+  ],
+  "flamingo": [
+    "Nature",
+    "tropical bird wildlife"
+  ],
+  "waffle": [
+    "Food",
+    "breakfast syrup dessert"
+  ],
+  "honey-jar": [
+    "Food",
+    "sweet bee food"
+  ],
+  "pineapple": [
+    "Food",
+    "tropical fruit produce"
+  ],
+  "peach": [
+    "Food",
+    "summer fruit stone"
+  ],
+  "eggplant": [
+    "Food",
+    "aubergine vegetable"
+  ],
+  "broccoli": [
+    "Food",
+    "vegetable green produce"
+  ],
+  "corn": [
+    "Food",
+    "maize grain farm"
+  ],
+  "chopsticks": [
+    "Food",
+    "asian utensils sushi"
+  ],
+  "frying-pan": [
+    "Food",
+    "kitchen skillet cook"
+  ],
+  "soup-pot": [
+    "Food",
+    "cooking dinner broth"
+  ],
+  "armchair": [
+    "Home",
+    "lounge furniture seat"
+  ],
+  "ceiling-fan": [
+    "Home",
+    "air cooling rotate"
+  ],
+  "wardrobe": [
+    "Home",
+    "clothes dresser storage"
+  ],
+  "desk-lamp": [
+    "Home",
+    "reading light office"
+  ],
+  "drawers": [
+    "Home",
+    "dresser cabinet furniture"
+  ],
+  "rocking-chair": [
+    "Home",
+    "nursery seat wood"
+  ],
+  "pendant-light": [
+    "Home",
+    "ceiling lighting interior"
+  ],
+  "pillow": [
+    "Home",
+    "sleep bed cushion"
+  ],
+  "window": [
+    "Home",
+    "home interior sunlight"
+  ],
+  "coat-rack": [
+    "Home",
+    "hallway hanger furniture"
+  ],
+  "molecule": [
+    "Science",
+    "chemistry bond atoms"
+  ],
+  "petri-dish": [
+    "Science",
+    "laboratory sample biology"
+  ],
+  "centrifuge": [
+    "Science",
+    "lab separation tubes"
+  ],
+  "electromagnet": [
+    "Science",
+    "coil solenoid current"
+  ],
+  "oscilloscope": [
+    "Science",
+    "signal wave screen"
+  ],
+  "caliper": [
+    "Science",
+    "gauge measure engineering"
+  ],
+  "test-rack": [
+    "Science",
+    "tubes chemistry samples"
+  ],
+  "crystal": [
+    "Science",
+    "mineral geology quartz"
+  ],
+  "convex-lens": [
+    "Science",
+    "optics focus light"
+  ],
+  "electrode": [
+    "Science",
+    "electric circuit positive negative"
+  ],
+  "smirk": [
+    "Expressions",
+    "expression smug face"
+  ],
+  "wink": [
+    "Expressions",
+    "face playful emoji"
+  ],
+  "dizzy": [
+    "Expressions",
+    "expression spiral faint"
+  ],
+  "surprised": [
+    "Expressions",
+    "face wow shock"
+  ],
+  "sleepy": [
+    "Expressions",
+    "tired sleeping rest"
+  ],
+  "angry": [
+    "Expressions",
+    "emotion mad rage"
+  ],
+  "neutral": [
+    "Expressions",
+    "face meh indifferent"
+  ],
+  "confused": [
+    "Expressions",
+    "puzzled unsure face"
+  ],
+  "tears": [
+    "Expressions",
+    "cry crying face"
+  ],
+  "robot-face": [
+    "Expressions",
+    "bot assistant smile"
   ]
 }

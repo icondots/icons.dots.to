@@ -23,6 +23,9 @@ test("optical layer capability follows selection fallback", () => {
 });
 test("canonical source grammar", () => {
   const src = read("artwork/heart.svg");
+  const compound = read("artwork/crystal.svg");
+  assert.doesNotThrow(() => readIcon(compound));
+  assert.throws(() => readIcon(compound.replace("ZM", "M")));
   for (const x of [
     "<script/>",
     '<image href="https://invalid"/>',
@@ -82,12 +85,12 @@ test("compact catalog and original source counts", () => {
   const compact = JSON.parse(read("dist/site/catalog.json"));
   assert.deepEqual(expandCatalog(compact), all);
   const originals = all.filter((i) => !i.action);
-  assert(originals.length >= 900);
+  assert(originals.length >= 1100);
   const names = new Set(
     originals.flatMap((i) => families.flatMap((f) => motions(i, f))),
   );
   names.delete("Still");
-  assert(names.size >= 450);
+  assert(names.size >= 550);
   const byId = new Map(originals.map((i) => [i.id, i]));
   for (const row of all.filter((i) => i.action)) {
     assert(byId.has(row.base));

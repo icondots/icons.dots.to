@@ -26,7 +26,14 @@ export function readIcon(xml) {
         ),
       ),
     );
-    if (part === "body") assert(d.endsWith("Z"));
+    if (part === "body") {
+      // SVG implicitly fills open contours, but editable exports preserve them.
+      assert(d.endsWith("Z"));
+      for (const [index, command] of commands.entries()) {
+        if (index && command.code.toUpperCase() === "M")
+          assert.equal(commands[index - 1].code.toUpperCase(), "Z", d);
+      }
+    }
     icon[part] = d;
   }
   assert(icon.body || icon.line);
