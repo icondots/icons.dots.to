@@ -58,7 +58,12 @@ try {
   });
   p.setDefaultTimeout(7500);
   const sheets = [];
+  const initialResources = new Set();
   p.on("request", (r) => {
+    if (
+      ["script", "stylesheet", "fetch", "document"].includes(r.resourceType())
+    )
+      initialResources.add(new URL(r.url()).pathname);
     if (r.url().includes("/drawing-")) sheets.push(r.url());
   });
   await p.goto(host);
@@ -66,6 +71,57 @@ try {
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: "reports/home.png" });
   assert.equal(sheets.length, 0);
+  assert.deepEqual([...initialResources].sort(), [
+    "/",
+    "/app.js",
+    "/explorer.json",
+    "/style.css",
+  ]);
+  const motionsPage = await ctx.newPage();
+  motionsPage.setDefaultTimeout(7500);
+  let downloads = 0;
+  await motionsPage.route("**/effects-*.js*", (route) => {
+    downloads++;
+    if (downloads === 1)
+      return route.fulfill({ status: 503, body: "Unavailable" });
+    return route.continue();
+  });
+  await motionsPage.goto(host);
+  await motionsPage.click("#filter");
+  await motionsPage.selectOption("#effect", "Narrate");
+  await motionsPage.waitForSelector(".tile svg");
+  assert.equal(downloads, 0);
+  await motionsPage.locator(".tile").first().click();
+  await motionsPage
+    .getByText("Could not load artwork. Select it to retry.")
+    .waitFor();
+  await motionsPage.locator(".tile").first().click();
+  await motionsPage.waitForFunction(
+    () => document.querySelector("#name").textContent === "Screen reader",
+  );
+  await motionsPage.selectOption("#motion", "Narrate");
+  await motionsPage.waitForSelector("#art svg .piece-line");
+  assert.equal(downloads, 2);
+  assert(
+    await motionsPage.evaluate(async () => {
+      const { svg } = await import("/render.js");
+      const i = (await (await fetch("/icons.json")).json()).find(
+        (x) => x.id === "screen-reader",
+      );
+      const compare = document.createElement("div");
+      compare.innerHTML = svg(i, {
+        motion: "Narrate",
+        color: "#fa521c",
+        accent: "#266bef",
+        label: i.name,
+      });
+      return (
+        document.querySelector("#art svg").outerHTML ===
+        compare.firstElementChild.outerHTML
+      );
+    }),
+  );
+  await motionsPage.close();
   const deferred = await ctx.newPage();
   let failed = false;
   await deferred.route("**/drawing-*.json", (route) => {

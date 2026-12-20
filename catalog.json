@@ -2998,5 +2998,605 @@
   "perspective": [
     "Editing",
     "skew warp transform"
+  ],
+  "arrows-inward": [
+    "Navigation",
+    "contract minimize center"
+  ],
+  "arrow-uturn": [
+    "Navigation",
+    "reverse go back"
+  ],
+  "arrow-fork": [
+    "Navigation",
+    "routes diverge split"
+  ],
+  "arrow-merge": [
+    "Navigation",
+    "join converge combine"
+  ],
+  "first-page": [
+    "Navigation",
+    "pagination start previous"
+  ],
+  "last-page": [
+    "Navigation",
+    "pagination end next"
+  ],
+  "chevrons-horizontal": [
+    "Navigation",
+    "resize width columns"
+  ],
+  "chevrons-vertical": [
+    "Navigation",
+    "resize height rows"
+  ],
+  "page-break": [
+    "Navigation",
+    "print split divider"
+  ],
+  "breadcrumbs": [
+    "Navigation",
+    "route path hierarchy"
+  ],
+  "strikethrough": [
+    "Editing",
+    "delete text strike"
+  ],
+  "superscript": [
+    "Editing",
+    "power footnote typography"
+  ],
+  "subscript": [
+    "Editing",
+    "index math formula"
+  ],
+  "paragraph": [
+    "Editing",
+    "pilcrow formatting text"
+  ],
+  "heading": [
+    "Editing",
+    "title header typography"
+  ],
+  "indent": [
+    "Editing",
+    "increase nested list"
+  ],
+  "outdent": [
+    "Editing",
+    "decrease nested list"
+  ],
+  "align-justify": [
+    "Editing",
+    "paragraph justified text"
+  ],
+  "wrap-text": [
+    "Editing",
+    "multiline text flow"
+  ],
+  "highlighter": [
+    "Editing",
+    "marker text annotation"
+  ],
+  "layout-sidebar-right": [
+    "Organization",
+    "workspace panel"
+  ],
+  "layout-header": [
+    "Organization",
+    "page banner title"
+  ],
+  "layout-footer": [
+    "Organization",
+    "page bottom controls"
+  ],
+  "layout-gallery": [
+    "Organization",
+    "tiles thumbnails"
+  ],
+  "layout-feed": [
+    "Organization",
+    "articles posts stream"
+  ],
+  "rows": [
+    "Organization",
+    "table horizontal records"
+  ],
+  "list-tree": [
+    "Organization",
+    "nested tree files"
+  ],
+  "separator": [
+    "Organization",
+    "divider vertical border"
+  ],
+  "terminal-window": [
+    "Development",
+    "console shell prompt"
+  ],
+  "command-line": [
+    "Development",
+    "shell prompt input"
+  ],
+  "file-tree": [
+    "Development",
+    "directories project hierarchy"
+  ],
+  "git-compare": [
+    "Development",
+    "difference branches revisions"
+  ],
+  "yaml": [
+    "Development",
+    "configuration settings format"
+  ],
+  "web-component": [
+    "Development",
+    "custom element block"
+  ],
+  "indent-guide": [
+    "Development",
+    "nesting structure code"
+  ],
+  "database-table": [
+    "Development",
+    "relation schema sql"
+  ],
+  "equals": [
+    "Math",
+    "equality comparison"
+  ],
+  "not-equal": [
+    "Math",
+    "inequality comparison"
+  ],
+  "divide": [
+    "Math",
+    "division quotient"
+  ],
+  "square-root": [
+    "Math",
+    "radical formula"
+  ],
+  "pi": [
+    "Math",
+    "circle constant greek"
+  ],
+  "plus-minus": [
+    "Math",
+    "tolerance uncertainty"
+  ],
+  "integral": [
+    "Math",
+    "calculus math"
+  ],
+  "angle": [
+    "Math",
+    "geometry degrees rotation"
+  ],
+  "perpendicular": [
+    "Math",
+    "right angle geometry"
+  ],
+  "parallel": [
+    "Math",
+    "geometry lines direction"
+  ],
+  "pushpin": [
+    "Organization",
+    "fixed note tack"
+  ],
+  "grip-horizontal": [
+    "Organization",
+    "handle drag reorder"
+  ],
+  "array": [
+    "Development",
+    "indexed list collection"
+  ],
+  "html-tag": [
+    "Development",
+    "markup source element"
+  ],
+  "fox": [
+    "Nature",
+    "animal forest wildlife"
+  ],
+  "owl": [
+    "Nature",
+    "bird night forest"
+  ],
+  "hedgehog": [
+    "Nature",
+    "animal spikes"
+  ],
+  "penguin": [
+    "Nature",
+    "antarctic bird"
+  ],
+  "dragonfly": [
+    "Nature",
+    "insect wetland"
+  ],
+  "octopus": [
+    "Nature",
+    "sea ocean animal"
+  ],
+  "crab": [
+    "Nature",
+    "coast ocean animal"
+  ],
+  "frog": [
+    "Nature",
+    "amphibian pond"
+  ],
+  "ladybug": [
+    "Nature",
+    "beetle insect"
+  ],
+  "elephant": [
+    "Nature",
+    "animal safari"
+  ],
+  "screwdriver": [
+    "Tools",
+    "hardware fix mechanic"
+  ],
+  "drill": [
+    "Tools",
+    "construction power tool"
+  ],
+  "saw": [
+    "Tools",
+    "carpentry wood cut"
+  ],
+  "pliers": [
+    "Tools",
+    "grip repair tool"
+  ],
+  "tape-measure": [
+    "Tools",
+    "length distance diy"
+  ],
+  "shovel": [
+    "Tools",
+    "gardening dig tool"
+  ],
+  "ladder": [
+    "Tools",
+    "height steps maintenance"
+  ],
+  "toolbox": [
+    "Tools",
+    "hardware repair case"
+  ],
+  "safety-helmet": [
+    "Tools",
+    "hardhat construction head"
+  ],
+  "paint-sprayer": [
+    "Tools",
+    "nozzle airbrush spray"
+  ],
+  "guitar": [
+    "Music",
+    "strings instrument acoustic"
+  ],
+  "trumpet": [
+    "Music",
+    "horn brass instrument"
+  ],
+  "harp": [
+    "Music",
+    "music strings instrument"
+  ],
+  "maracas": [
+    "Music",
+    "percussion latin rhythm"
+  ],
+  "tuning-fork": [
+    "Music",
+    "music pitch frequency"
+  ],
+  "headphone-jack": [
+    "Music",
+    "audio plug cable"
+  ],
+  "audio-mixer": [
+    "Music",
+    "sound sliders mix"
+  ],
+  "lyre": [
+    "Music",
+    "strings ancient instrument"
+  ],
+  "sheet-music": [
+    "Music",
+    "score notes paper"
+  ],
+  "sound-wave": [
+    "Music",
+    "frequency sine signal"
+  ],
+  "tram-stop": [
+    "Travel",
+    "station public transit"
+  ],
+  "forklift": [
+    "Travel",
+    "industrial warehouse vehicle"
+  ],
+  "tractor": [
+    "Travel",
+    "farm vehicle agriculture"
+  ],
+  "van": [
+    "Travel",
+    "camper delivery minibus"
+  ],
+  "tow-truck": [
+    "Travel",
+    "recovery roadside service"
+  ],
+  "airplane-landing": [
+    "Travel",
+    "travel arrival flight"
+  ],
+  "airplane-takeoff": [
+    "Travel",
+    "travel departure flight"
+  ],
+  "life-jacket": [
+    "Travel",
+    "vest safety flotation"
+  ],
+  "ship-wheel": [
+    "Travel",
+    "nautical navigation helm"
+  ],
+  "buoy": [
+    "Travel",
+    "navigation sea marker"
+  ],
+  "refrigerator": [
+    "Home",
+    "fridge kitchen cold"
+  ],
+  "oven": [
+    "Home",
+    "kitchen cook appliance"
+  ],
+  "microwave": [
+    "Home",
+    "kitchen heating food"
+  ],
+  "blender": [
+    "Home",
+    "appliance smoothie mixer"
+  ],
+  "dishwasher": [
+    "Home",
+    "appliance plates sink"
+  ],
+  "bathtub": [
+    "Home",
+    "bathroom tub shower"
+  ],
+  "shower-head": [
+    "Home",
+    "water bathroom wash"
+  ],
+  "radiator": [
+    "Home",
+    "heater warm temperature"
+  ],
+  "doorbell": [
+    "Home",
+    "intercom entry visitor"
+  ],
+  "window-blinds": [
+    "Home",
+    "curtain light home"
+  ],
+  "yarn": [
+    "Craft",
+    "knitting wool thread"
+  ],
+  "needle": [
+    "Craft",
+    "sewing thread stitch"
+  ],
+  "spool": [
+    "Craft",
+    "thread cotton sewing"
+  ],
+  "knitting": [
+    "Craft",
+    "craft needles woven"
+  ],
+  "easel": [
+    "Craft",
+    "canvas art painting"
+  ],
+  "fountain-pen": [
+    "Craft",
+    "calligraphy writing"
+  ],
+  "ink-bottle": [
+    "Craft",
+    "calligraphy refill"
+  ],
+  "paper-fold": [
+    "Craft",
+    "origami crane bird"
+  ],
+  "embroidery": [
+    "Craft",
+    "hoop fabric needle"
+  ],
+  "clay-pottery": [
+    "Craft",
+    "craft vase art"
+  ],
+  "wheelbarrow": [
+    "Garden",
+    "soil construction garden"
+  ],
+  "garden-rake": [
+    "Garden",
+    "autumn leaves tools"
+  ],
+  "hedge-shears": [
+    "Garden",
+    "gardening trim"
+  ],
+  "greenhouse": [
+    "Garden",
+    "grow gardening glasshouse"
+  ],
+  "garden-hose": [
+    "Garden",
+    "watering irrigation coil"
+  ],
+  "sunflower": [
+    "Garden",
+    "garden yellow flower"
+  ],
+  "tulip": [
+    "Garden",
+    "flower spring bloom"
+  ],
+  "bonsai": [
+    "Garden",
+    "tree pot zen"
+  ],
+  "grass": [
+    "Garden",
+    "lawn meadow field"
+  ],
+  "beehive": [
+    "Garden",
+    "honey bees apiary"
+  ],
+  "avocado": [
+    "Food",
+    "fruit toast healthy"
+  ],
+  "watermelon": [
+    "Food",
+    "summer slice fruit"
+  ],
+  "strawberry": [
+    "Food",
+    "berry fruit"
+  ],
+  "banana": [
+    "Food",
+    "fruit tropical peel"
+  ],
+  "mug-hot": [
+    "Food",
+    "beverage chocolate cafe"
+  ],
+  "pancakes": [
+    "Food",
+    "breakfast syrup stack"
+  ],
+  "pretzel": [
+    "Food",
+    "bakery bread snack"
+  ],
+  "chili": [
+    "Food",
+    "spicy hot pepper"
+  ],
+  "saucepan": [
+    "Food",
+    "cooking pot stove"
+  ],
+  "bento": [
+    "Food",
+    "lunch box meal"
+  ],
+  "party-popper": [
+    "Celebrations",
+    "confetti celebration event"
+  ],
+  "bunting": [
+    "Celebrations",
+    "party flags banner"
+  ],
+  "sparkler": [
+    "Celebrations",
+    "firework party stars"
+  ],
+  "party-hat": [
+    "Celebrations",
+    "birthday celebration"
+  ],
+  "champagne": [
+    "Celebrations",
+    "toast sparkling wine"
+  ],
+  "wedding-ring": [
+    "Celebrations",
+    "diamond marriage engagement"
+  ],
+  "wreath": [
+    "Celebrations",
+    "festive holiday decoration"
+  ],
+  "holiday-tree": [
+    "Celebrations",
+    "christmas evergreen festive"
+  ],
+  "ornament": [
+    "Celebrations",
+    "bauble holiday tree"
+  ],
+  "disco-ball": [
+    "Celebrations",
+    "mirror dance club"
+  ],
+  "crescent": [
+    "Space",
+    "waxing moon phase night"
+  ],
+  "eclipse": [
+    "Space",
+    "solar moon corona"
+  ],
+  "constellation": [
+    "Space",
+    "night stars sky"
+  ],
+  "space-helmet": [
+    "Space",
+    "astronaut spacewalk"
+  ],
+  "lunar-rover": [
+    "Space",
+    "exploration robot vehicle"
+  ],
+  "shuttle": [
+    "Space",
+    "spaceship launch flight"
+  ],
+  "ufo": [
+    "Space",
+    "saucer spaceship alien"
+  ],
+  "meteor": [
+    "Space",
+    "impact asteroid space"
+  ],
+  "space-station": [
+    "Space",
+    "orbital science lab"
+  ],
+  "observatory": [
+    "Space",
+    "astronomy telescope dome"
   ]
 }

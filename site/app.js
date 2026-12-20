@@ -1,4 +1,5 @@
 import { loadExplorer } from "./catalog.js";
+import { local, presets } from "./motion.js";
 import {
   families,
   sizes,
@@ -12,7 +13,37 @@ import {
   search,
 } from "./render.js";
 const $ = (id) => document.getElementById(id);
-const { icons, byId, ensure } = await loadExplorer();
+const { icons, byId, ensure: loadDrawing } = await loadExplorer();
+
+// Module paths come only from the compiled motion table. Previews never
+// need the keyframes, but selection and direct links must await both.
+function needsMotion(icon) {
+  return local[icon.id]?.[4];
+}
+const attempts = new Map();
+async function ensure(icon) {
+  const file = needsMotion(icon);
+  if (!file) return loadDrawing(icon);
+  // A browser can cache a failed module import. Give a deliberate retry
+  // a fresh URL without bypassing the cache on successful requests.
+  const url = new URL(file, import.meta.url);
+  const attempt = attempts.get(file) ?? 0;
+  if (attempt) url.searchParams.set("retry", String(attempt));
+  const motion = import(url.href).then(
+    ({ default: effects }) => {
+      attempts.delete(file);
+      for (const [id, effect] of Object.entries(effects)) {
+        local[id] = effect;
+        presets[effect[0]] = effect[2];
+      }
+    },
+    (error) => {
+      attempts.set(file, attempt + 1);
+      throw error;
+    },
+  );
+  await Promise.all([loadDrawing(icon), motion]);
+}
 const read = (k) => {
   try {
     return JSON.parse(localStorage.getItem("dots-" + k) || "[]").filter(byId);
@@ -33,7 +64,7 @@ const url = new URLSearchParams(location.search);
 let icon = byId(url.get("icon")) || icons[0],
   ground =
     ["Light", "Dark", "Grid"].find((x) => x === url.get("bg")) || "Light";
-while (icon.sheet !== undefined) {
+while (icon.sheet !== undefined || needsMotion(icon)) {
   try {
     await ensure(icon);
   } catch {
@@ -182,9 +213,9 @@ let selection = 0;
 document.addEventListener("focusin", () => selection++);
 async function select(i, keyboard = false) {
   const request = ++selection;
-  if (i.sheet !== undefined) {
+  if (i.sheet !== undefined || needsMotion(i)) {
     try {
-      await loadPreview(i);
+      await loadPreview(i, true);
     } catch {
       if (request === selection)
         notify("Could not load artwork. Select it to retry.");
@@ -219,8 +250,9 @@ const paintTile = (button, i) => {
     accent: "#fa521c",
   });
 };
-async function loadPreview(item) {
-  await ensure(item);
+async function loadPreview(item, selecting = false) {
+  if (selecting) await ensure(item);
+  else await loadDrawing(item);
   // One recovered sheet may also restore previews outside the viewport.
   for (const button of document.querySelectorAll(
     '[aria-describedby="retry-preview"]',

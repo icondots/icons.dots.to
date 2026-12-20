@@ -152,7 +152,8 @@ function animation(o, part, segment = "") {
     name = "dots" + m,
     selector =
       "." + name + o.trigger + (morphNames.has(m) ? " .morph" + segment : "");
-  let keyframes = frames[m];
+  // The gallery registers drawing-specific frames when their module arrives.
+  let keyframes = frames[m] ?? presets[m];
   if (segment) {
     const end = morphEnds[m];
     const split = end.indexOf("M", 1);

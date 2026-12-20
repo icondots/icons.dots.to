@@ -1,7 +1,8 @@
 import { expandCatalog, explorer } from "../site/catalog.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { local } from "../site/motion.js";
+import { readFileSync, statSync, readdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import {
   svg,
@@ -81,12 +82,12 @@ test("compact catalog and original source counts", () => {
   const compact = JSON.parse(read("dist/site/catalog.json"));
   assert.deepEqual(expandCatalog(compact), all);
   const originals = all.filter((i) => !i.action);
-  assert(originals.length >= 750);
+  assert(originals.length >= 900);
   const names = new Set(
     originals.flatMap((i) => families.flatMap((f) => motions(i, f))),
   );
   names.delete("Still");
-  assert(names.size >= 350);
+  assert(names.size >= 450);
   const byId = new Map(originals.map((i) => [i.id, i]));
   for (const row of all.filter((i) => i.action)) {
     assert(byId.has(row.base));
@@ -121,18 +122,33 @@ test("deferred sheets preserve every drawing, action, detail and color filter", 
   assert.equal(seen.size, index.sheets.length);
   assert.deepEqual(icons, all);
 });
+test("deferred effects match all canonical keyframes and pivots", async () => {
+  const bundle = read("dist/site/app.js");
+  const index = JSON.parse(read("dist/site/explorer.json"));
+  const deferred = new Set(
+    index.drawings
+      .filter(([id, , , art]) => art.sheet !== undefined && local[id])
+      .map(([id]) => id),
+  );
+  for (const file of readdirSync("dist/site").filter((f) =>
+    /^effects-[a-f0-9]+\.js$/.test(f),
+  )) {
+    assert(bundle.includes(file), file);
+    const { default: effects } = await import("../dist/site/" + file);
+    assert(Object.keys(effects).length <= 64);
+    for (const [id, motion] of Object.entries(effects)) {
+      assert(deferred.delete(id), id);
+      assert.deepEqual(motion, local[id], id);
+    }
+  }
+  assert.equal(deferred.size, 0);
+  assert(!bundle.includes(local["screen-reader"][2]));
+});
 test("client budget and per-icon isolation", () => {
-  const bytes = [
-    "index.html",
-    "app.js",
-    "render.js",
-    "style.css",
-    "catalog.js",
-    "explorer.json",
-    "design.js",
-    "search.js",
-    "motion.js",
-  ].reduce((n, f) => n + gzipSync(read("dist/site/" + f)).length, 0);
+  const bytes = ["index.html", "app.js", "style.css", "explorer.json"].reduce(
+    (n, f) => n + gzipSync(read("dist/site/" + f)).length,
+    0,
+  );
   assert(bytes < 55000, bytes + " gzip bytes");
   assert(statSync("dist/library/icons/sun.js").size < 2000);
   assert(!read("dist/library/icons/sun.js").includes("icons.json"));

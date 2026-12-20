@@ -17,7 +17,8 @@ const pkg = "dist/library/",
   web = "dist/site/";
 rmSync("dist", { recursive: true, force: true });
 copy("site", web, { recursive: true });
-import { buildSync } from "esbuild";
+import { build, buildSync } from "esbuild";
+import { local, presets, transitions, universal } from "../site/motion.js";
 buildSync({
   stdin: {
     contents: "export {zipSync,strToU8,gzipSync} from 'fflate'",
@@ -97,6 +98,57 @@ write(
   JSON.stringify({ drawings: preview, actions: compact.actions, sheets }),
 );
 write(web + "icons.json", JSON.stringify(icons));
+
+// Only the gallery needs a compact renderer. Studio, public modules and
+// packages keep the complete synchronous implementation for offline use.
+const shared = { ...presets };
+const descriptors = { ...local };
+for (let offset = initial; offset < drawings.length; offset += sheetSize) {
+  const effects = {};
+  for (const [id] of drawings.slice(offset, offset + sheetSize)) {
+    if (!local[id]) continue;
+    effects[id] = local[id];
+    delete shared[local[id][0]];
+  }
+  if (!Object.keys(effects).length) continue;
+  const source = "export default " + JSON.stringify(effects);
+  const chunk =
+    "effects-" +
+    createHash("sha256").update(source).digest("hex").slice(0, 16) +
+    ".js";
+  write(web + chunk, source);
+  for (const [id, [name, part]] of Object.entries(effects))
+    descriptors[id] = [name, part, null, null, chunk];
+}
+await build({
+  entryPoints: ["site/app.js"],
+  bundle: true,
+  minify: true,
+  format: "esm",
+  outfile: web + "app.js",
+  plugins: [
+    {
+      name: "explorer-motions",
+      setup(builder) {
+        builder.onLoad({ filter: /[/\\]site[/\\]motion\.js$/ }, () => {
+          const data = {
+            transitions,
+            universal,
+            local: descriptors,
+            presets: shared,
+          };
+          return {
+            contents: Object.entries(data)
+              .map(
+                ([k, v]) => "export const " + k + "=" + JSON.stringify(v) + ";",
+              )
+              .join("\n"),
+          };
+        });
+      },
+    },
+  ],
+});
 for (const name of [
   "render.js",
   "design.js",
