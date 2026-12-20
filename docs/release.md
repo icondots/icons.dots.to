@@ -1,6 +1,6 @@
 # Studio preview 0.2.0
 
-This update adds 236 original drawings. The catalog now has 500 standalone drawings and 259 composed actions, giving 759 addressable entries and 9,108 static SVGs across twelve treatments. 59 standalone designs have extra optical geometry. The renderer exposes 100 named motions across the catalog, plus Still. The studio supports original SVG, raster exports, local kits and editable compositions.
+This update adds 286 original drawings. The catalog now has 550 standalone drawings and 259 composed actions, giving 809 addressable entries and 9,708 static SVGs across twelve treatments. 68 standalone designs have extra optical geometry. The renderer exposes 150 named motions across the catalog, plus Still. The studio supports original SVG, raster exports, local kits and editable compositions.
 
 ## Scope and next milestones
 

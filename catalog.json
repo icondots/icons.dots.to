@@ -1998,5 +1998,205 @@
   "hourglass": [
     "Objects",
     "timer waiting sand"
+  ],
+  "washing-machine": [
+    "Objects",
+    "laundry washer spin"
+  ],
+  "toaster": [
+    "Objects",
+    "breakfast kitchen bread"
+  ],
+  "kettle": [
+    "Objects",
+    "hot water kitchen"
+  ],
+  "fan": [
+    "Objects",
+    "air cooling breeze"
+  ],
+  "candle": [
+    "Objects",
+    "wax flame light"
+  ],
+  "vacuum": [
+    "Objects",
+    "cleaning robot sweep"
+  ],
+  "thermos": [
+    "Objects",
+    "drink flask camping"
+  ],
+  "tissue": [
+    "Objects",
+    "wipe box hygiene"
+  ],
+  "watering-can": [
+    "Objects",
+    "gardening water plants"
+  ],
+  "metronome": [
+    "Media",
+    "music tempo beat"
+  ],
+  "microphone-stand": [
+    "Media",
+    "karaoke studio vocals"
+  ],
+  "piano": [
+    "Media",
+    "music instrument keyboard"
+  ],
+  "drum": [
+    "Media",
+    "percussion music sticks"
+  ],
+  "disc-player": [
+    "Media",
+    "turntable record audio"
+  ],
+  "equalizer": [
+    "Media",
+    "audio mix levels"
+  ],
+  "spotlight": [
+    "Media",
+    "stage light beam"
+  ],
+  "film-reel": [
+    "Media",
+    "movie cinema roll"
+  ],
+  "recording": [
+    "Media",
+    "live capture studio"
+  ],
+  "ticket-stub": [
+    "Media",
+    "admission event perforated"
+  ],
+  "hot-air-balloon": [
+    "Travel",
+    "air ride flight"
+  ],
+  "cable-car": [
+    "Travel",
+    "gondola mountain ski"
+  ],
+  "submarine": [
+    "Travel",
+    "ocean dive periscope"
+  ],
+  "sailboat": [
+    "Travel",
+    "wind sea yacht"
+  ],
+  "speedboat": [
+    "Travel",
+    "motor water yacht"
+  ],
+  "fuel-gauge": [
+    "Travel",
+    "tank dashboard petrol"
+  ],
+  "traffic-cone": [
+    "Travel",
+    "construction warning roadside"
+  ],
+  "barrier": [
+    "Travel",
+    "crossing roadblock stop"
+  ],
+  "parachute": [
+    "Travel",
+    "sky drop air"
+  ],
+  "railway": [
+    "Travel",
+    "tracks train perspective"
+  ],
+  "mailbox": [
+    "Life",
+    "postal letters flag"
+  ],
+  "parcel-tracker": [
+    "Life",
+    "delivery logistics tracking"
+  ],
+  "baby-bottle": [
+    "Life",
+    "infant feeding milk"
+  ],
+  "hourly-timer": [
+    "Life",
+    "kitchen dial countdown"
+  ],
+  "fireworks": [
+    "Life",
+    "sparkle celebration festival"
+  ],
+  "kite": [
+    "Life",
+    "wind string toy"
+  ],
+  "bubble-soap": [
+    "Life",
+    "bubbles wash clean"
+  ],
+  "sprinkler": [
+    "Life",
+    "garden irrigation water"
+  ],
+  "sewing-machine": [
+    "Life",
+    "craft stitch fabric"
+  ],
+  "wind-chime": [
+    "Life",
+    "sound breeze decor"
+  ],
+  "arcade-machine": [
+    "Gaming",
+    "retro cabinet joystick"
+  ],
+  "slot-machine": [
+    "Gaming",
+    "casino jackpot lever"
+  ],
+  "spinning-top": [
+    "Gaming",
+    "toy gyroscope spin"
+  ],
+  "crystal-ball": [
+    "Gaming",
+    "fortune magic future"
+  ],
+  "treasure-map": [
+    "Gaming",
+    "pirate route adventure"
+  ],
+  "shield-star": [
+    "Gaming",
+    "rank award game"
+  ],
+  "bow-arrow": [
+    "Gaming",
+    "archery weapon aim"
+  ],
+  "potion": [
+    "Gaming",
+    "magic elixir flask"
+  ],
+  "magic-hat": [
+    "Gaming",
+    "magician trick stage"
+  ],
+  "scoreboard": [
+    "Gaming",
+    "match results score"
+  ],
+  "speedometer": [
+    "Travel",
+    "speed dashboard dial"
   ]
 }

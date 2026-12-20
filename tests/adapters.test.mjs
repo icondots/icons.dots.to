@@ -27,6 +27,53 @@ test("named motions target real geometry, search rankings", () => {
   ])
     assert.equal(search(icons, q)[0].id, expected);
 });
+test("fixed inset geometry cuts through Ink and remains separate in Line", () => {
+  const examples = icons.filter((i) => i.inset);
+  assert(examples.length >= 10);
+  for (const i of examples) {
+    const ink = svg(i, { family: "Ink" });
+    assert(ink.split("</mask>")[0].includes(i.inset));
+    assert(!ink.split("</mask>")[1].includes(i.inset));
+    const line = svg(i, { family: "Line", motion: local[i.id][0] });
+    assert(line.includes('<path d="' + i.inset + '"/>'));
+  }
+});
+test("articulated parts carry markings while stationary details stay fixed", () => {
+  for (const id of [
+    "kettle",
+    "watering-can",
+    "speedboat",
+    "magic-hat",
+    "toaster",
+  ]) {
+    const icon = icons.find((i) => i.id === id);
+    for (const family of ["Line", "Duet", "Ink"]) {
+      const markup = svg(icon, { family, motion: local[id][0] });
+      const stationary = markup
+        .split("<path ")
+        .find((p) => p.startsWith('d="' + icon.fine + '"'));
+      assert(
+        stationary && !stationary.split("/>")[0].includes("piece-line"),
+        id,
+      );
+      if (family === "Duet") assert(stationary.includes("--dots-secondary"));
+      assert(
+        !svg(icon, { family, motion: local[id][0], size: 12 }).includes(
+          icon.fine,
+        ),
+      );
+    }
+  }
+  const car = icons.find((i) => i.id === "cable-car");
+  for (const family of ["Line", "Duet", "Ink"]) {
+    const markup = svg(car, { family, motion: "Glide" });
+    assert.equal(
+      markup.match(/class="piece-body"/g).length,
+      family === "Ink" ? 1 : 2,
+    );
+    assert(!/<mask[^]*piece-body[^]*<\/mask>/.test(markup));
+  }
+});
 test("Duet preserves secondary strokes during motion", () => {
   for (const [id, motion] of [
     ["upload", "Send"],

@@ -19,3 +19,6 @@ All families share a 24×24 viewBox. Center at 12,12. Aim for a 19-unit optical 
 Start from calendar.svg. Keep the header and path grammar exact. Use body for closed surfaces, mark for internal cuts, line for exterior strokes, fine for optional lines hidden in Micro and etch for interior marks added in Detailed. A hidden micro path replaces mark at small sizes. Use one path per role, absolute M to begin each subpath and Z to close bodies. Auto chooses Micro through 16 px and Detailed from 48 px. Use distinct geometry only where it improves recognition.
 
 Run all README checks, inspect each sheet, compare neighbors at 12, 16, 24 and 40 px, inspect high-DPI and both themes, and include comparison images in your PR. Check exported icons on a transparent ground. Never edit generated output. Include only artwork you have rights to contribute.
+## Articulated details
+
+Use `mark` for the moving internal detail and `inset` for fixed interior lines such as key dividers. Both cut through the solid Ink body. Keep external details in `line`. For effects with a custom pivot, `fine` stays stationary and is omitted at Micro sizes. Set the transform origin in the fourth field of the local motion definition using the 24-unit coordinate grid. Inspect Line, Duet and Ink at each extreme of the motion.
