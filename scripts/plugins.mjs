@@ -36,7 +36,20 @@ export function plugins(icons, web, pkg) {
     if (name === "php") cpSync(pkg + "svg", dest + "svg", { recursive: true });
     if (name === "extension" || name === "vscode")
       write(dest + "icons.json", dataset);
+    if (name === "vscode") {
+      const file = dest + "package.json";
+      const manifest = JSON.parse(read(file));
+      manifest.version = JSON.parse(read(pkg + "package.json")).version;
+      write(file, JSON.stringify(manifest, null, 2));
+    }
     if (name === "figma") {
+      const id = process.env.DOTS_FIGMA_PLUGIN_ID;
+      if (id) {
+        if (!/^\d+$/.test(id))
+          throw Error("Expected a Figma-assigned numeric plugin ID");
+        const file = dest + "manifest.json";
+        write(file, JSON.stringify({ ...JSON.parse(read(file)), id }, null, 2));
+      }
       const load = (f) => read(dest + f, "utf8").replace("__DRAWINGS__", solid);
       write(dest + "code.js", load("code.js"));
       write(

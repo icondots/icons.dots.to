@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  <path data-part="body" d="M7 6C1 0 0 15 5 13C4 23 20 23 19 13C24 15 23 0 17 6Q12 4 7 6Z"/>
+  <path data-part="mark" d="M8 11H8.2M16 11H16.2M10.5 15Q12 9 13.5 15Q12 17 10.5 15Z"/>
+  <path data-part="micro" display="none" d="M8 11H8.2M16 11H16.2M12 14V15"/>
+</svg>

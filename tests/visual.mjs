@@ -16,6 +16,40 @@ try {
   const ctx = await browser.newContext({
     permissions: ["clipboard-read", "clipboard-write"],
   });
+  // Exercise the generated Figma panel without a Figma login or network.
+  const offline = await browser.newContext({
+    offline: true,
+    viewport: { width: 320, height: 410 },
+  });
+  const panel = await offline.newPage();
+  panel.setDefaultTimeout(5000);
+  await panel.setContent(readFileSync("dist/figma/index.html", "utf8"));
+  assert.equal(
+    await panel.locator("main button svg").count(),
+    JSON.parse(readFileSync("dist/site/icons.json")).length,
+  );
+  assert.equal(
+    await panel.evaluate(() => document.documentElement.scrollWidth),
+    320,
+  );
+  await panel.evaluate(() => {
+    window.addEventListener("message", (e) => {
+      if (e.data?.pluginMessage) window.insertedId = e.data.pluginMessage;
+    });
+  });
+  await panel.fill("input", "no-result-for-this-phrase");
+  assert.match(await panel.textContent("p"), /No results/);
+  for (const q of ["SCREEN  reader", "screen-reader", "reader screen"]) {
+    await panel.fill("input", q);
+    assert.equal(
+      await panel.locator("main button").first().getAttribute("aria-label"),
+      "screen-reader",
+    );
+  }
+  await panel.keyboard.press("Tab");
+  await panel.keyboard.press("Enter");
+  await panel.waitForFunction(() => window.insertedId === "screen-reader");
+  await offline.close();
   const p = await ctx.newPage(),
     errors = [];
   p.on("pageerror", (err) => {
@@ -23,10 +57,276 @@ try {
     console.error(err);
   });
   p.setDefaultTimeout(7500);
+  const sheets = [];
+  const initialResources = new Set();
+  p.on("request", (r) => {
+    if (
+      ["script", "stylesheet", "fetch", "document"].includes(r.resourceType())
+    )
+      initialResources.add(new URL(r.url()).pathname);
+    if (r.url().includes("/drawing-")) sheets.push(r.url());
+  });
+  // A prior release cached at the bare script URL must never run here.
+  await p.route("**/app.js", (route) => route.abort());
   await p.goto(host);
   await p.waitForSelector(".tile", { timeout: 4000 });
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: "reports/home.png" });
+  assert.equal(sheets.length, 0);
+  assert.deepEqual([...initialResources].sort(), [
+    "/",
+    "/app.js",
+    "/explorer.json",
+    "/style.css",
+  ]);
+  // A cached index or cached application may be older than the deployment.
+  for (const oldApp of [false, true]) {
+    const stale = await ctx.newPage();
+    const outdated = JSON.parse(
+      readFileSync("dist/site/explorer.json", "utf8"),
+    );
+    const revision = outdated.revision;
+    outdated.revision = "old";
+    const recovery = new Set();
+    stale.on("request", (request) =>
+      recovery.add(new URL(request.url()).pathname),
+    );
+    if (oldApp) {
+      const bundle = readFileSync("dist/site/app.js", "utf8");
+      await stale.route("**/app.js?v=*", (route) =>
+        route.fulfill({
+          contentType: "text/javascript",
+          body: bundle.replace(revision, "old"),
+        }),
+      );
+    } else
+      await stale.route("**/explorer.json", (route) =>
+        route.fulfill({ json: outdated }),
+      );
+    // Unversioned fallbacks can still be cached from an earlier release.
+    await stale.route("**/motion.js", (route) =>
+      route.fulfill({
+        contentType: "text/javascript",
+        body: "export const local = {}, presets = {};",
+      }),
+    );
+    await stale.route("**/catalog.json", (route) =>
+      route.fulfill({ json: { drawings: [], actions: {} } }),
+    );
+    await stale.goto(host + "/?icon=calendar-event&motion=EventStar");
+    await stale.waitForSelector("#art svg .piece-mark", { timeout: 7500 });
+    assert.equal(await stale.inputValue("#motion"), "EventStar");
+    assert.equal(new URL(stale.url()).searchParams.get("motion"), "EventStar");
+    assert(recovery.has("/recovery.json"));
+    assert.equal(
+      await stale.locator(".tile").count(),
+      JSON.parse(readFileSync("dist/site/icons.json")).length,
+    );
+    await stale.close();
+  }
+  // A rollback may serve a revisionless index and only the older public files.
+  const rollback = await ctx.newPage();
+  const legacy = JSON.parse(readFileSync("dist/site/explorer.json", "utf8"));
+  delete legacy.revision;
+  await rollback.route("**/explorer.json", (route) =>
+    route.fulfill({ json: legacy }),
+  );
+  await rollback.route("**/recovery.json", (route) =>
+    route.fulfill({ status: 404 }),
+  );
+  const legacyIcons = JSON.parse(
+    readFileSync("dist/site/icons.json", "utf8"),
+  ).filter((i, index) => index < 128 || i.id === "screen-reader");
+  await rollback.route("**/icons.json", (route) =>
+    route.fulfill({ json: legacyIcons }),
+  );
+  await rollback.goto(host + "/?icon=screen-reader&motion=Narrate");
+  await rollback.waitForSelector("#art svg .piece-line", { timeout: 7500 });
+  assert.equal(await rollback.inputValue("#motion"), "Narrate");
+  assert.equal(await rollback.locator(".tile").count(), legacyIcons.length);
+  await rollback.close();
+  const searchPage = await ctx.newPage();
+  searchPage.setDefaultTimeout(7500);
+  let queries = 0,
+    releaseTerms;
+  const pendingTerms = new Promise((resolve) => {
+    releaseTerms = resolve;
+  });
+  await searchPage.route("**/synonyms-*.json", async (route) => {
+    queries++;
+    if (queries === 1)
+      return route.fulfill({ status: 503, body: "Unavailable" });
+    await pendingTerms;
+    await route.continue();
+  });
+  await searchPage.goto(host + "/?icon=koala");
+  await searchPage.waitForFunction(() =>
+    document.querySelector("#meta").textContent.includes("eucalyptus"),
+  );
+  assert.equal(queries, 0);
+  await searchPage.fill("#query", "photovoltaic");
+  await searchPage.waitForSelector("#retry-terms");
+  await searchPage.fill("#query", "solar-panel");
+  await searchPage.locator(".tile").first().waitFor();
+  assert.equal(queries, 1);
+  assert.equal(
+    await searchPage.locator(".tile span").first().textContent(),
+    "Solar panel",
+  );
+  await searchPage.setViewportSize({ width: 900, height: 800 });
+  await searchPage.click("#retry-terms");
+  await searchPage.getByText("Searching…").waitFor();
+  await searchPage.fill("#query", "eucalyptus");
+  await searchPage.fill("#query", "photovoltaic");
+  releaseTerms();
+  await searchPage
+    .getByRole("button", { name: "Solar panel", exact: true })
+    .waitFor();
+  assert.deepEqual(
+    (await searchPage.locator(".tile span").allTextContents()).sort(),
+    ["Solar panel", "Solar roof"],
+  );
+  assert.equal(await searchPage.isVisible("#partial"), false);
+  await searchPage.fill("#query", "eucalyptus");
+  await searchPage
+    .locator("#gallery")
+    .getByRole("button", { name: "Koala", exact: true })
+    .waitFor();
+  assert.equal(queries, 2);
+  await searchPage.close();
+  const slow = await ctx.newPage();
+  await slow.setViewportSize({ width: 390, height: 820 });
+  slow.setDefaultTimeout(9000);
+  let held;
+  await slow.route("**/synonyms-*.json", (route) => {
+    held = route;
+  });
+  await slow.goto(host);
+  assert.equal(await slow.evaluate(() => window.innerWidth), 390);
+  await slow.waitForSelector(".tile");
+  await slow.fill("#query", "snowflake");
+  await slow.getByText("Searching…").waitFor();
+  await slow.waitForSelector("#retry-terms");
+  assert.equal(
+    await slow.locator(".tile span").first().textContent(),
+    "Snowflake",
+  );
+  await slow.fill("#query", "solar-panel");
+  await held.continue();
+  assert.equal(
+    await slow.locator(".tile span").first().textContent(),
+    "Solar panel",
+  );
+  assert.equal(await slow.isVisible("#search-progress"), false);
+  await slow.close();
+  const motionsPage = await ctx.newPage();
+  motionsPage.setDefaultTimeout(7500);
+  let downloads = 0;
+  await motionsPage.route("**/effects-*.js*", (route) => {
+    downloads++;
+    if (downloads === 1)
+      return route.fulfill({ status: 503, body: "Unavailable" });
+    return route.continue();
+  });
+  await motionsPage.goto(host);
+  await motionsPage.click("#filter");
+  await motionsPage.selectOption("#effect", "Narrate");
+  await motionsPage.waitForSelector(".tile svg");
+  assert.equal(downloads, 0);
+  await motionsPage.locator(".tile").first().click();
+  await motionsPage
+    .getByText("Could not load artwork. Select it to retry.")
+    .waitFor();
+  await motionsPage.locator(".tile").first().click();
+  await motionsPage.waitForFunction(
+    () => document.querySelector("#name").textContent === "Screen reader",
+  );
+  await motionsPage.selectOption("#motion", "Narrate");
+  await motionsPage.waitForSelector("#art svg .piece-line");
+  assert.equal(downloads, 2);
+  assert(
+    await motionsPage.evaluate(async () => {
+      const { svg } = await import("/render.js");
+      const i = (await (await fetch("/icons.json")).json()).find(
+        (x) => x.id === "screen-reader",
+      );
+      const compare = document.createElement("div");
+      compare.innerHTML = svg(i, {
+        motion: "Narrate",
+        color: "#fa521c",
+        accent: "#266bef",
+        label: i.name,
+      });
+      return (
+        document.querySelector("#art svg").outerHTML ===
+        compare.firstElementChild.outerHTML
+      );
+    }),
+  );
+  await motionsPage.close();
+  const deferred = await ctx.newPage();
+  let failed = false;
+  await deferred.route("**/drawing-*.json", (route) => {
+    if (failed) return route.continue();
+    failed = true;
+    return route.fulfill({ status: 503, body: "Unavailable" });
+  });
+  await deferred.goto(host);
+  await deferred.fill("#query", "washing-machine");
+  await deferred.waitForSelector(".tile i:text('Retry')");
+  const retry = deferred.getByRole("button", {
+    name: "Washing machine",
+    exact: true,
+  });
+  assert.equal(await retry.getAttribute("aria-describedby"), "retry-preview");
+  let resume;
+  const paused = new Promise((resolve) => (resume = resolve));
+  await deferred.route(
+    "**/drawing-*.json",
+    async (route) => {
+      await paused;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  const requested = deferred.waitForRequest("**/drawing-*.json");
+  await retry.press("Enter");
+  await requested;
+  await deferred.keyboard.press("/");
+  resume();
+  await retry.locator("svg").waitFor();
+  assert.equal(await retry.getAttribute("aria-describedby"), null);
+  assert.equal(
+    await deferred.evaluate(() => document.activeElement.id),
+    "query",
+  );
+  assert.equal(await deferred.textContent("#name"), "Sun");
+  await retry.click();
+  await deferred.waitForFunction(
+    () => document.querySelector("#name").textContent === "Washing machine",
+  );
+  await deferred.selectOption("#motion", "Wash");
+  await deferred.waitForFunction(() => location.search.includes("motion=Wash"));
+  const shared = deferred.url();
+  failed = false;
+  await deferred.reload();
+  await deferred.waitForSelector("#unavailable[open]");
+  assert.equal(deferred.url(), shared);
+  await deferred.getByRole("button", { name: "Retry" }).click();
+  await deferred.waitForSelector("#art svg .piece-mark");
+  assert.equal(await deferred.inputValue("#motion"), "Wash");
+  failed = false;
+  await deferred.goto(host);
+  const firstDeferred = deferred.locator('[data-icon-id="arrow-up-right"]');
+  const sameSheet = deferred.locator('[data-icon-id="percent"]');
+  await firstDeferred.scrollIntoViewIfNeeded();
+  await firstDeferred.locator("i:text('Retry')").waitFor();
+  await sameSheet.scrollIntoViewIfNeeded();
+  await sameSheet.locator("svg").waitFor();
+  await firstDeferred.scrollIntoViewIfNeeded();
+  await firstDeferred.locator("svg").waitFor();
+  assert.equal(await firstDeferred.getAttribute("aria-describedby"), null);
+  await deferred.close();
   const audit = await new AxeBuilder({ page: p }).analyze();
   for (const x of audit.violations)
     console.log(x.id, x.nodes[0].target, x.nodes[0].failureSummary);
@@ -40,6 +340,18 @@ try {
   assert.equal(await p.evaluate(() => document.activeElement.id), "panel");
   await p.keyboard.press("Escape");
   assert(await tiles.first().evaluate((b) => b === document.activeElement));
+  for (const [id, family, motion] of [
+    ["menu", "Duet", "Close"],
+    ["user-add", "Sketch", "Still"],
+    ["user-add", "Sticker", "Still"],
+  ]) {
+    await p.fill("#query", id);
+    await tiles.first().click();
+    await p.selectOption("#family", family);
+    await p.selectOption("#motion", motion);
+    assert(await p.isVisible("#accent"), id + " " + family);
+  }
+  await p.click("#restore");
   await p.fill("#query", "loader");
   await tiles.first().click();
   await p.selectOption("#family", "Duet");
@@ -54,8 +366,15 @@ try {
   await p.keyboard.press("Tab");
   await p.keyboard.press("/");
   await p.keyboard.type("magnifier");
-  assert.equal(await tiles.count(), 1);
-  await tiles.first().click();
+  assert.deepEqual((await tiles.locator("span").allTextContents()).sort(), [
+    "Search",
+    "Smart search",
+    "Zoom selection",
+  ]);
+  await p
+    .locator("#gallery")
+    .getByRole("button", { name: "Search", exact: true })
+    .click();
   await p.click("#filter");
   await p.selectOption("#cat", "Time");
   assert.equal(await tiles.count(), 0);
@@ -65,7 +384,16 @@ try {
   await p.click('button[title="Favorites"]');
   assert.equal(await tiles.count(), 1);
   await p.click('button[title="All icons"]');
-  await p.click('.tile:has-text("Sun")');
+  assert.equal(
+    await tiles.count(),
+    JSON.parse(readFileSync("dist/site/icons.json")).length,
+  );
+  // Limit accessible-name computation to the matching buttons on slower runners.
+  await p.fill("#query", "sun");
+  await p
+    .locator("#gallery")
+    .getByRole("button", { name: "Sun", exact: true })
+    .click();
   await p.selectOption("#family", "Duet");
   await p.selectOption("#detail", "Detailed");
   await p.locator("#size").fill("6");
@@ -223,6 +551,152 @@ try {
           failures.push(motion + " " + direction + " hidden after playback");
         el.remove();
       }
+    }
+    const { local } = await import("/motion.js");
+    // Guards and grips should stay attached to their blades at impact.
+    const swords = icons.find((i) => i.id === "crossed-swords");
+    for (const family of ["Line", "Duet", "Ink"]) {
+      const holder = document.createElement("div");
+      holder.innerHTML = svg(swords, { family, motion: "SwordClash" });
+      document.body.append(holder);
+      const paths = [...holder.querySelectorAll("path")];
+      for (const path of paths) {
+        const [animation] = path.getAnimations();
+        if (!animation) throw Error(family + " has stationary sword geometry");
+        animation.pause();
+        animation.currentTime = animation.effect.getTiming().duration * 0.32;
+      }
+      const first = paths[0].getCTM();
+      const keys = ["a", "b", "c", "d", "e", "f"];
+      if (
+        paths.some((path) => {
+          const matrix = path.getCTM();
+          return keys.some((k) => Math.abs(matrix[k] - first[k]) > 1e-6);
+        })
+      )
+        failures.push(family + " sword paths separated");
+      holder.remove();
+    }
+    // A turn that ends early can rewind to zero during the final frames.
+    for (const id of [
+      "cinnamon-roll",
+      "lollipop",
+      "spinner-orbit",
+      "spinner-bars",
+      "loading-blocks",
+      "loading-ring",
+      "die-twenty",
+      "poker-chip",
+      "game-disc",
+      "portal",
+    ]) {
+      const [motion, part] = local[id];
+      const holder = document.createElement("div");
+      holder.innerHTML = svg(
+        icons.find((i) => i.id === id),
+        { motion, speed: 10000, ease: "linear" },
+      );
+      document.body.append(holder);
+      const path = holder.querySelector(".piece-" + part);
+      const [animation] = path.getAnimations();
+      animation.pause();
+      animation.effect.updateTiming({ fill: "both" });
+      const duration = animation.effect.getTiming().duration;
+      let previous = -Infinity;
+      for (let step = 950; step <= 1000; step++) {
+        animation.currentTime = (duration * step) / 1000;
+        const { a, b } = path.getCTM();
+        const angle = Math.atan2(b, a);
+        if (angle < previous - 0.001 || Math.abs(angle) > Math.PI / 2) {
+          failures.push(id + " rewound at " + step + "/1000");
+          break;
+        }
+        previous = angle;
+      }
+      holder.remove();
+    }
+    // A transform can change while a symmetric icon looks stationary.
+    // Compare the rendered stroke at Micro sizes before and during rotation.
+    for (const id of ["vinyl-player", "desktop-tower"]) {
+      const i = icons.find((icon) => icon.id === id);
+      for (const size of [12, 16]) {
+        const holder = document.createElement("div");
+        holder.innerHTML = svg(i, { size, motion: local[id][0] });
+        document.body.append(holder);
+        const piece = holder.querySelector(".piece-mark");
+        const [animation] = piece.getAnimations();
+        animation.pause();
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = size;
+        const ctx = canvas.getContext("2d", { willReadFrequently: true });
+        ctx.lineWidth = parseFloat(getComputedStyle(piece).strokeWidth);
+        ctx.lineCap = ctx.lineJoin = "round";
+        function snapshot(f) {
+          animation.currentTime = f * animation.effect.getTiming().duration;
+          ctx.resetTransform();
+          ctx.clearRect(0, 0, size, size);
+          ctx.setTransform(piece.getCTM());
+          ctx.stroke(new Path2D(piece.getAttribute("d")));
+          return ctx.getImageData(0, 0, size, size).data;
+        }
+        const start = snapshot(0),
+          peak = snapshot(animation.effect.getKeyframes()[1].computedOffset);
+        const changed = start.reduce(
+          (sum, v, index) => sum + Math.abs(v - peak[index]),
+          0,
+        );
+        if (changed < 255) failures.push(id + " stationary at " + size + "px");
+        holder.remove();
+      }
+    }
+    for (const i of icons.filter((i) => local[i.id]?.[3])) {
+      const [motion, part] = local[i.id];
+      const holder = document.createElement("div");
+      holder.innerHTML = svg(i, {
+        family: "Line",
+        motion,
+        size: 24,
+        weight: 2.25,
+      });
+      document.body.append(holder);
+      const path = holder.querySelector(".piece-" + part);
+      const [animation] = path.getAnimations();
+      animation.pause();
+      animation.effect.updateTiming({ fill: "both" });
+      const states = new Set();
+      const points = [];
+      const length = path.getTotalLength();
+      for (let j = 0; j <= 250; j++)
+        points.push(path.getPointAtLength((j * length) / 250));
+      const fractions = new Set([
+        ...animation.effect.getKeyframes().map((k) => k.computedOffset),
+        ...Array.from({ length: 21 }, (_, j) => j / 20),
+      ]);
+      for (const f of fractions) {
+        animation.currentTime = f * animation.effect.getTiming().duration;
+        const style = getComputedStyle(path);
+        states.add(style.transform + style.opacity);
+        const m = path.getCTM();
+        if (+style.opacity < 0.01) continue;
+        const rx = 1.125 * Math.hypot(m.a, m.c),
+          ry = 1.125 * Math.hypot(m.b, m.d);
+        if (
+          points.some((p) => {
+            const { x, y } = p.matrixTransform(m);
+            return (
+              x - rx < -0.01 ||
+              y - ry < -0.01 ||
+              x + rx > 24.01 ||
+              y + ry > 24.01
+            );
+          })
+        ) {
+          failures.push(i.id + " clips at " + f);
+          break;
+        }
+      }
+      if (states.size < 2) failures.push(i.id + " missing motion");
+      holder.remove();
     }
     const parser = new DOMParser();
     for (const i of icons)

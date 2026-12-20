@@ -1,3 +1,5 @@
+import { teamPanel } from "./team.js";
+import { loadCatalog } from "./catalog.js";
 import {
   families,
   sizes,
@@ -12,7 +14,7 @@ import { cost, download, raster, ico, bundle, exportId } from "./export.js";
 import { sequence } from "./frames.js";
 import { similar } from "./match.js";
 const $ = (id) => document.getElementById(id);
-const icons = await (await fetch("/icons.json")).json();
+const icons = await loadCatalog();
 const { clean, normalizeLayers, render, catalog } = engine(icons);
 let params = Object.fromEntries(new URLSearchParams(location.search));
 const initial = catalog.has(params.icon) ? params.icon : "flower";
@@ -546,6 +548,20 @@ try {
   message("Local kits unavailable");
 }
 const current = () => kits[selected].items;
+teamPanel({
+  validateKit,
+  local: () => kits[selected],
+  copy: create,
+  drawing: () => structuredClone(layers),
+  title: (list) => catalog.get(list[0].id).name,
+  open: (list) => {
+    remember();
+    layers = list;
+    index = 0;
+    refresh();
+  },
+  render,
+});
 function storageWarning(reason) {
   $("storageWarning").hidden = false;
   $("storageWarning").textContent =
@@ -749,6 +765,7 @@ const formats = [
   "APNG",
   "PNG frames",
   "WebM",
+  "Vector Lottie",
   "Lottie",
   "JSON",
   "HTML",
@@ -758,6 +775,8 @@ const formats = [
   "Web Component",
 ];
 optsFor($("format"), formats);
+$("format").querySelector('[value="Lottie"]').textContent =
+  "Lottie with PNG frames";
 $("actionName").oninput = output;
 function output() {
   const f = $("format").value;
@@ -780,6 +799,7 @@ function output() {
     "APNG",
     "PNG frames",
     "WebM",
+    "Vector Lottie",
     "Lottie",
   ].includes(f);
   $("source").value =
@@ -805,15 +825,17 @@ function output() {
                 "'></dots-icon>"
               : asset;
   $("hint").textContent =
-    f === "Lottie"
-      ? "Lottie JSON with embedded raster frames. Keep your SVG or drawing JSON for editing."
-      : f === "WebM"
-        ? "Real-time recording on white. Keep this tab visible during export."
-        : ["APNG", "PNG frames"].includes(f)
-          ? "One automatic cycle, including delay. Up to 72 frames. Animated PNG plays once."
-          : rasterized
-            ? "Static transparent image. ICO embeds a 256 px PNG."
-            : "Inline SVG supports interactive motion. Use unique IDs if repeating a composition.";
+    f === "Vector Lottie"
+      ? "Editable paths, strokes, fills and motion. Use flat colors without filters, masks, text or clipping effects."
+      : f === "Lottie"
+        ? "Lottie JSON with embedded raster frames. Keep your SVG or drawing JSON for editing."
+        : f === "WebM"
+          ? "Real-time recording on white. Keep this tab visible during export."
+          : ["APNG", "PNG frames"].includes(f)
+            ? "One automatic cycle, including delay. Up to 72 frames. Animated PNG plays once."
+            : rasterized
+              ? "Static transparent image. ICO embeds a 256 px PNG."
+              : "Inline SVG supports interactive motion. Use unique IDs if repeating a composition.";
   $("source").hidden = $("copy").hidden = rasterized;
 }
 $("format").onchange = output;
@@ -829,6 +851,7 @@ $("export").onclick = async () => {
   const ext =
     {
       "PNG frames": "zip",
+      "Vector Lottie": "vector.lottie.json",
       Lottie: "lottie.json",
       "Static SVG": "svg",
       React: "jsx",
@@ -836,7 +859,7 @@ $("export").onclick = async () => {
       "Web Component": "html",
     }[f] || f.toLowerCase();
   try {
-    if (["APNG", "PNG frames", "WebM", "Lottie"].includes(f)) {
+    if (["APNG", "PNG frames", "WebM", "Vector Lottie", "Lottie"].includes(f)) {
       $("export").disabled = true;
       const source = render(
         layers.map((l) => ({
@@ -848,6 +871,7 @@ $("export").onclick = async () => {
         source,
         layers[0].options.size,
         f === "APNG" ? false : f,
+        layers.map((l) => catalog.get(l.id).name),
       );
       download(blob, art().id + "." + ext);
       return;

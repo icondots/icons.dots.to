@@ -1,6 +1,8 @@
+import { expandCatalog, explorer, registerEffects } from "../site/catalog.js";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, statSync } from "node:fs";
+import { local, presets } from "../site/motion.js";
+import { readFileSync, statSync, readdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 import {
   svg,
@@ -19,8 +21,23 @@ test("optical layer capability follows selection fallback", () => {
   assert.equal(layered(loader, { detail: "Detailed", size: 12 }), false);
   assert.equal(layered(loader, { detail: "Standard", size: 12 }), true);
 });
+test("swipe gestures retain their direction arrow in Micro", () => {
+  for (const id of ["swipe-left", "swipe-right"]) {
+    const gesture = all.find((i) => i.id === id);
+    assert(gesture.body);
+    for (const size of [12, 16])
+      for (const family of ["Line", "Duet", "Ink"]) {
+        const output = svg(gesture, { size, family, motion: local[id][0] });
+        assert(output.includes(gesture.body));
+        assert(output.includes(gesture.line));
+      }
+  }
+});
 test("canonical source grammar", () => {
   const src = read("artwork/heart.svg");
+  const compound = read("artwork/crystal.svg");
+  assert.doesNotThrow(() => readIcon(compound));
+  assert.throws(() => readIcon(compound.replace("ZM", "M")));
   for (const x of [
     "<script/>",
     '<image href="https://invalid"/>',
@@ -76,17 +93,141 @@ test("metadata, names, generated files and sizes", () => {
     }
   }
 });
+test("compact catalog and original source counts", () => {
+  const compact = JSON.parse(read("dist/site/catalog.json"));
+  assert.deepEqual(expandCatalog(compact), all);
+  const originals = all.filter((i) => !i.action);
+  assert(originals.length >= 2500);
+  const names = new Set(
+    originals.flatMap((i) => families.flatMap((f) => motions(i, f))),
+  );
+  names.delete("Still");
+  assert(names.size >= 1000);
+  const byId = new Map(originals.map((i) => [i.id, i]));
+  for (const row of all.filter((i) => i.action)) {
+    assert(byId.has(row.base));
+    assert.equal(row.id, row.base + "-" + row.action);
+  }
+});
+test("deferred sheets preserve every drawing, action, detail and color filter", async () => {
+  const index = JSON.parse(read("dist/site/explorer.json"));
+  const seen = new Set();
+  const { icons, ensure, byId } = explorer(index, async (path) => {
+    assert(!seen.has(path));
+    seen.add(path);
+    return { ok: true, json: async () => JSON.parse(read("dist/site" + path)) };
+  });
+  for (const id of [...read("site/index.html").matchAll(/data-icon="([^"]+)"/g)]
+    .map((m) => m[1])
+    .concat("sun", "moon", "grid", "heart", "history"))
+    assert.equal(byId(id).sheet, undefined);
+  assert.equal(icons.length, all.length);
+  for (const [k, i] of icons.entries()) {
+    assert.deepEqual(details(i), details(all[k]));
+    for (const size of [12, 24, 64])
+      for (const detail of ["Auto", "Micro", "Standard", "Detailed"])
+        assert.equal(
+          layered(i, { size, detail }),
+          layered(all[k], { size, detail }),
+          i.id,
+        );
+  }
+  assert.equal(seen.size, 0);
+  await Promise.all(icons.map(ensure));
+  assert.equal(seen.size, index.sheets.length);
+  assert.deepEqual(icons, all);
+});
+test("search loads all synonyms once and recovers from incomplete metadata", async () => {
+  const index = JSON.parse(read("dist/site/explorer.json"));
+  const file = "/" + index.synonyms;
+  const terms = JSON.parse(read("dist/site" + file));
+  let attempts = 0;
+  const { icons, byId, ensureTerms, ensure } = explorer(index, async (path) => {
+    if (path !== file)
+      return {
+        ok: true,
+        json: async () => JSON.parse(read("dist/site" + path)),
+      };
+    attempts++;
+    return {
+      ok: true,
+      json: async () => (attempts === 1 ? { ...terms, koala: "" } : terms),
+    };
+  });
+  assert.equal(attempts, 0);
+  assert.deepEqual(byId("koala").tags, []);
+  await assert.rejects(ensureTerms(), /Incomplete/);
+  assert.deepEqual(byId("washing-machine").tags, []);
+  await ensure(byId("koala"));
+  assert(byId("koala").tags.includes("eucalyptus"));
+  const first = ensureTerms();
+  assert.equal(first, ensureTerms());
+  await first;
+  assert.equal(ensureTerms(), undefined);
+  assert.equal(attempts, 2);
+  for (const [k, i] of icons.entries()) {
+    assert.equal(i.keywords, all[k].keywords);
+    assert.deepEqual(i.tags, all[k].tags);
+  }
+  assert.equal(search(icons, "eucalyptus")[0].id, "koala");
+});
+test("deferred effects match all canonical keyframes and pivots", async () => {
+  const bundle = read("dist/site/app.js");
+  const index = JSON.parse(read("dist/site/explorer.json"));
+  const files = Array(index.sheets.length).fill(null);
+  const deferred = new Set(
+    index.drawings
+      .filter(([id, , , art]) => art.sheet !== undefined && local[id])
+      .map(([id]) => id),
+  );
+  for (const file of readdirSync("dist/site").filter((f) =>
+    /^effects-[a-f0-9]+\.js$/.test(f),
+  )) {
+    assert(bundle.includes(file), file);
+    const { default: effects } = await import("../dist/site/" + file);
+    assert(Object.keys(effects).length <= 64);
+    for (const [id, motion] of Object.entries(effects)) {
+      assert(deferred.delete(id), id);
+      assert.deepEqual(motion, local[id], id);
+      const [, , , { sheet }] = index.drawings.find((row) => row[0] === id);
+      if (files[sheet]) assert.equal(files[sheet], file);
+      files[sheet] = file;
+    }
+  }
+  assert.equal(deferred.size, 0);
+  assert(bundle.includes(index.revision));
+  const recovery = JSON.parse(read("dist/site/recovery.json"));
+  assert.deepEqual(
+    expandCatalog(recovery),
+    JSON.parse(read("dist/site/icons.json")),
+  );
+  assert.deepEqual(recovery.local, local);
+  assert.deepEqual(recovery.presets, presets);
+  // Preserve sheet order and empty slots so every deep link loads its own effects.
+  assert(bundle.includes(JSON.stringify(files)), "compiled motion sheet order");
+  const descriptors = {};
+  assert.throws(
+    () => registerEffects(index, { revision: "stale", files }, descriptors),
+    /Stale/,
+  );
+  assert.deepEqual(descriptors, {});
+  registerEffects(index, { revision: index.revision, files }, descriptors);
+  for (const [id, , , art] of index.drawings) {
+    if (art.sheet === undefined || !local[id]) assert(!descriptors[id], id);
+    else
+      assert.deepEqual(
+        descriptors[id],
+        [...local[id].slice(0, 2), null, null, files[art.sheet]],
+        id,
+      );
+  }
+  assert(!bundle.includes(local["screen-reader"][2]));
+});
 test("client budget and per-icon isolation", () => {
-  const bytes = [
-    "index.html",
-    "app.js",
-    "render.js",
-    "style.css",
-    "icons.json",
-    "design.js",
-    "search.js",
-    "motion.js",
-  ].reduce((n, f) => n + gzipSync(read("dist/site/" + f)).length, 0);
+  const bytes = ["index.html", "app.js", "style.css", "explorer.json"].reduce(
+    (n, f) => n + gzipSync(read("dist/site/" + f)).length,
+    0,
+  );
   assert(bytes < 55000, bytes + " gzip bytes");
   assert(statSync("dist/library/icons/sun.js").size < 2000);
   assert(!read("dist/library/icons/sun.js").includes("icons.json"));

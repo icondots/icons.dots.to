@@ -211,8 +211,42 @@ try {
   await tab("Play");
   assert.equal(await p.locator("#compare button").count(), 12);
   await tab("Match");
-  await p.click("#match");
-  await p.waitForSelector("#hits button");
+  // Compare rendered samples against the complete index, including a
+  // drawing at the end of the catalog, on cold and warm caches.
+  const lastDrawing = Object.keys(
+    JSON.parse(readFileSync("catalog.json", "utf8")),
+  ).at(-1);
+  for (const id of [
+    "observatory",
+    "screen-reader",
+    "sun",
+    "integral",
+    lastDrawing,
+  ]) {
+    const name = await p.evaluate(async (id) => {
+      const { svg } = await import("/render.js");
+      const { raster } = await import("/export.js");
+      const all = await (await fetch("/icons.json")).json();
+      const icon = all.find((i) => i.id === id);
+      const sample = await createImageBitmap(
+        await raster(svg(icon, { size: 64, color: "#000000" }), 64),
+      );
+      document.querySelector("#wipe").click();
+      document
+        .querySelector("#sketch")
+        .getContext("2d")
+        .drawImage(sample, 0, 0, 192, 192);
+      sample.close();
+      return icon.name;
+    }, id);
+    await p.click("#match");
+    await p.waitForSelector("#hits button");
+    assert.equal(await p.locator("#hits button").count(), 14);
+    assert.equal(
+      await p.locator("#hits button").first().getAttribute("aria-label"),
+      name,
+    );
+  }
   await tab("Export");
   for (const [format, magic] of [
     ["PNG", "89504e47"],

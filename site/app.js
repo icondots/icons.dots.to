@@ -1,3 +1,5 @@
+import { loadExplorer } from "./catalog.js";
+import { local, presets, motionIndex } from "./motion.js";
 import {
   families,
   sizes,
@@ -11,8 +13,42 @@ import {
   search,
 } from "./render.js";
 const $ = (id) => document.getElementById(id);
-const icons = await (await fetch("icons.json")).json();
-const byId = (id) => icons.find((i) => i.id === id);
+const {
+  icons,
+  byId,
+  ensureTerms,
+  ensure: loadDrawing,
+} = await loadExplorer(motionIndex, local, presets);
+
+// Module paths come only from the compiled motion table. Previews never
+// need the keyframes, but selection and direct links must await both.
+function needsMotion(icon) {
+  return local[icon.id]?.[4];
+}
+const attempts = new Map();
+async function ensure(icon) {
+  const file = needsMotion(icon);
+  if (!file) return loadDrawing(icon);
+  // A browser can cache a failed module import. Give a deliberate retry
+  // a fresh URL without bypassing the cache on successful requests.
+  const url = new URL(file, import.meta.url);
+  const attempt = attempts.get(file) ?? 0;
+  if (attempt) url.searchParams.set("retry", String(attempt));
+  const motion = import(url.href).then(
+    ({ default: effects }) => {
+      attempts.delete(file);
+      for (const [id, effect] of Object.entries(effects)) {
+        local[id] = effect;
+        presets[effect[0]] = effect[2];
+      }
+    },
+    (error) => {
+      attempts.set(file, attempt + 1);
+      throw error;
+    },
+  );
+  await Promise.all([loadDrawing(icon), motion]);
+}
 const read = (k) => {
   try {
     return JSON.parse(localStorage.getItem("dots-" + k) || "[]").filter(byId);
@@ -33,6 +69,24 @@ const url = new URLSearchParams(location.search);
 let icon = byId(url.get("icon")) || icons[0],
   ground =
     ["Light", "Dark", "Grid"].find((x) => x === url.get("bg")) || "Light";
+while (icon.sheet !== undefined || needsMotion(icon)) {
+  try {
+    await ensure(icon);
+  } catch {
+    const dialog = $("unavailable");
+    dialog.returnValue = "";
+    $("load-message").textContent = "Couldn’t load " + icon.name + ".";
+    dialog.showModal();
+    await new Promise((resolve) =>
+      dialog.addEventListener("close", resolve, { once: true }),
+    );
+    if (dialog.returnValue !== "retry") {
+      icon = icons[0];
+      url.delete("icon");
+      history.replaceState(null, "", location.pathname);
+    }
+  }
+}
 const palette = [
   "#20201e",
   "#fa521c",
@@ -144,6 +198,7 @@ options("loops", [...Array.from({ length: 20 }, (_, i) => i + 1), "infinite"]);
 const mobile = matchMedia("(max-width:800px)");
 let browsing = mobile.matches && !url.has("icon");
 function dismiss() {
+  selection++;
   browsing = mobile.matches;
   if (browsing) history.replaceState(null, "", location.pathname);
   document.body.classList.remove("inspect");
@@ -158,7 +213,21 @@ mobile.onchange = () => {
   if (!mobile.matches) preview();
 };
 $("back").onclick = dismiss;
-function select(i, keyboard = false) {
+let selection = 0;
+// Moving to another control while artwork loads cancels the pending selection.
+document.addEventListener("focusin", () => selection++);
+async function select(i, keyboard = false) {
+  const request = ++selection;
+  if (i.sheet !== undefined || needsMotion(i)) {
+    try {
+      await loadPreview(i, true);
+    } catch {
+      if (request === selection)
+        notify("Could not load artwork. Select it to retry.");
+      return;
+    }
+    if (request !== selection) return;
+  }
   browsing = false;
   icon = i;
   recent = [i.id, ...recent.filter((id) => id !== i.id)].slice(0, 24);
@@ -176,8 +245,76 @@ function select(i, keyboard = false) {
       ?.focus({ preventScroll: true });
   $("panel").scrollTop = 0;
 }
-function gallery() {
+const paintTile = (button, i) => {
+  if (!button.isConnected || !button.querySelector("i")) return;
+  button.removeAttribute("aria-busy");
+  button.removeAttribute("aria-describedby");
+  button.querySelector("i").outerHTML = svg(i, {
+    family: o.family,
+    size: 30,
+    accent: "#fa521c",
+  });
+};
+async function loadPreview(item, selecting = false) {
+  if (selecting) await ensure(item);
+  else await loadDrawing(item);
+  // One recovered sheet may also restore previews outside the viewport.
+  for (const button of document.querySelectorAll(
+    '[aria-describedby="retry-preview"]',
+  )) {
+    const icon = byId(button.dataset.iconId || button.title);
+    if (icon.sheet !== undefined) continue;
+    if (button.dataset.iconId) paintTile(button, icon);
+    else {
+      button.innerHTML = tiny(icon.id, 22);
+      button.removeAttribute("aria-describedby");
+    }
+  }
+}
+const visibleTiles = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected) continue;
+      visibleTiles.unobserve(target);
+      const item = byId(target.dataset.iconId);
+      loadPreview(item).then(
+        () => paintTile(target, item),
+        () => {
+          target.removeAttribute("aria-busy");
+          target.setAttribute("aria-describedby", "retry-preview");
+          target.querySelector("i").textContent = "Retry";
+        },
+      );
+    }
+  },
+  { rootMargin: "180px" },
+);
+let galleryVersion = 0;
+let partialSearch = false;
+async function gallery() {
+  selection++;
+  const version = ++galleryVersion;
+  visibleTiles.disconnect();
   press("tabs", tab);
+  const querying = !!$("query").value.trim();
+  $("search-progress").textContent = "";
+  $("partial").hidden = true;
+  const terms = querying && !partialSearch && ensureTerms();
+  if (terms) {
+    $("gallery").replaceChildren();
+    $("count").textContent = "";
+    $("summary").textContent = "";
+    $("search-progress").textContent = "Searching…";
+    $("empty").hidden = true;
+    try {
+      await terms;
+    } catch {
+      partialSearch = true;
+    }
+    if (version !== galleryVersion) return;
+    $("search-progress").textContent = "";
+  }
+  $("partial").hidden = !querying || !partialSearch;
   const list = search(
     tab === "All icons" ? icons : (tab === "Recent" ? recent : fav).map(byId),
     $("query").value,
@@ -204,16 +341,28 @@ function gallery() {
       b.className = "tile";
       b.setAttribute("aria-pressed", icon === i);
       b.innerHTML =
-        svg(i, { family: o.family, size: 30, accent: "#fa521c" }) +
+        (i.sheet === undefined
+          ? svg(i, { family: o.family, size: 30, accent: "#fa521c" })
+          : '<i aria-hidden="true"></i>') +
         "<span>" +
         i.name +
         "</span>";
+      if (i.sheet !== undefined) {
+        b.dataset.iconId = i.id;
+        b.setAttribute("aria-busy", "true");
+        visibleTiles.observe(b);
+      }
       b.onclick = (e) => select(i, e.detail === 0);
       return b;
     }),
   );
 }
 $("query").oninput = gallery;
+$("retry-terms").onclick = () => {
+  partialSearch = false;
+  $("query").focus();
+  gallery();
+};
 $("filter").onclick = () => {
   $("filters").hidden = !$("filters").hidden;
   $("filter").setAttribute("aria-expanded", !$("filters").hidden);
@@ -260,9 +409,22 @@ function update() {
     icons
       .filter((i) => i.category === icon.category && i !== icon)
       .slice(0, 5)
-      .map((i) => [i.id, tiny(i.id, 22)]),
+      .map((i) => [i.id, i.sheet === undefined ? tiny(i.id, 22) : "…"]),
     (id) => select(byId(id)),
   );
+  for (const b of $("related").children) {
+    const item = byId(b.title);
+    if (item.sheet !== undefined)
+      loadPreview(item).then(
+        () => {
+          if (b.isConnected) b.innerHTML = tiny(item.id, 22);
+        },
+        () => {
+          b.setAttribute("aria-describedby", "retry-preview");
+          b.textContent = "↻";
+        },
+      );
+  }
   $("weightRow").hidden = o.family === "Ink";
   $("timing").hidden = $("play").hidden = o.motion === "Still";
   $("trigger").disabled = o.motion === "Still";
@@ -289,8 +451,8 @@ function preview(force = false) {
     (["Duet", "Pop", "Glass", "Blueprint", "Isometric", "Depth"].includes(
       o.family,
     ) &&
-      o.motion !== "Close" &&
-      (layered(icon, o) || o.family !== "Duet")) ||
+      (layered(icon, o) || o.family !== "Duet" || icon.action)) ||
+    (icon.action && ["Sketch", "Sticker"].includes(o.family)) ||
     o.motion === "Tint"
   );
   $("size").setAttribute("aria-valuetext", o.size + " pixels");

@@ -1,3 +1,4 @@
+import { expandCatalog } from "../site/catalog.js";
 import {
   readFileSync as read,
   writeFileSync as write,
@@ -8,14 +9,16 @@ import {
 } from "node:fs";
 import assert from "node:assert/strict";
 import { readIcon } from "./validate.mjs";
-import { svg, families, details, motions } from "../site/render.js";
+import { createHash } from "node:crypto";
+import { svg, families, details, motions, layered } from "../site/render.js";
 import { plugins } from "./plugins.mjs";
 import { distribute } from "./distribute.mjs";
 const pkg = "dist/library/",
   web = "dist/site/";
 rmSync("dist", { recursive: true, force: true });
 copy("site", web, { recursive: true });
-import { buildSync } from "esbuild";
+import { build, buildSync } from "esbuild";
+import { local, presets, transitions, universal } from "../site/motion.js";
 buildSync({
   stdin: {
     contents: "export {zipSync,strToU8,gzipSync} from 'fflate'",
@@ -26,6 +29,14 @@ buildSync({
   outfile: web + "zip.js",
   minify: true,
   banner: { js: "/*! " + read("node_modules/fflate/LICENSE", "utf8") + " */" },
+});
+buildSync({
+  entryPoints: ["site/vector.js"],
+  bundle: true,
+  format: "esm",
+  outfile: web + "vector.js",
+  minify: true,
+  banner: { js: "/*! " + read("node_modules/svgpath/LICENSE", "utf8") + " */" },
 });
 for (const dir of ["react", "vue", "icons", "svg"])
   mkdir(pkg + dir, { recursive: true });
@@ -42,7 +53,7 @@ assert.deepEqual(
     .sort(),
 );
 const seen = new Set();
-const icons = Object.entries(meta).map(([id, [category, words]]) => {
+const drawings = Object.entries(meta).map(([id, [category, words]]) => {
   assert(
     /^[a-z]+(-[a-z]+)*$/.test(id) &&
       /^[A-Z][a-z]+$/.test(category) &&
@@ -51,34 +62,139 @@ const icons = Object.entries(meta).map(([id, [category, words]]) => {
   const art = readIcon(read("artwork/" + id + ".svg", "utf8"));
   assert(!seen.has(JSON.stringify(art)), id);
   seen.add(JSON.stringify(art));
-  const name = id.replaceAll("-", " ").replace(/^./, (s) => s.toUpperCase());
-  return {
-    id,
-    name,
-    category,
-    tags: words.split(" "),
-    keywords: [id, category, words].join(" ").toLowerCase(),
-    ...art,
-  };
+  return [id, category, words, art];
 });
-const actions = json("actions.json");
-for (const [action, names] of Object.entries(actions))
-  for (const base of names) {
-    const source = icons.find((i) => i.id === base);
-    const id = base + "-" + action;
-    assert(source && !icons.some((i) => i.id === id), id);
-    const name = source.name + " " + action;
-    icons.push({
-      ...source,
-      id,
-      name,
-      action,
-      base,
-      keywords: base + " " + action + " " + source.category.toLowerCase(),
-      tags: [base, action],
-    });
+const compact = { drawings, actions: json("actions.json") };
+const icons = expandCatalog(compact);
+write(web + "catalog.json", JSON.stringify(compact));
+// Keep the navigation glyphs and first screen inline. Subsequent sheets
+// are content-addressed so a cached index cannot mix two revisions.
+const initial = 128,
+  sheetSize = 64;
+const preview = drawings.slice(0, initial);
+const sheets = [];
+const terms = {};
+for (let offset = initial; offset < drawings.length; offset += sheetSize) {
+  const batch = drawings.slice(offset, offset + sheetSize);
+  const data = JSON.stringify(
+    Object.fromEntries(
+      batch.map(([id, , words, art]) => [id, { ...art, words }]),
+    ),
+  );
+  const file =
+    "drawing-" +
+    createHash("sha256").update(data).digest("hex").slice(0, 16) +
+    ".json";
+  const sheet = sheets.push(file) - 1;
+  write(web + file, data);
+  for (const [id, category, tags, art] of batch) {
+    const flags =
+      Number(details(art).includes("Micro")) +
+      2 * Number(!!art.etch) +
+      4 * Number(layered(art, { size: 24 })) +
+      8 * Number(layered(art, { size: 12 }));
+    terms[id] = tags;
+    const row = [id, category, "", { sheet, flags }];
+    // The catalog already carries the ID. Keep filter labels beside it so
+    // the initial application bundle does not repeat every animated ID.
+    if (local[id]) row.push(local[id][0], local[id][1]);
+    preview.push(row);
   }
+}
+// Searching needs all synonyms. Opening a single drawing only needs its own sheet.
+const tags = JSON.stringify(terms);
+const synonyms =
+  "synonyms-" +
+  createHash("sha256").update(tags).digest("hex").slice(0, 16) +
+  ".json";
+write(web + synonyms, tags);
 write(web + "icons.json", JSON.stringify(icons));
+
+// Only the gallery needs a compact renderer. Studio, public modules and
+// packages keep the complete synchronous implementation for offline use.
+const shared = { ...presets };
+const descriptors = { ...local };
+const motionSheets = [];
+for (let offset = initial; offset < drawings.length; offset += sheetSize) {
+  const effects = {};
+  const sheet = motionSheets.push(null) - 1;
+  for (const [id] of drawings.slice(offset, offset + sheetSize)) {
+    if (!local[id]) continue;
+    effects[id] = local[id];
+    delete shared[local[id][0]];
+    delete descriptors[id];
+  }
+  if (!Object.keys(effects).length) continue;
+  const source = "export default " + JSON.stringify(effects);
+  const chunk =
+    "effects-" +
+    createHash("sha256").update(source).digest("hex").slice(0, 16) +
+    ".js";
+  write(web + chunk, source);
+  motionSheets[sheet] = chunk;
+}
+// Cross-release caches must never pair an index with another build's
+// animation modules. Only the compiled bundle supplies import paths.
+const recovery = JSON.stringify({ ...compact, local, presets });
+const revision = createHash("sha256")
+  .update(recovery)
+  .update(JSON.stringify([sheets, motionSheets]))
+  .digest("hex")
+  .slice(0, 16);
+// Recover artwork and keyframes atomically when an old preview index is cached.
+write(web + "recovery.json", recovery);
+write(
+  web + "explorer.json",
+  JSON.stringify({
+    drawings: preview,
+    actions: compact.actions,
+    sheets,
+    synonyms,
+    revision,
+  }),
+);
+await build({
+  entryPoints: ["site/app.js"],
+  bundle: true,
+  minify: true,
+  format: "esm",
+  outfile: web + "app.js",
+  plugins: [
+    {
+      name: "explorer-motions",
+      setup(builder) {
+        builder.onLoad({ filter: /[/\\]site[/\\]motion\.js$/ }, () => {
+          const data = {
+            transitions,
+            universal,
+            motionIndex: { revision, files: motionSheets },
+            local: descriptors,
+            presets: shared,
+          };
+          return {
+            contents: Object.entries(data)
+              .map(
+                ([k, v]) => "export const " + k + "=" + JSON.stringify(v) + ";",
+              )
+              .join("\n"),
+          };
+        });
+      },
+    },
+  ],
+});
+// Fresh HTML must not reuse a pre-revision explorer from a browser cache.
+const appHash = createHash("sha256")
+  .update(read(web + "app.js"))
+  .digest("hex")
+  .slice(0, 16);
+write(
+  web + "index.html",
+  read(web + "index.html", "utf8").replace(
+    'src="/app.js"',
+    'src="/app.js?v=' + appHash + '"',
+  ),
+);
 for (const name of [
   "render.js",
   "design.js",
@@ -93,7 +209,28 @@ write(
     {
       name: "dots-to-icons",
       version: json("package.json").version,
-      private: true,
+      description:
+        "Original SVG icons with optional motion, React and Vue components, CSS masks and a CLI",
+      homepage: "https://icons.dots.to",
+      author: "Mark Topper Diderichsen",
+      repository: {
+        type: "git",
+        url: "git+https://github.com/marktopper/icons.dots.to.git",
+      },
+      bugs: { url: "https://github.com/marktopper/icons.dots.to/issues" },
+      keywords: [
+        "icons",
+        "svg",
+        "animation",
+        "typescript",
+        "react",
+        "vue",
+        "sprite",
+      ],
+      publishConfig: {
+        access: "public",
+        registry: "https://registry.npmjs.org/",
+      },
       type: "module",
       license: json("package.json").license,
       bin: { "dots-icons": "./cli.mjs" },
@@ -210,7 +347,8 @@ for (const [font, out] of [
   copy(dir + "LICENSE", web + out + ".txt");
   copy(dir + "files/" + out + ".woff2", web + out + ".woff2");
 }
-for (const file of ["README.md", "NOTICE.md", "LICENSE", "LICENSE-ARTWORK"])
+copy("integrations/npm.md", pkg + "README.md");
+for (const file of ["NOTICE.md", "LICENSE", "LICENSE-ARTWORK"])
   copy(file, pkg + file);
 write(
   web + "mask.css",

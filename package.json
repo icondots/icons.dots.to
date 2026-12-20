@@ -8,7 +8,8 @@
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "visual": "node tests/visual.mjs && node tests/studio.mjs",
+    "visual": "node tests/visual.mjs && node tests/studio.mjs && node tests/team.mjs && node tests/vector.mjs",
+    "artifacts": "node scripts/artifacts.mjs",
     "consumer": "node tests/consumer.mjs"
   },
   "devDependencies": {
@@ -17,13 +18,16 @@
     "@fontsource/ibm-plex-mono": "5.3.2",
     "@modelcontextprotocol/sdk": "1.32.3",
     "@types/react": "19.3.4",
+    "@vscode/vsce": "4.1.1",
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
+    "lottie-web": "5.13.0",
     "playwright": "1.66.1",
     "prettier": "3.10.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "svg-path-parser": "1.1.0",
+    "svgpath": "2.7.3",
     "typescript": "5.9.3",
     "vue": "3.5.48",
     "zod": "4.6.7"

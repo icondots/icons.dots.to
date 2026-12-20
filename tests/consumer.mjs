@@ -72,6 +72,12 @@ console.log("Packed JS, TS, React and Vue passed")
 `,
   );
   run("node", "check.mjs");
+  const search = execFileSync(
+    "./node_modules/.bin/dots-icons",
+    ["search", "bell"],
+    { cwd, encoding: "utf8" },
+  );
+  if (!search.includes("bell")) throw Error("CLI search failed");
 } finally {
   rmSync(cwd, { recursive: true, force: true });
 }
