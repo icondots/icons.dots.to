@@ -8,7 +8,7 @@ The workspace and MCP adapter stay private. Inspect the tarball in dist/release,
 
 ## Composer
 
-The PHP archive is self-contained. Its composer.json, class files, views, notices and svg directory belong at the root of the public Composer distribution repository. Tag the reviewed contents with the matching version, submit the repository URL to Packagist under the authorized vendor and verify a clean versioned installation. The local Composer smoke test uses a mirrored path package and checks autoloading without a registry.
+The PHP archive is self-contained. Publish the contents of dist/php at the root of [icondots/dots-icons-php](https://github.com/icondots/dots-icons-php). Keep the existing [marktopper/dots-icons](https://packagist.org/packages/marktopper/dots-icons) identifier. Tag the reviewed PHP release, verify Packagist points to the new commit and test a clean versioned installation. The local Composer smoke test uses a mirrored path package and checks autoloading without a registry.
 
 ## VS Code
 

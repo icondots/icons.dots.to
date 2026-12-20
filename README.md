@@ -24,7 +24,9 @@ Open http://127.0.0.1:4173 and press / to search. Press Enter on a drawing to re
 
 ## Files and packages
 
-The build reads artwork/ and catalog.json. It writes the static explorer to dist/site and a local, dependency-free ESM core with optional framework adapters to dist/library. Run npm pack ./dist/library in the project root and install the resulting local .tgz in a consumer with npm install /path/to/archive.tgz. No registry install is available.
+The build reads artwork/ and catalog.json. It writes the static explorer to dist/site and a local, dependency-free ESM core with optional framework adapters to dist/library. Run npm pack ./dist/library in the project root and install the resulting local .tgz in a consumer with npm install /path/to/archive.tgz. The npm package is pending publication.
+
+Install the [PHP and Blade package](https://packagist.org/packages/marktopper/dots-icons) from Packagist with `composer require marktopper/dots-icons`. Its [distribution repository](https://github.com/icondots/dots-icons-php) lives under the [icondots organization](https://github.com/icondots).
 
 Import each icon directly. Only the selected drawing and shared renderer enter the module graph.
 

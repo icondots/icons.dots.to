@@ -166,9 +166,13 @@ node cli.mjs sprite mail bell &gt; alerts.svg
 node cli.mjs migrate ../Nav.tsx &gt; Nav.proposed.tsx</pre>
       <h2>PHP, Blade and Livewire</h2>
       <p>
-        Extract the <a href="/php.zip">PHP adapter</a>. Load Icon.php for
-        standalone PHP. For Laravel, install the extracted folder as a local
-        Composer path repository. The service provider registers a static Blade
+        Install the <a href="https://packagist.org/packages/marktopper/dots-icons">Composer package</a>
+        or download the <a href="/php.zip">PHP adapter</a> and load Icon.php directly.
+        <a href="https://github.com/icondots/dots-icons-php">PHP source</a>
+      </p>
+      <pre tabindex="0">composer require marktopper/dots-icons</pre>
+      <p>
+        The Laravel service provider registers a static Blade
         component. In Livewire you can bind its name to a state property.
       </p>
       <pre tabindex="0">
@@ -209,16 +213,16 @@ node cli.mjs migrate ../Nav.tsx &gt; Nav.proposed.tsx</pre>
       </p>
       <h2>Help shape the library</h2>
       <p>
-        <a href="https://github.com/marktopper/icons.dots.to/issues"
+        <a href="https://github.com/icondots/icons.dots.to/issues"
           >Vote with a thumbs-up on existing requests</a
         >,
         <a
-          href="https://github.com/marktopper/icons.dots.to/issues/new?template=icon.yml"
+          href="https://github.com/icondots/icons.dots.to/issues/new?template=icon.yml"
           >request a drawing</a
         >
         or
         <a
-          href="https://github.com/marktopper/icons.dots.to/blob/main/CONTRIBUTING.md"
+          href="https://github.com/icondots/icons.dots.to/blob/main/CONTRIBUTING.md"
           >contribute original artwork</a
         >.
       </p>

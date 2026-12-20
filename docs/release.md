@@ -6,7 +6,7 @@ The explorer loads names, filter metadata and the first 128 drawings together. T
 
 ## Scope and next milestones
 
-The drawing count excludes composed actions, styles and sizes. The animation count includes 936 drawing-specific effects, 13 transitions and 51 shared motions. Studio supports synchronized team collections through a shared folder in compatible browsers. Your storage provider handles access and file synchronization. Public package listings and native Figma verification remain pending. Studio Gallery includes curated examples. Requests, gallery submissions and voting use GitHub issues. WebM uses a white background. Studio exports editable vector Lottie for compatible artwork and offers embedded PNG frames for browser effects. Avoid publishing unverifiable counts or promising registry availability.
+The drawing count excludes composed actions, styles and sizes. The animation count includes 936 drawing-specific effects, 13 transitions and 51 shared motions. Studio supports synchronized team collections through a shared folder in compatible browsers. Your storage provider handles access and file synchronization. The [PHP package](https://packagist.org/packages/marktopper/dots-icons) is available on Packagist. The npm and editor listings and native Figma verification remain pending. Studio Gallery includes curated examples. Requests, gallery submissions and voting use GitHub issues. WebM uses a white background. Studio exports editable vector Lottie for compatible artwork and offers embedded PNG frames for browser effects. Avoid publishing unverifiable counts or promising registry availability.
 
 ## Checks
 

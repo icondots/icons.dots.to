@@ -21,4 +21,4 @@ For static SVGs use paths like `dots-to-icons/svg/bell-line.svg`. The package al
 
 The software is MIT licensed. Original Dots icon artwork is CC0 1.0. See the included LICENSE, LICENSE-ARTWORK and NOTICE.md.
 
-[Documentation](https://github.com/marktopper/icons.dots.to) · [Request an icon or report a bug](https://github.com/marktopper/icons.dots.to/issues)
+[Documentation](https://github.com/icondots/icons.dots.to) · [Request an icon or report a bug](https://github.com/icondots/icons.dots.to/issues)

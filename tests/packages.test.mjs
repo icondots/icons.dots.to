@@ -11,6 +11,21 @@ test("release manifests keep publication scoped to the library", () => {
   assert.equal(pkg.publishConfig.access, "public");
   assert.equal(pkg.name, "dots-to-icons");
   assert.equal(pkg.version, root.version);
+  const github = "https://github.com/icondots/";
+  const source = github + "icons.dots.to";
+  const php = json("dist/php/composer.json");
+  const editor = json("dist/vscode/package.json");
+  assert.equal(php.name, "marktopper/dots-icons");
+  assert.equal(php.support.source, github + "dots-icons-php");
+  assert.equal(php.support.issues, source + "/issues");
+  assert.equal(pkg.repository.url, "git+" + source + ".git");
+  assert.equal(editor.repository.url, source + ".git");
+  for (const manifest of [pkg, editor])
+    assert.equal(manifest.bugs.url, source + "/issues");
+  for (const file of ["index.html", "developers.html", "studio.html"]) {
+    const page = readFileSync("dist/site/" + file, "utf8");
+    assert(page.includes(source + "/issues"), file);
+  }
   assert.equal(json("dist/vscode/package.json").version, root.version);
   for (const folder of ["library", "php", "vscode", "figma"]) {
     for (const file of ["README.md", "LICENSE", "LICENSE-ARTWORK", "NOTICE.md"])

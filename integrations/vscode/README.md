@@ -8,6 +8,6 @@ Insert an original inline SVG into HTML, Blade, Vue templates and other document
 
 The extension inserts a Line SVG that inherits the current text color. It works offline and needs no configuration. The icons default to decorative. Add an accessible name to the enclosing control for an icon-only button.
 
-[Explore styles and motion](https://icons.dots.to) · [Report an issue](https://github.com/marktopper/icons.dots.to/issues)
+[Explore styles and motion](https://icons.dots.to) · [Report an issue](https://github.com/icondots/icons.dots.to/issues)
 
 Code is MIT licensed. Original icon artwork is CC0 1.0.
