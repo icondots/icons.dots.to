@@ -23,10 +23,78 @@ try {
     console.error(err);
   });
   p.setDefaultTimeout(7500);
+  const sheets = [];
+  p.on("request", (r) => {
+    if (r.url().includes("/drawing-")) sheets.push(r.url());
+  });
   await p.goto(host);
   await p.waitForSelector(".tile", { timeout: 4000 });
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: "reports/home.png" });
+  assert.equal(sheets.length, 0);
+  const deferred = await ctx.newPage();
+  let failed = false;
+  await deferred.route("**/drawing-*.json", (route) => {
+    if (failed) return route.continue();
+    failed = true;
+    return route.fulfill({ status: 503, body: "Unavailable" });
+  });
+  await deferred.goto(host);
+  await deferred.fill("#query", "washing-machine");
+  await deferred.waitForSelector(".tile i:text('Retry')");
+  const retry = deferred.getByRole("button", {
+    name: "Washing machine",
+    exact: true,
+  });
+  assert.equal(await retry.getAttribute("aria-describedby"), "retry-preview");
+  let resume;
+  const paused = new Promise((resolve) => (resume = resolve));
+  await deferred.route(
+    "**/drawing-*.json",
+    async (route) => {
+      await paused;
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  const requested = deferred.waitForRequest("**/drawing-*.json");
+  await retry.press("Enter");
+  await requested;
+  await deferred.keyboard.press("/");
+  resume();
+  await retry.locator("svg").waitFor();
+  assert.equal(await retry.getAttribute("aria-describedby"), null);
+  assert.equal(
+    await deferred.evaluate(() => document.activeElement.id),
+    "query",
+  );
+  assert.equal(await deferred.textContent("#name"), "Sun");
+  await retry.click();
+  await deferred.waitForFunction(
+    () => document.querySelector("#name").textContent === "Washing machine",
+  );
+  await deferred.selectOption("#motion", "Wash");
+  await deferred.waitForFunction(() => location.search.includes("motion=Wash"));
+  const shared = deferred.url();
+  failed = false;
+  await deferred.reload();
+  await deferred.waitForSelector("#unavailable[open]");
+  assert.equal(deferred.url(), shared);
+  await deferred.getByRole("button", { name: "Retry" }).click();
+  await deferred.waitForSelector("#art svg .piece-mark");
+  assert.equal(await deferred.inputValue("#motion"), "Wash");
+  failed = false;
+  await deferred.goto(host);
+  const firstDeferred = deferred.locator('[data-icon-id="arrow-up-right"]');
+  const sameSheet = deferred.locator('[data-icon-id="percent"]');
+  await firstDeferred.scrollIntoViewIfNeeded();
+  await firstDeferred.locator("i:text('Retry')").waitFor();
+  await sameSheet.scrollIntoViewIfNeeded();
+  await sameSheet.locator("svg").waitFor();
+  await firstDeferred.scrollIntoViewIfNeeded();
+  await firstDeferred.locator("svg").waitFor();
+  assert.equal(await firstDeferred.getAttribute("aria-describedby"), null);
+  await deferred.close();
   const audit = await new AxeBuilder({ page: p }).analyze();
   for (const x of audit.violations)
     console.log(x.id, x.nodes[0].target, x.nodes[0].failureSummary);

@@ -27,9 +27,9 @@ const choose = (a, b) => (a.includes(b) ? b : a[0]);
 export function details(icon) {
   return [
     "Auto",
-    ...(icon.fine || icon.micro ? ["Micro"] : []),
+    ...(icon.fine || icon.micro || icon.flags & 1 ? ["Micro"] : []),
     "Standard",
-    ...(icon.etch ? ["Detailed"] : []),
+    ...(icon.etch || icon.flags & 2 ? ["Detailed"] : []),
   ];
 }
 function opticalLevel({ detail = "Auto", size = 24 }) {
@@ -49,6 +49,10 @@ function lineParts(icon, level) {
   return split > 0 ? [d.slice(0, split), d.slice(split)] : [d];
 }
 export function layered(icon, options = {}) {
+  if (icon.flags !== undefined)
+    return !!(
+      icon.flags & (opticalLevel(normalize(icon, options)) === "Micro" ? 8 : 4)
+    );
   return (
     !!icon.body ||
     lineParts(icon, opticalLevel(normalize(icon, options))).length > 1

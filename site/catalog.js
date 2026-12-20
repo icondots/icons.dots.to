@@ -40,3 +40,49 @@ export async function loadCatalog() {
   if (!response.ok) throw Error("Could not load catalog");
   return expandCatalog(await response.json());
 }
+export function explorer({ drawings, actions, sheets }, request = fetch) {
+  const icons = expandCatalog({ drawings, actions });
+  const pending = new Map();
+  const byId = new Map(icons.map((i) => [i.id, i]));
+  async function ensure(icon) {
+    const { sheet } = icon;
+    if (sheet === undefined) return;
+    if (!pending.has(sheet)) {
+      const task = (async () => {
+        const response = await request("/" + sheets[sheet]);
+        if (!response.ok) throw Error("Unavailable sheet");
+        const data = await response.json();
+        const entries = icons.filter((i) => i.sheet === sheet);
+        if (entries.some((i) => !Object.hasOwn(data, i.base || i.id)))
+          throw Error("Incomplete sheet");
+        for (const entry of entries) {
+          Object.assign(entry, data[entry.base || entry.id]);
+          delete entry.sheet;
+          delete entry.flags;
+        }
+      })();
+      pending.set(sheet, task);
+      task.then(
+        () => pending.delete(sheet),
+        () => pending.delete(sheet),
+      );
+    }
+    await pending.get(sheet);
+  }
+  return { icons, byId: (id) => byId.get(id), ensure };
+}
+export async function loadExplorer() {
+  try {
+    const response = await fetch("/explorer.json");
+    if (!response.ok) throw Error("Unavailable index");
+    return explorer(await response.json());
+  } catch {
+    // Older static caches may only contain the full compact index.
+    const icons = await loadCatalog();
+    return {
+      icons,
+      byId: (id) => icons.find((i) => i.id === id),
+      ensure: async () => {},
+    };
+  }
+}

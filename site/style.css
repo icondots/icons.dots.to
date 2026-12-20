@@ -821,3 +821,13 @@ footer a {
     transition: transform 0.35s ease;
   }
 }
+.tile i {
+  height: 30px;
+  min-width: 30px;
+  font: 12px/30px Mono, monospace;
+  color: var(--muted);
+}
+.tile[aria-busy="true"] i {
+  background: var(--line);
+  border-radius: 50%;
+}

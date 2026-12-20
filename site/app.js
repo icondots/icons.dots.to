@@ -1,4 +1,4 @@
-import { loadCatalog } from "./catalog.js";
+import { loadExplorer } from "./catalog.js";
 import {
   families,
   sizes,
@@ -12,8 +12,7 @@ import {
   search,
 } from "./render.js";
 const $ = (id) => document.getElementById(id);
-const icons = await loadCatalog();
-const byId = (id) => icons.find((i) => i.id === id);
+const { icons, byId, ensure } = await loadExplorer();
 const read = (k) => {
   try {
     return JSON.parse(localStorage.getItem("dots-" + k) || "[]").filter(byId);
@@ -34,6 +33,24 @@ const url = new URLSearchParams(location.search);
 let icon = byId(url.get("icon")) || icons[0],
   ground =
     ["Light", "Dark", "Grid"].find((x) => x === url.get("bg")) || "Light";
+while (icon.sheet !== undefined) {
+  try {
+    await ensure(icon);
+  } catch {
+    const dialog = $("unavailable");
+    dialog.returnValue = "";
+    $("load-message").textContent = "Couldn’t load " + icon.name + ".";
+    dialog.showModal();
+    await new Promise((resolve) =>
+      dialog.addEventListener("close", resolve, { once: true }),
+    );
+    if (dialog.returnValue !== "retry") {
+      icon = icons[0];
+      url.delete("icon");
+      history.replaceState(null, "", location.pathname);
+    }
+  }
+}
 const palette = [
   "#20201e",
   "#fa521c",
@@ -145,6 +162,7 @@ options("loops", [...Array.from({ length: 20 }, (_, i) => i + 1), "infinite"]);
 const mobile = matchMedia("(max-width:800px)");
 let browsing = mobile.matches && !url.has("icon");
 function dismiss() {
+  selection++;
   browsing = mobile.matches;
   if (browsing) history.replaceState(null, "", location.pathname);
   document.body.classList.remove("inspect");
@@ -159,7 +177,21 @@ mobile.onchange = () => {
   if (!mobile.matches) preview();
 };
 $("back").onclick = dismiss;
-function select(i, keyboard = false) {
+let selection = 0;
+// Moving to another control while artwork loads cancels the pending selection.
+document.addEventListener("focusin", () => selection++);
+async function select(i, keyboard = false) {
+  const request = ++selection;
+  if (i.sheet !== undefined) {
+    try {
+      await loadPreview(i);
+    } catch {
+      if (request === selection)
+        notify("Could not load artwork. Select it to retry.");
+      return;
+    }
+    if (request !== selection) return;
+  }
   browsing = false;
   icon = i;
   recent = [i.id, ...recent.filter((id) => id !== i.id)].slice(0, 24);
@@ -177,7 +209,52 @@ function select(i, keyboard = false) {
       ?.focus({ preventScroll: true });
   $("panel").scrollTop = 0;
 }
+const paintTile = (button, i) => {
+  if (!button.isConnected || !button.querySelector("i")) return;
+  button.removeAttribute("aria-busy");
+  button.removeAttribute("aria-describedby");
+  button.querySelector("i").outerHTML = svg(i, {
+    family: o.family,
+    size: 30,
+    accent: "#fa521c",
+  });
+};
+async function loadPreview(item) {
+  await ensure(item);
+  // One recovered sheet may also restore previews outside the viewport.
+  for (const button of document.querySelectorAll(
+    '[aria-describedby="retry-preview"]',
+  )) {
+    const icon = byId(button.dataset.iconId || button.title);
+    if (icon.sheet !== undefined) continue;
+    if (button.dataset.iconId) paintTile(button, icon);
+    else {
+      button.innerHTML = tiny(icon.id, 22);
+      button.removeAttribute("aria-describedby");
+    }
+  }
+}
+const visibleTiles = new IntersectionObserver(
+  (entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected) continue;
+      visibleTiles.unobserve(target);
+      const item = byId(target.dataset.iconId);
+      loadPreview(item).then(
+        () => paintTile(target, item),
+        () => {
+          target.removeAttribute("aria-busy");
+          target.setAttribute("aria-describedby", "retry-preview");
+          target.querySelector("i").textContent = "Retry";
+        },
+      );
+    }
+  },
+  { rootMargin: "180px" },
+);
 function gallery() {
+  selection++;
+  visibleTiles.disconnect();
   press("tabs", tab);
   const list = search(
     tab === "All icons" ? icons : (tab === "Recent" ? recent : fav).map(byId),
@@ -205,10 +282,17 @@ function gallery() {
       b.className = "tile";
       b.setAttribute("aria-pressed", icon === i);
       b.innerHTML =
-        svg(i, { family: o.family, size: 30, accent: "#fa521c" }) +
+        (i.sheet === undefined
+          ? svg(i, { family: o.family, size: 30, accent: "#fa521c" })
+          : '<i aria-hidden="true"></i>') +
         "<span>" +
         i.name +
         "</span>";
+      if (i.sheet !== undefined) {
+        b.dataset.iconId = i.id;
+        b.setAttribute("aria-busy", "true");
+        visibleTiles.observe(b);
+      }
       b.onclick = (e) => select(i, e.detail === 0);
       return b;
     }),
@@ -261,9 +345,22 @@ function update() {
     icons
       .filter((i) => i.category === icon.category && i !== icon)
       .slice(0, 5)
-      .map((i) => [i.id, tiny(i.id, 22)]),
+      .map((i) => [i.id, i.sheet === undefined ? tiny(i.id, 22) : "…"]),
     (id) => select(byId(id)),
   );
+  for (const b of $("related").children) {
+    const item = byId(b.title);
+    if (item.sheet !== undefined)
+      loadPreview(item).then(
+        () => {
+          if (b.isConnected) b.innerHTML = tiny(item.id, 22);
+        },
+        () => {
+          b.setAttribute("aria-describedby", "retry-preview");
+          b.textContent = "↻";
+        },
+      );
+  }
   $("weightRow").hidden = o.family === "Ink";
   $("timing").hidden = $("play").hidden = o.motion === "Still";
   $("trigger").disabled = o.motion === "Still";

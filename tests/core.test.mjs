@@ -1,4 +1,4 @@
-import { expandCatalog } from "../site/catalog.js";
+import { expandCatalog, explorer } from "../site/catalog.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, statSync } from "node:fs";
@@ -81,17 +81,45 @@ test("compact catalog and original source counts", () => {
   const compact = JSON.parse(read("dist/site/catalog.json"));
   assert.deepEqual(expandCatalog(compact), all);
   const originals = all.filter((i) => !i.action);
-  assert(originals.length >= 550);
+  assert(originals.length >= 650);
   const names = new Set(
     originals.flatMap((i) => families.flatMap((f) => motions(i, f))),
   );
   names.delete("Still");
-  assert(names.size >= 150);
+  assert(names.size >= 250);
   const byId = new Map(originals.map((i) => [i.id, i]));
   for (const row of all.filter((i) => i.action)) {
     assert(byId.has(row.base));
     assert.equal(row.id, row.base + "-" + row.action);
   }
+});
+test("deferred sheets preserve every drawing, action, detail and color filter", async () => {
+  const index = JSON.parse(read("dist/site/explorer.json"));
+  const seen = new Set();
+  const { icons, ensure, byId } = explorer(index, async (path) => {
+    assert(!seen.has(path));
+    seen.add(path);
+    return { ok: true, json: async () => JSON.parse(read("dist/site" + path)) };
+  });
+  for (const id of [...read("site/index.html").matchAll(/data-icon="([^"]+)"/g)]
+    .map((m) => m[1])
+    .concat("sun", "moon", "grid", "heart", "history"))
+    assert.equal(byId(id).sheet, undefined);
+  assert.equal(icons.length, all.length);
+  for (const [k, i] of icons.entries()) {
+    assert.deepEqual(details(i), details(all[k]));
+    for (const size of [12, 24, 64])
+      for (const detail of ["Auto", "Micro", "Standard", "Detailed"])
+        assert.equal(
+          layered(i, { size, detail }),
+          layered(all[k], { size, detail }),
+          i.id,
+        );
+  }
+  assert.equal(seen.size, 0);
+  await Promise.all(icons.map(ensure));
+  assert.equal(seen.size, index.sheets.length);
+  assert.deepEqual(icons, all);
 });
 test("client budget and per-icon isolation", () => {
   const bytes = [
@@ -100,7 +128,7 @@ test("client budget and per-icon isolation", () => {
     "render.js",
     "style.css",
     "catalog.js",
-    "catalog.json",
+    "explorer.json",
     "design.js",
     "search.js",
     "motion.js",

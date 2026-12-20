@@ -6,7 +6,7 @@
 
 ## Studio preview 0.2.0
 
-Browse 550 original drawings and 259 composed actions in 12 treatments. The 150 named motion choices include 86 part-specific effects. Availability varies by drawing and style. Some optical sizes share geometry. [Release notes and verification](docs/release.md) describe scope and limitations.
+Browse 650 original drawings and 259 composed actions in 12 treatments. The 250 named motion choices include 186 drawing-specific effects. Availability varies by drawing and style. Some optical sizes share geometry. [Release notes and verification](docs/release.md) describe scope and limitations.
 
 Open /studio.html locally to arrange up to twelve layers, preview them at actual sizes, scrub motion, save project kits or start with one of 18 curated packs. Use Kits to connect a shared drive for team collections in a compatible browser. Export editable Lottie paths and keyframes from Studio or choose PNG frames for unsupported effects. Share links carry drawing data in the URL fragment. Keep a downloaded JSON backup of your work. The sketch matcher compares silhouettes locally. Color and vision simulations are approximations.
 

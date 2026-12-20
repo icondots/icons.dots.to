@@ -9,7 +9,8 @@ import {
 } from "node:fs";
 import assert from "node:assert/strict";
 import { readIcon } from "./validate.mjs";
-import { svg, families, details, motions } from "../site/render.js";
+import { createHash } from "node:crypto";
+import { svg, families, details, motions, layered } from "../site/render.js";
 import { plugins } from "./plugins.mjs";
 import { distribute } from "./distribute.mjs";
 const pkg = "dist/library/",
@@ -65,6 +66,36 @@ const drawings = Object.entries(meta).map(([id, [category, words]]) => {
 const compact = { drawings, actions: json("actions.json") };
 const icons = expandCatalog(compact);
 write(web + "catalog.json", JSON.stringify(compact));
+// Keep the navigation glyphs and first screen inline. Subsequent sheets
+// are content-addressed so a cached index cannot mix two revisions.
+const initial = 128,
+  sheetSize = 64;
+const preview = drawings.slice(0, initial);
+const sheets = [];
+for (let offset = initial; offset < drawings.length; offset += sheetSize) {
+  const batch = drawings.slice(offset, offset + sheetSize);
+  const data = JSON.stringify(
+    Object.fromEntries(batch.map(([id, , , art]) => [id, art])),
+  );
+  const file =
+    "drawing-" +
+    createHash("sha256").update(data).digest("hex").slice(0, 16) +
+    ".json";
+  const sheet = sheets.push(file) - 1;
+  write(web + file, data);
+  for (const [id, category, tags, art] of batch) {
+    const flags =
+      Number(details(art).includes("Micro")) +
+      2 * Number(!!art.etch) +
+      4 * Number(layered(art, { size: 24 })) +
+      8 * Number(layered(art, { size: 12 }));
+    preview.push([id, category, tags, { sheet, flags }]);
+  }
+}
+write(
+  web + "explorer.json",
+  JSON.stringify({ drawings: preview, actions: compact.actions, sheets }),
+);
 write(web + "icons.json", JSON.stringify(icons));
 for (const name of [
   "render.js",

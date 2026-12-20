@@ -2198,5 +2198,405 @@
   "speedometer": [
     "Travel",
     "speed dashboard dial"
+  ],
+  "smart-speaker": [
+    "Technology",
+    "voice sound assistant"
+  ],
+  "earbuds": [
+    "Technology",
+    "wireless audio headphones"
+  ],
+  "smart-ring": [
+    "Technology",
+    "wearable sensor health"
+  ],
+  "ram": [
+    "Technology",
+    "memory hardware computer"
+  ],
+  "graphics-card": [
+    "Technology",
+    "video gpu cooling"
+  ],
+  "motherboard": [
+    "Technology",
+    "computer circuits chip"
+  ],
+  "touchpad": [
+    "Technology",
+    "pointer gesture laptop"
+  ],
+  "smartphone": [
+    "Technology",
+    "foldable mobile phone touch"
+  ],
+  "monitor-stand": [
+    "Technology",
+    "workstation office screen"
+  ],
+  "satellite-dish": [
+    "Technology",
+    "antenna signal radar"
+  ],
+  "pull-request-closed": [
+    "Development",
+    "git branch rejected"
+  ],
+  "deployment-pipeline": [
+    "Development",
+    "build workflow continuous"
+  ],
+  "package-manager": [
+    "Development",
+    "dependency registry install"
+  ],
+  "code-review": [
+    "Development",
+    "approve developer merge"
+  ],
+  "bug-report": [
+    "Development",
+    "issue developer ticket"
+  ],
+  "sandbox": [
+    "Development",
+    "test isolated preview"
+  ],
+  "function": [
+    "Development",
+    "math lambda code formula"
+  ],
+  "braces-round": [
+    "Development",
+    "parenthesis code syntax"
+  ],
+  "git-tag": [
+    "Development",
+    "release label version"
+  ],
+  "code-cursor": [
+    "Development",
+    "text editor caret"
+  ],
+  "lasso": [
+    "Editing",
+    "freeform selection loop"
+  ],
+  "crop-rotate": [
+    "Editing",
+    "photo image transform"
+  ],
+  "split-view": [
+    "Editing",
+    "compare before after"
+  ],
+  "gradient": [
+    "Editing",
+    "color tones shading"
+  ],
+  "eyedropper": [
+    "Editing",
+    "color picker sample"
+  ],
+  "align-top": [
+    "Editing",
+    "arrange design layout"
+  ],
+  "align-bottom": [
+    "Editing",
+    "arrange design layout"
+  ],
+  "line-spacing": [
+    "Editing",
+    "paragraph leading typography"
+  ],
+  "letter-spacing": [
+    "Editing",
+    "typography tracking kerning"
+  ],
+  "paint-bucket": [
+    "Editing",
+    "fill color tool"
+  ],
+  "inhaler": [
+    "Health",
+    "medicine asthma breathing"
+  ],
+  "pulse-oximeter": [
+    "Health",
+    "oxygen blood sensor"
+  ],
+  "iv-bag": [
+    "Health",
+    "infusion drip medical"
+  ],
+  "x-ray": [
+    "Health",
+    "radiology skeleton medical"
+  ],
+  "hearing-aid": [
+    "Health",
+    "ear accessibility sound"
+  ],
+  "toothbrush": [
+    "Health",
+    "teeth dental clean"
+  ],
+  "medical-cross": [
+    "Health",
+    "healthcare clinic plus"
+  ],
+  "plaster-roll": [
+    "Health",
+    "first aid gauze tape"
+  ],
+  "walking-cane": [
+    "Health",
+    "accessibility mobility stick"
+  ],
+  "heart-hands": [
+    "Health",
+    "care volunteer donation"
+  ],
+  "hail": [
+    "Weather",
+    "storm ice pellets"
+  ],
+  "wind-sock": [
+    "Weather",
+    "air direction airport"
+  ],
+  "barometer": [
+    "Weather",
+    "pressure weather forecast"
+  ],
+  "snowman": [
+    "Weather",
+    "winter cold holidays"
+  ],
+  "sun-cloud": [
+    "Weather",
+    "partly cloudy weather"
+  ],
+  "moon-stars": [
+    "Weather",
+    "clear night sky"
+  ],
+  "rain-gauge": [
+    "Weather",
+    "precipitation measure rain"
+  ],
+  "uv-index": [
+    "Weather",
+    "ultraviolet sun protection"
+  ],
+  "lightning-cloud": [
+    "Weather",
+    "thunder electric storm"
+  ],
+  "horizon": [
+    "Weather",
+    "landscape sunrise view"
+  ],
+  "mountain-sun": [
+    "Nature",
+    "peak landscape hike"
+  ],
+  "campfire": [
+    "Nature",
+    "camping flame logs"
+  ],
+  "pebble": [
+    "Nature",
+    "rocks stone zen stack"
+  ],
+  "acorn": [
+    "Nature",
+    "oak seed woodland"
+  ],
+  "bamboo": [
+    "Nature",
+    "stalk garden leaves"
+  ],
+  "flower-pot": [
+    "Nature",
+    "houseplant indoor grow"
+  ],
+  "water-lily": [
+    "Nature",
+    "lotus pond flower"
+  ],
+  "pine-cone": [
+    "Nature",
+    "forest seed autumn"
+  ],
+  "volcano": [
+    "Nature",
+    "eruption mountain lava"
+  ],
+  "waterfall": [
+    "Nature",
+    "river cascade landscape"
+  ],
+  "croissant": [
+    "Food",
+    "pastry bakery breakfast"
+  ],
+  "fried-egg": [
+    "Food",
+    "brunch skillet food"
+  ],
+  "noodles": [
+    "Food",
+    "ramen chopsticks asian"
+  ],
+  "sushi": [
+    "Food",
+    "roll rice salmon"
+  ],
+  "milk": [
+    "Food",
+    "dairy carton drink"
+  ],
+  "chocolate": [
+    "Food",
+    "candy dessert bar"
+  ],
+  "popcorn": [
+    "Food",
+    "movie snack bucket"
+  ],
+  "pear": [
+    "Food",
+    "fruit garden"
+  ],
+  "radish": [
+    "Food",
+    "root vegetable produce"
+  ],
+  "teabag": [
+    "Food",
+    "tea infusion cafe"
+  ],
+  "badminton": [
+    "Sports",
+    "shuttlecock racket"
+  ],
+  "racing-flag": [
+    "Sports",
+    "finish motorsport race"
+  ],
+  "swimming": [
+    "Sports",
+    "pool water sport"
+  ],
+  "meditation": [
+    "Sports",
+    "yoga wellness calm"
+  ],
+  "jump-rope": [
+    "Sports",
+    "cardio exercise training"
+  ],
+  "kayak": [
+    "Sports",
+    "paddle boat river"
+  ],
+  "skis": [
+    "Sports",
+    "snow winter alpine"
+  ],
+  "football": [
+    "Sports",
+    "soccer sport goal"
+  ],
+  "darts": [
+    "Sports",
+    "dartboard aim sport"
+  ],
+  "weights": [
+    "Sports",
+    "barbell gym fitness"
+  ],
+  "storefront-awning": [
+    "Business",
+    "shop retail market"
+  ],
+  "cash-register": [
+    "Business",
+    "checkout money"
+  ],
+  "receipt-roll": [
+    "Business",
+    "till paper print"
+  ],
+  "presentation-board": [
+    "Business",
+    "meeting pitch slides"
+  ],
+  "business-card": [
+    "Business",
+    "contact profile details"
+  ],
+  "megastore": [
+    "Business",
+    "shop mall commerce"
+  ],
+  "loan": [
+    "Business",
+    "finance interest payment"
+  ],
+  "vault": [
+    "Business",
+    "storage safe finance"
+  ],
+  "growth": [
+    "Business",
+    "revenue bar chart"
+  ],
+  "workshop": [
+    "Business",
+    "brainstorming training"
+  ],
+  "open-book": [
+    "Education",
+    "reading library literature"
+  ],
+  "school": [
+    "Education",
+    "classroom building education"
+  ],
+  "backboard": [
+    "Education",
+    "learning diagram chalk"
+  ],
+  "pencil-case": [
+    "Education",
+    "supplies zipper stationery"
+  ],
+  "school-bell": [
+    "Education",
+    "education recess alarm"
+  ],
+  "flashcards": [
+    "Education",
+    "study revision memorize"
+  ],
+  "geometry": [
+    "Education",
+    "compass drafting arcs"
+  ],
+  "bookshelf": [
+    "Education",
+    "books reference knowledge"
+  ],
+  "school-bus": [
+    "Education",
+    "education children transport"
+  ],
+  "certificate": [
+    "Education",
+    "award diploma achievement"
   ]
 }
