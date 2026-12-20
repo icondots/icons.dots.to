@@ -1,0 +1,10 @@
+name: Request an icon
+description: Suggest an original drawing
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What action or concept should this represent?
+      description: Include context, alternatives and useful search terms.
+    validations:
+      required: true

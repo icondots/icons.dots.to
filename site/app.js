@@ -1,0 +1,476 @@
+import {
+  families,
+  sizes,
+  easings,
+  layered,
+  normalize,
+  defaults,
+  details,
+  motions,
+  svg,
+  search,
+} from "./render.js";
+const $ = (id) => document.getElementById(id);
+const icons = await (await fetch("icons.json")).json();
+const byId = (id) => icons.find((i) => i.id === id);
+const read = (k) => {
+  try {
+    return JSON.parse(localStorage.getItem("dots-" + k) || "[]").filter(byId);
+  } catch {
+    return [];
+  }
+};
+const save = (k, v) => {
+  try {
+    localStorage.setItem("dots-" + k, JSON.stringify(v));
+  } catch {}
+};
+let fav = read("favorites"),
+  recent = read("recent"),
+  tab = "All icons",
+  timer;
+const url = new URLSearchParams(location.search);
+let icon = byId(url.get("icon")) || icons[0],
+  ground =
+    ["Light", "Dark", "Grid"].find((x) => x === url.get("bg")) || "Light";
+const palette = [
+  "#20201e",
+  "#fa521c",
+  "#eb4385",
+  "#8457ed",
+  "#377bee",
+  "#149c78",
+];
+let o = normalize(icon, {
+  ...defaults,
+  color: palette[1],
+  accent: "#266bef",
+  ...Object.fromEntries(url),
+});
+if (!sizes.includes(o.size)) o.size = 24;
+if (o.color === "currentColor") o.color = palette[1];
+if (o.accent === "currentColor") o.accent = "#266bef";
+const tiny = (id, size = 18, family = "Line") =>
+  svg(byId(id), { size, family, weight: 1.85 });
+for (const el of document.querySelectorAll("[data-icon]"))
+  el.insertAdjacentHTML(
+    "afterbegin",
+    tiny(el.dataset.icon, el.id === "restore" ? 14 : 18),
+  );
+const options = (id, items) =>
+  $(id).replaceChildren(...items.map((x) => new Option(x, x)));
+function group(id, items, fn) {
+  $(id).replaceChildren(
+    ...items.map(([name, html, bg]) => {
+      const b = document.createElement("button");
+      b.title = name;
+      b.setAttribute("aria-label", name);
+      b.innerHTML = html;
+      if (bg) b.style.background = bg;
+      b.onclick = () => fn(name);
+      return b;
+    }),
+  );
+}
+function press(id, value) {
+  for (const b of $(id).children)
+    b.setAttribute("aria-pressed", b.title === value);
+}
+group(
+  "styles",
+  families.map((f) => [f, tiny("heart", 17, f) + f]),
+  (family) => {
+    o.family = family;
+    update();
+  },
+);
+group(
+  "grounds",
+  [
+    ["Light", "", "#faf9f6"],
+    ["Dark", "", "#232320"],
+    ["Grid", "", "repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/8px 8px"],
+  ],
+  (bg) => {
+    ground = bg;
+    preview();
+  },
+);
+group(
+  "tabs",
+  [
+    ["All icons", tiny("grid", 16) + "All icons"],
+    ["Favorites", tiny("heart", 16) + "Favorites"],
+    ["Recent", tiny("history", 16) + "Recent"],
+  ],
+  (v) => {
+    tab = v;
+    gallery();
+  },
+);
+group(
+  "swatches",
+  palette.map((c) => [c, "", c]),
+  (color) => {
+    o.color = color;
+    preview();
+  },
+);
+options("cat", ["All categories", ...new Set(icons.map((x) => x.category))]);
+options("effect", [
+  "Any",
+  ...new Set(
+    icons
+      .flatMap((i) => motions(i, "Line"))
+      .slice(1)
+      .filter((x) => x !== "Still"),
+  ),
+]);
+options("family", families);
+options("ease", easings);
+options("direction", ["normal", "reverse", "alternate"]);
+options("trigger", ["auto", "hover", "press"]);
+options("loops", [...Array.from({ length: 20 }, (_, i) => i + 1), "infinite"]);
+const mobile = matchMedia("(max-width:800px)");
+let browsing = mobile.matches && !url.has("icon");
+function dismiss() {
+  browsing = mobile.matches;
+  if (browsing) history.replaceState(null, "", location.pathname);
+  document.body.classList.remove("inspect");
+  $("browse").inert = false;
+  document.querySelector("header").inert = false;
+  document
+    .querySelector(".tile[aria-pressed=true]")
+    ?.focus({ preventScroll: true });
+}
+mobile.onchange = () => {
+  dismiss();
+  if (!mobile.matches) preview();
+};
+$("back").onclick = dismiss;
+function select(i, keyboard = false) {
+  browsing = false;
+  icon = i;
+  recent = [i.id, ...recent.filter((id) => id !== i.id)].slice(0, 24);
+  save("recent", recent);
+  update();
+  if (mobile.matches) {
+    document.body.classList.add("inspect");
+    $("browse").inert = true;
+    document.querySelector("header").inert = true;
+    $("back").focus();
+  } else if (keyboard) $("panel").focus({ preventScroll: true });
+  else
+    document
+      .querySelector(".tile[aria-pressed=true]")
+      ?.focus({ preventScroll: true });
+  $("panel").scrollTop = 0;
+}
+function gallery() {
+  press("tabs", tab);
+  const list = search(
+    tab === "All icons" ? icons : (tab === "Recent" ? recent : fav).map(byId),
+    $("query").value,
+  ).filter(
+    (i) =>
+      (!$("cat").selectedIndex || i.category === $("cat").value) &&
+      (!$("effect").selectedIndex ||
+        motions(i, o.family).includes($("effect").value)) &&
+      (!$("level").selectedIndex || details(i).includes($("level").value)) &&
+      (!$("colors").selectedIndex || layered(i, o)),
+  );
+  $("count").textContent = list.length;
+  $("empty").hidden = !!list.length;
+  $("gallery").replaceChildren(
+    ...list.map((i) => {
+      const b = document.createElement("button");
+      b.className = "tile";
+      b.setAttribute("aria-pressed", icon === i);
+      b.innerHTML =
+        svg(i, { family: o.family, size: 30, accent: "#fa521c" }) +
+        "<span>" +
+        i.name +
+        "</span>";
+      b.onclick = (e) => select(i, e.detail === 0);
+      return b;
+    }),
+  );
+}
+$("query").oninput = gallery;
+$("filter").onclick = () => {
+  $("filters").hidden = !$("filters").hidden;
+  $("filter").setAttribute("aria-expanded", !$("filters").hidden);
+};
+for (const x of $("filters").querySelectorAll("select")) x.onchange = gallery;
+$("clear").onclick = () => {
+  for (const x of $("filters").querySelectorAll("select")) x.selectedIndex = 0;
+  gallery();
+};
+$("reset").onclick = () => {
+  tab = "All icons";
+  $("query").value = "";
+  $("clear").click();
+};
+$("fav").onclick = () => {
+  fav = fav.includes(icon.id)
+    ? fav.filter((x) => x !== icon.id)
+    : [icon.id, ...fav];
+  save("favorites", fav);
+  $("fav").setAttribute("aria-pressed", fav.includes(icon.id));
+  gallery();
+};
+$("theme").onclick = () => {
+  const dark = document.documentElement.classList.toggle("dark");
+  $("theme").innerHTML = tiny(dark ? "sun" : "moon");
+};
+const license =
+  "Original artwork and code. License pending owner decision. All rights reserved.";
+$("terms").textContent = $("license").textContent = license;
+function update() {
+  o = normalize(icon, o);
+  options("detail", details(icon));
+  options("motion", motions(icon, o.family));
+  for (const key of Object.keys(o))
+    $(key).value = key === "size" ? sizes.indexOf(o.size) : o[key];
+  press("styles", o.family);
+  $("name").textContent = icon.name;
+  $("meta").textContent = [icon.id, icon.category, ...icon.tags].join(" · ");
+  $("fav").setAttribute("aria-pressed", fav.includes(icon.id));
+  group(
+    "related",
+    icons
+      .filter((i) => i.category === icon.category && i !== icon)
+      .slice(0, 5)
+      .map((i) => [i.id, tiny(i.id, 22)]),
+    (id) => select(byId(id)),
+  );
+  $("weightRow").hidden = o.family === "Ink";
+  $("timing").hidden = $("play").hidden = o.motion === "Still";
+  $("trigger").disabled = o.motion === "Still";
+
+  gallery();
+  preview();
+}
+let visible = true;
+function suspend() {
+  if (!$("art")) return;
+  $("art").classList.toggle(
+    "paused",
+    !visible || document.hidden || $("pause").textContent === "Resume",
+  );
+}
+new IntersectionObserver(([entry]) => {
+  visible = entry.isIntersecting;
+  suspend();
+}).observe($("art"));
+document.addEventListener("visibilitychange", suspend);
+function preview(force = false) {
+  o = normalize(icon, o);
+  $("second").hidden = !(
+    (o.family === "Duet" && layered(icon, o) && o.motion !== "Close") ||
+    o.motion === "Tint"
+  );
+  $("size").setAttribute("aria-valuetext", o.size + " pixels");
+  $("canvas").dataset.ground = ground;
+  press("grounds", ground);
+  $("color").value = o.color;
+  press("swatches", o.color);
+  $("px").textContent = o.size + " px";
+  $("wt").textContent = o.weight;
+  const art = $("art");
+  const still = $("reduce").checked || o.motion === "Still";
+  const once = force && o.trigger !== "auto";
+  art.disabled = still;
+  art.setAttribute(
+    "aria-label",
+    still ? icon.name : "Test " + icon.name + " animation",
+  );
+  art.innerHTML = svg(icon, {
+    ...o,
+    loops: once ? 1 : o.loops,
+    trigger: force ? "auto" : o.trigger,
+    motion: $("reduce").checked ? "Still" : o.motion,
+    label: icon.name,
+  });
+  const original = art.firstElementChild;
+  if (once) {
+    const restore = () => {
+      if (original === art.firstElementChild) preview();
+    };
+    original.addEventListener("animationend", restore, { once: true });
+    original.addEventListener("pointerenter", restore, { once: true });
+    art.onfocus = restore;
+  } else art.onfocus = null;
+  $("pause").textContent = "Pause";
+  suspend();
+  history.replaceState(null, "", browsing ? location.pathname : shareUrl());
+}
+function shareUrl() {
+  const p = new URLSearchParams({ icon: icon.id, bg: ground, ...o });
+  return location.origin + location.pathname + "?" + p;
+}
+for (const key of Object.keys(o)) {
+  const el = $(key);
+  el.addEventListener(
+    el.type === "range" || el.type === "color" ? "input" : "change",
+    () => {
+      o[key] = key === "size" ? sizes[+el.value] : el.value;
+      if (["family", "motion", "speed", "delay"].includes(key)) update();
+      else {
+        preview();
+        if (["size", "detail"].includes(key) && $("colors").selectedIndex)
+          gallery();
+      }
+    },
+  );
+}
+$("play").onclick = () => preview(true);
+$("art").onclick = (e) => {
+  if (o.trigger === "auto" || e.detail === 0) preview(true);
+};
+$("reduce").onchange = () => preview();
+$("pause").onclick = () => {
+  const paused = $("pause").textContent === "Pause";
+
+  $("pause").textContent = paused ? "Resume" : "Pause";
+  suspend();
+};
+$("restore").onclick = () => {
+  o = { ...defaults, color: palette[1], accent: "#266bef" };
+  $("reduce").checked = false;
+  update();
+};
+function notify(msg) {
+  const el = $("status");
+  $("modal").open ? $("modal").append(el) : document.body.append(el);
+  el.textContent = msg;
+  clearTimeout(timer);
+  timer = setTimeout(() => (el.textContent = ""), 2600);
+}
+async function copy(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    notify("Copied to clipboard");
+  } catch {
+    $("examples").hidden = false;
+    $("docs").hidden = true;
+    $("modalHeading").textContent = "Copy manually";
+    if (!$("modal").open) $("modal").showModal();
+    document.querySelector("textarea").value = value;
+    document.querySelector("textarea").select();
+    notify("Clipboard unavailable. Copy the selected text.");
+  }
+}
+$("copy").onclick = () => copy(svg(icon, o));
+$("share").onclick = () => copy(shareUrl());
+$("download").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([svg(icon, o)], { type: "image/svg+xml" }),
+  );
+  a.download =
+    icon.id +
+    "-" +
+    o.family.toLowerCase() +
+    (o.motion === "Still" ? "" : "-animated") +
+    ".svg";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+};
+options("format", [
+  "Inline SVG",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "Vue",
+  "Image",
+  "Sprite",
+  "CSS mask",
+]);
+function format() {
+  let id = icon.id,
+    key = id + "-" + o.family.toLowerCase(),
+    props = JSON.stringify(o, null, 2),
+    size = o.size;
+  const js =
+    "import draw from 'dots-to-icons/icons/" +
+    id +
+    ".js'\nconst markup = draw(" +
+    props +
+    ")";
+  const samples = {
+    "Inline SVG": svg(icon, o),
+    JavaScript: js,
+    TypeScript: js,
+    React:
+      "import Icon from 'dots-to-icons/react/" +
+      id +
+      ".js'\nexport default () => <Icon {..." +
+      props +
+      "} />",
+    Vue:
+      "<script setup>\nimport Icon from 'dots-to-icons/vue/" +
+      id +
+      ".js'\nconst options = " +
+      props +
+      '\n</script>\n<template><Icon v-bind="options" /></template>',
+    Image: '<img alt="" width="' + size + '" src="/svg/' + key + '.svg">',
+    Sprite:
+      '<svg aria-hidden="true" width="' +
+      size +
+      '" height="' +
+      size +
+      '" style="color:' +
+      o.color +
+      '"><use href="/sprite.svg#' +
+      key +
+      '"/></svg>',
+    "CSS mask":
+      '<link rel="stylesheet" href="/mask.css">\n<span aria-hidden="true" class="dots-' +
+      id +
+      '" style="color:' +
+      o.color +
+      ";font-size:" +
+      size +
+      'px"></span>',
+  };
+  document.querySelector("textarea").value = samples[$("format").value];
+  $("hint").textContent =
+    $("format").selectedIndex >= 5
+      ? "Static defaults. Serve the generated assets locally. Masks use Line. Images use intrinsic colors."
+      : "Install the local package for imports. Use unique mask IDs for repeated inline copies. Hover and press need inline SVG.";
+}
+$("format").onchange = format;
+$("snippet").onclick = () => copy(document.querySelector("textarea").value);
+for (const id of ["guide", "code"])
+  $(id).onclick = () => {
+    $("examples").hidden = id === "guide";
+    $("docs").hidden = id === "code";
+    $("modalHeading").textContent =
+      id === "guide" ? "Quick guide" : "Use " + icon.name;
+    format();
+    $("modal").showModal();
+  };
+$("dismiss").onclick = () => $("modal").close();
+document.onkeydown = (e) => {
+  if ($("modal").open) return;
+  if (
+    e.key === "Escape" &&
+    (mobile.matches || $("panel").contains(document.activeElement))
+  ) {
+    dismiss();
+    const selected = document.querySelector(".tile[aria-pressed=true]");
+    if (selected) selected.focus();
+    else $("query").focus();
+  }
+  if (
+    e.key === "/" &&
+    !["INPUT", "TEXTAREA"].includes(e.target.tagName) &&
+    !$("browse").inert
+  ) {
+    e.preventDefault();
+    $("query").focus();
+  }
+};
+update();
+if (mobile.matches && url.has("icon")) select(icon);

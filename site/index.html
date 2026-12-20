@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dots Icons — SVG library</title>
+    <meta
+      name="description"
+      content="Explore 107 original SVG icons. Pick a style, tune the details and add motion."
+    />
+    <link rel="icon" href="/mark.svg" />
+    <meta property="og:image" content="https://icons.dots.to/social.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/" class="brand"
+          ><img src="mark.svg" width="36" height="36" alt="" />Dots Icons</a
+        >
+        <button id="guide" data-icon="book">Guide</button
+        ><a
+          href="https://github.com/marktopper/icons.dots.to"
+          data-icon="external"
+          >GitHub</a
+        ><button
+          id="theme"
+          aria-label="Toggle dark theme"
+          data-icon="moon"
+        ></button>
+      </nav>
+    </header>
+    <main>
+      <section id="browse" aria-label="Browse icons">
+        <div class="between heading">
+          <h1>Icon library <span id="count"></span></h1>
+          <div
+            id="styles"
+            class="seg"
+            role="group"
+            aria-label="Icon style"
+          ></div>
+        </div>
+        <div class="row">
+          <label class="search" data-icon="search"
+            ><input
+              id="query"
+              type="search"
+              placeholder="Search icons…"
+              aria-label="Search icons"
+            /><kbd>/</kbd></label
+          ><button
+            class="box"
+            id="filter"
+            data-icon="sliders"
+            aria-expanded="false"
+          >
+            Filters
+          </button>
+        </div>
+        <div id="filters" hidden>
+          <label
+            >Category<select id="cat">
+              <option>All categories</option>
+            </select></label
+          ><label
+            >Detail<select id="level">
+              <option>Any</option>
+              <option>Micro</option>
+              <option>Detailed</option>
+            </select></label
+          ><label
+            >Motion<select id="effect">
+              <option>Any</option>
+            </select></label
+          ><label
+            >Color<select id="colors">
+              <option>Any</option>
+              <option>Two layers</option>
+            </select></label
+          ><button id="clear">Reset</button>
+        </div>
+        <div class="row tabs" id="tabs"></div>
+        <div id="gallery"></div>
+        <div id="empty" hidden>
+          <p>No matching icons here.</p>
+          <button id="reset" class="box">Show all icons</button>
+        </div>
+        <footer>
+          Missing something?
+          <a
+            href="https://github.com/marktopper/icons.dots.to/issues/new?template=icon.yml"
+            >Request an icon ↗</a
+          >
+        </footer>
+      </section>
+      <aside aria-label="Customize icon" id="panel" tabindex="-1">
+        <div class="canvas" id="canvas">
+          <button
+            id="back"
+            class="mini"
+            aria-label="Back to icons"
+            data-icon="arrow-left"
+          ></button>
+          <button
+            id="fav"
+            class="mini"
+            aria-label="Favorite"
+            data-icon="heart"
+          ></button>
+          <button id="art" type="button" aria-label="Test animation"></button>
+          <div id="grounds" role="group" aria-label="Preview background"></div>
+          <button
+            id="play"
+            class="mini"
+            aria-label="Replay animation"
+            data-icon="sync"
+          ></button>
+        </div>
+        <div class="inside">
+          <div class="between">
+            <h2 id="name"></h2>
+            <button
+              class="mini"
+              id="share"
+              aria-label="Copy share link"
+              title="Copy share link"
+              data-icon="link"
+            ></button>
+          </div>
+          <div class="row actions">
+            <button class="primary" id="copy" data-icon="copy">Copy SVG</button
+            ><button
+              class="box"
+              id="download"
+              data-icon="download"
+              aria-label="Download SVG"
+              title="Download SVG"
+            ></button
+            ><button
+              class="box"
+              id="code"
+              data-icon="code"
+              aria-label="Copy code"
+              title="Copy code"
+            ></button>
+          </div>
+          <div class="between sub">
+            <h3>Customize</h3>
+            <button id="restore" data-icon="history">Reset</button>
+          </div>
+          <div class="pair">
+            <label>Style<select id="family"></select></label
+            ><label>Detail<select id="detail"></select></label>
+          </div>
+          <label class="slider"
+            >Size<input id="size" type="range" min="0" max="8" /><output
+              id="px"
+              for="size"
+            ></output
+          ></label>
+          <label class="slider" id="weightRow"
+            >Stroke<input
+              id="weight"
+              type="range"
+              min="1"
+              max="2.25"
+              step=".25" /><output id="wt" for="weight"></output
+          ></label>
+          <div class="row paint">
+            <label for="color">Color</label>
+            <div id="swatches"></div>
+            <input id="color" type="color" aria-label="Custom primary color" />
+          </div>
+          <div id="second" class="row paint">
+            <label for="accent">Accent</label><input id="accent" type="color" />
+          </div>
+          <div class="pair">
+            <label>Animation<select id="motion"></select></label
+            ><label>Trigger<select id="trigger"></select></label>
+          </div>
+          <details id="timing">
+            <summary>Motion settings</summary>
+            <div class="pair">
+              <label>Easing<select id="ease"></select></label
+              ><label>Direction<select id="direction"></select></label
+              ><label
+                >Duration (ms)<input
+                  id="speed"
+                  type="number"
+                  min="120"
+                  max="10000" /></label
+              ><label
+                >Delay (ms)<input
+                  id="delay"
+                  type="number"
+                  min="0"
+                  max="5000" /></label
+              ><label>Iterations<select id="loops"></select></label
+              ><label
+                ><input type="checkbox" id="reduce" /> Preview reduced
+                motion</label
+              >
+            </div>
+            <button id="pause" class="box">Pause</button>
+          </details>
+          <details>
+            <summary>About this icon</summary>
+            <p id="meta"></p>
+            <p id="license"></p>
+            <h3>Related icons</h3>
+            <div id="related" class="row"></div>
+          </details>
+        </div>
+      </aside>
+    </main>
+    <dialog id="modal" aria-labelledby="modalHeading">
+      <div class="between">
+        <h2 id="modalHeading"></h2>
+        <button id="dismiss" aria-label="Close" data-icon="close"></button>
+      </div>
+      <div id="examples">
+        <label>Format<select id="format"></select></label
+        ><textarea aria-label="Example code" readonly></textarea>
+        <p id="hint"></p>
+        <button class="primary" id="snippet" data-icon="copy">Copy code</button>
+      </div>
+      <div id="docs">
+        <p>
+          Search with / and choose a drawing. Use the style switch to compare
+          Line, Ink and Duet. The canvas magnifies the icon. Size controls the
+          exported dimensions and optical detail.
+        </p>
+        <p>
+          Auto simplifies fine lines at 16 px and below and adds engraving where
+          available from 48 px. Duet layers a second color over the silhouette.
+          Use a dark accent against light surfaces.
+        </p>
+        <p>
+          Motion is opt-in. Test hover and press on the preview or use replay.
+          The reduced motion preview only changes this canvas. Select Still to
+          export without motion. Your system’s reduced motion setting takes
+          priority. Use a labeled button for actions and keep decorative SVGs
+          hidden from screen readers.
+        </p>
+        <p>
+          Favorites and recent icons stay in this browser. The link button
+          copies the current configuration.
+        </p>
+        <p id="terms"></p>
+        <a href="https://github.com/marktopper/icons.dots.to#readme"
+          >Developer documentation ↗</a
+        >
+      </div>
+    </dialog>
+    <div role="status" id="status"></div>
+  </body>
+</html>

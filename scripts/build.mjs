@@ -1,0 +1,179 @@
+import {
+  readFileSync as read,
+  writeFileSync as write,
+  cpSync as copy,
+  mkdirSync as mkdir,
+  readdirSync as ls,
+  rmSync,
+} from "node:fs";
+import assert from "node:assert/strict";
+import { readIcon } from "./validate.mjs";
+import { svg, families, details, motions } from "../site/render.js";
+const pkg = "dist/library/",
+  web = "dist/site/";
+rmSync("dist", { recursive: true, force: true });
+copy("site", web, { recursive: true });
+for (const dir of ["react", "vue", "icons", "svg"])
+  mkdir(pkg + dir, { recursive: true });
+const json = (file) => JSON.parse(read(file, "utf8"));
+const meta = json("catalog.json");
+assert.equal(
+  Object.keys(meta).length,
+  read("catalog.json", "utf8").match(/^  "[a-z-]+":/gm).length,
+);
+assert.deepEqual(
+  ls("artwork").sort(),
+  Object.keys(meta)
+    .map((id) => id + ".svg")
+    .sort(),
+);
+const seen = new Set();
+const icons = Object.entries(meta).map(([id, [category, words]]) => {
+  assert(
+    /^[a-z]+(-[a-z]+)*$/.test(id) &&
+      /^[A-Z][a-z]+$/.test(category) &&
+      /^[a-z ]+$/.test(words),
+  );
+  const art = readIcon(read("artwork/" + id + ".svg", "utf8"));
+  assert(!seen.has(JSON.stringify(art)), id);
+  seen.add(JSON.stringify(art));
+  const name = id.replaceAll("-", " ").replace(/^./, (s) => s.toUpperCase());
+  return {
+    id,
+    name,
+    category,
+    tags: words.split(" "),
+    keywords: [id, category, words].join(" ").toLowerCase(),
+    ...art,
+  };
+});
+write(web + "icons.json", JSON.stringify(icons));
+copy("site/render.js", pkg + "render.js");
+write(
+  pkg + "package.json",
+  JSON.stringify(
+    {
+      name: "dots-to-icons",
+      version: json("package.json").version,
+      private: true,
+      type: "module",
+      license: json("package.json").license,
+      sideEffects: false,
+      peerDependencies: { react: ">=19", vue: ">=3.5" },
+      peerDependenciesMeta: {
+        react: { optional: true },
+        vue: { optional: true },
+      },
+    },
+    null,
+    2,
+  ),
+);
+write(
+  pkg + "options.d.ts",
+  `export interface Options {
+family?: 'Line'|'Duet'|'Ink'
+detail?: 'Auto'|'Micro'|'Standard'|'Detailed'
+size?:number
+weight?:number
+color?:string
+accent?:string
+motion?:${[...new Set(icons.flatMap((i) => motions(i, "Line")))].map((m) => "'" + m + "'").join("|")}
+ease?:'ease-in'|'ease-out'|'ease-in-out'|'linear'
+trigger?:'hover'|'press'|'auto'
+speed?:number
+delay?:number
+loops?:number|'infinite'
+direction?:'normal'|'reverse'|'alternate'
+uid?:string
+label?:string
+}`,
+);
+let symbols = "";
+for (const icon of icons) {
+  const id = icon.id;
+  const put = (dir, js, type) => {
+    write(pkg + dir + "/" + id + ".js", js);
+    write(
+      pkg + dir + "/" + id + ".d.ts",
+      "import type {Options} from '../options.js'\n" + type,
+    );
+  };
+  put(
+    "icons",
+    `import {svg} from '../render.js'
+const icon=${JSON.stringify(icon)}
+export default (options)=>svg(icon,options)
+`,
+    "export default function render(options?:Options):string",
+  );
+  const base = "import render from '../icons/" + id + ".js'\n";
+  put(
+    "react",
+    base +
+      `import {createElement,useId} from 'react'
+export default function Icon(props){
+ const uid=useId()
+ return createElement('span',{style:{display:'inline-flex'},dangerouslySetInnerHTML:{__html:render({...props,uid:props.uid??uid})}})
+}`,
+    "import type {FC} from 'react'\ndeclare const Icon: FC<Options>\nexport default Icon",
+  );
+  put(
+    "vue",
+    base +
+      `import {h,useId} from 'vue'
+export default {inheritAttrs:false,setup(_, {attrs}){
+ const uid=useId()
+ return ()=>h('span',{style:{display:'inline-flex'},innerHTML:render({...attrs,uid:attrs.uid??uid})})
+}}`,
+    "import type {DefineComponent} from 'vue'\ndeclare const Icon: DefineComponent<Options>\nexport default Icon",
+  );
+  for (const family of families) {
+    const key = id + "-" + family.toLowerCase();
+    const markup = svg(icon, { family, uid: key });
+    write(pkg + "svg/" + key + ".svg", markup);
+    symbols +=
+      markup
+        .replace(/^<svg .*?viewBox/, '<symbol id="' + key + '" viewBox')
+        .replace(' aria-hidden="true"', "")
+        .replace("</svg>", "</symbol>") + "\n";
+  }
+}
+write(
+  pkg + "sprite.svg",
+  '<svg xmlns="http://www.w3.org/2000/svg">' + symbols + "</svg>",
+);
+for (const file of ["sprite.svg", "svg"])
+  copy(pkg + file, web + file, { recursive: true });
+for (const [font, out] of [
+  ["@fontsource-variable/dm-sans", "dm-sans-latin-wght-normal"],
+  ["@fontsource/ibm-plex-mono", "ibm-plex-mono-latin-400-normal"],
+]) {
+  const dir = "node_modules/" + font + "/";
+  assert.equal(json(dir + "package.json").license, "OFL-1.1");
+  copy(dir + "LICENSE", web + out + ".txt");
+  copy(dir + "files/" + out + ".woff2", web + out + ".woff2");
+}
+for (const file of ["README.md", "NOTICE.md"]) copy(file, pkg + file);
+write(
+  web + "mask.css",
+  icons
+    .map(
+      (i) =>
+        ".dots-" +
+        i.id +
+        "{display:inline-block;width:1em;height:1em;background:currentColor;mask:url(svg/" +
+        i.id +
+        "-line.svg) center/contain no-repeat}",
+    )
+    .join("\n"),
+);
+copy(web + "mask.css", pkg + "mask.css");
+console.log(
+  icons.length +
+    " icons, " +
+    families.length +
+    " families, " +
+    icons.filter((i) => details(i).length > 2).length +
+    " optical variants",
+);

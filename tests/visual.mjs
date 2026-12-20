@@ -1,0 +1,302 @@
+import { serve } from "../scripts/serve.mjs";
+import { chromium } from "playwright";
+import { AxeBuilder } from "@axe-core/playwright";
+import { once } from "node:events";
+import { mkdirSync, existsSync, readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const chrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const browser = await chromium.launch(
+  existsSync(chrome) ? { executablePath: chrome } : {},
+);
+const server = serve();
+await once(server, "listening");
+const host = "http://127.0.0.1:" + server.address().port;
+mkdirSync("reports", { recursive: true });
+try {
+  const ctx = await browser.newContext({
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+  const p = await ctx.newPage(),
+    errors = [];
+  p.on("pageerror", (err) => {
+    errors.push(err.message);
+    console.error(err);
+  });
+  await p.goto(host);
+  await p.waitForSelector(".tile", { timeout: 4000 });
+  await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({ path: "reports/home.png" });
+  const audit = await new AxeBuilder({ page: p }).analyze();
+  for (const x of audit.violations)
+    console.log(x.id, x.nodes[0].target, x.nodes[0].failureSummary);
+  assert.deepEqual(
+    audit.violations.map((v) => v.id),
+    [],
+  );
+  const tiles = p.locator(".tile");
+  await tiles.first().focus();
+  await p.keyboard.press("Enter");
+  assert.equal(await p.evaluate(() => document.activeElement.id), "panel");
+  await p.keyboard.press("Escape");
+  assert(await tiles.first().evaluate((b) => b === document.activeElement));
+  await p.fill("#query", "loader");
+  await tiles.first().click();
+  await p.selectOption("#family", "Duet");
+  assert(await p.isVisible("#accent"));
+  await p.selectOption("#detail", "Micro");
+  assert(!(await p.isVisible("#accent")));
+  await p.selectOption("#detail", "Auto");
+  await p.locator("#size").fill("1");
+  assert(!(await p.isVisible("#accent")));
+  await p.click("#restore");
+  await p.fill("#query", "");
+  await p.keyboard.press("Tab");
+  await p.keyboard.press("/");
+  await p.keyboard.type("magnifier");
+  assert.equal(await tiles.count(), 1);
+  await tiles.first().click();
+  await p.click("#filter");
+  await p.selectOption("#cat", "Time");
+  assert.equal(await tiles.count(), 0);
+  await p.click("#reset");
+  await p.click("#filter");
+  await p.click("#fav");
+  await p.click('button[title="Favorites"]');
+  assert.equal(await tiles.count(), 1);
+  await p.click('button[title="All icons"]');
+  await p.click('.tile:has-text("Sun")');
+  await p.selectOption("#family", "Duet");
+  await p.selectOption("#detail", "Detailed");
+  await p.locator("#size").fill("6");
+  await p.locator("#weight").fill("2");
+  await p.click("#swatches button:nth-child(3)");
+  await p.selectOption("#motion", "Spin");
+  await p.click("#timing summary");
+  await p.selectOption("#loops", "infinite");
+  const running = () =>
+    p
+      .locator("#art")
+      .evaluate((el) =>
+        el.getAnimations({ subtree: true }).map((a) => a.playState),
+      );
+  assert.deepEqual(await running(), ["running"]);
+  await p.click("#pause");
+  assert.deepEqual(await running(), ["paused"]);
+  await p.click("#play");
+  await p.check("#reduce");
+  assert.deepEqual(await running(), []);
+  await p.uncheck("#reduce");
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  assert.deepEqual(await running(), []);
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await p.click("#copy");
+  await p.waitForSelector("#status:not(:empty)");
+  const clip = () => p.evaluate(() => navigator.clipboard.readText());
+  const markup = await clip();
+  assert.match(markup, /width="64".*stroke-width="2".*dotsSpin.*#eb4385/);
+  const download = p.waitForEvent("download");
+  await p.click("#download");
+  assert.equal(readFileSync(await (await download).path(), "utf8"), markup);
+  await p.click("#share");
+  await p.waitForFunction(
+    async () => (await navigator.clipboard.readText()) === location.href,
+  );
+  await p.reload();
+  assert.equal(await p.inputValue("#motion"), "Spin");
+  await p.click("#code");
+  for (const opt of [
+    "React",
+    "Vue",
+    "TypeScript",
+    "Image",
+    "CSS mask",
+    "Sprite",
+  ]) {
+    await p.selectOption("#format", opt);
+    assert.match(await p.inputValue("textarea"), /sun/);
+  }
+  await p.keyboard.press("Escape");
+  await p.click("#restore");
+  for (const width of [1440, 1024, 768, 428, 375, 320]) {
+    await p.setViewportSize({ width, height: 844 });
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
+    if (width === 375) {
+      await p.evaluate(() => scrollTo(0, 0));
+      await p.screenshot({ path: "reports/mobile.png" });
+      await tiles.first().click();
+      await p.screenshot({ path: "reports/panel.png" });
+      const shared = p.url();
+      await p.keyboard.press("Escape");
+      await p.reload();
+      await p.waitForSelector(".tile");
+      assert(!(await p.isVisible("#panel")));
+      await p.goto(shared);
+      await p.waitForSelector("#back");
+      await p.click("#back");
+    }
+  }
+  await p.setViewportSize({ width: 1280, height: 900 });
+  await p.click("#share");
+  await p.waitForFunction(
+    async () =>
+      location.search.includes("icon=sun") &&
+      (await navigator.clipboard.readText()) === location.href,
+  );
+  await p.click("#theme");
+  await p.click("#styles button:nth-child(2)");
+  await p.screenshot({ path: "reports/dark.png" });
+  assert.deepEqual(
+    (await new AxeBuilder({ page: p }).analyze()).violations.map((x) => x.id),
+    [],
+  );
+  await p.click("#styles button:nth-child(1)");
+  await p.selectOption("#motion", "Pulse");
+  await p.selectOption("#trigger", "hover");
+  await p.hover("#art svg");
+  assert.deepEqual(await running(), ["running"]);
+  await p.hover("#query");
+  assert.deepEqual(await running(), []);
+  if (!(await p.isVisible("#pause"))) await p.click("#timing summary");
+  await p.click("#play");
+  await p.waitForSelector("#art .dotsPulsehover", { state: "attached" });
+  await p.hover("#art");
+  assert.deepEqual(await running(), ["running"]);
+  await p.hover("#query");
+  await p.click("#pause");
+  await p.hover("#art");
+  assert.deepEqual(await running(), ["paused"]);
+  await p.click("#pause");
+  await p.focus("#art");
+  await p.keyboard.press("Enter");
+  assert.deepEqual(await running(), ["running"]);
+  await p.selectOption("#trigger", "auto");
+  await p.selectOption("#motion", "Still");
+  assert.deepEqual(await running(), []);
+  const accessibility = await p.locator("#panel").ariaSnapshot();
+  assert(
+    accessibility.includes('button "Copy SVG"') &&
+      accessibility.includes('combobox "Detail"'),
+  );
+  const retina = await browser.newPage({ deviceScaleFactor: 2 });
+  await retina.goto(host);
+  await retina.waitForSelector(".tile");
+  await retina.locator("#canvas").screenshot({ path: "reports/2x.png" });
+  await retina.close();
+  for (const path of [
+    "sprite.svg",
+    "mask.css",
+    "svg/bell-ink.svg",
+    "social.png",
+    "mark.svg",
+  ])
+    assert((await p.request.get(host + "/" + path)).ok());
+  const data = await p.evaluate(async () => {
+    const icons = await (await fetch("icons.json")).json();
+    const { svg, families, sizes, motions } = await import("/render.js");
+    let failures = [];
+    for (const motion of ["Appear", "Draw"]) {
+      for (const direction of ["reverse", "alternate"]) {
+        const el = document.createElement("div");
+        el.innerHTML = svg(icons[1], {
+          motion,
+          direction,
+          loops: direction === "alternate" ? 2 : 1,
+        });
+        document.body.append(el);
+        const [animation] = el.getAnimations({ subtree: true });
+        animation.finish();
+        const style = getComputedStyle(el.querySelector("g g"));
+        if (style.opacity !== "1" || parseFloat(style.strokeDashoffset) !== 0)
+          failures.push(motion + " " + direction + " hidden after playback");
+        el.remove();
+      }
+    }
+    const parser = new DOMParser();
+    for (const i of icons)
+      for (const family of families)
+        for (const motion of motions(i, family)) {
+          const doc = parser.parseFromString(
+            svg(i, { motion, family }),
+            "image/svg+xml",
+          );
+          if (doc.querySelector("parsererror")) failures.push(i.id + motion);
+        }
+    document.body.innerHTML =
+      '<section id="sheet" style="padding:10px;display:grid;grid-template-columns:repeat(10,1fr);gap:10px"></section>';
+    let sheets = [];
+    for (const family of families) {
+      const sheet = document.querySelector("#sheet");
+      sheet.innerHTML = icons
+        .map(
+          (i) =>
+            '<div style="display:flex;align-items:center;gap:4px">' +
+            [12, 16, 24, 40]
+              .map((size) => svg(i, { family, size, accent: "#3882f6" }))
+              .join("") +
+            "</div>",
+        )
+        .join("");
+      for (const el of sheet.querySelectorAll("svg")) {
+        const { x, y, width, height } = el.getBBox();
+        if (
+          (!width && !height) ||
+          x < 0 ||
+          y < 0 ||
+          x + width > 24 ||
+          y + height > 24
+        )
+          failures.push(el.outerHTML.slice(-120));
+      }
+      sheets.push(sheet.innerHTML);
+    }
+    // Rotational bounds include the round pen. A point's radius is its maximum projection.
+    for (const i of icons.filter((x) => motions(x, "Line").includes("Spin"))) {
+      for (const family of families) {
+        const holder = document.createElement("div");
+        holder.innerHTML = svg(i, { family, weight: 2.25, detail: "Detailed" });
+        document.body.append(holder);
+        const pen =
+          Number(holder.firstElementChild.getAttribute("stroke-width")) / 2;
+        for (const path of holder.querySelectorAll("path")) {
+          for (
+            let offset = 0;
+            offset <= path.getTotalLength();
+            offset += 0.05
+          ) {
+            const pt = path.getPointAtLength(offset);
+            if (Math.hypot(pt.x - 12, pt.y - 12) + pen > 12) {
+              failures.push(i.id + " clips in " + family);
+              break;
+            }
+          }
+        }
+        holder.remove();
+      }
+    }
+    return { failures, sheets };
+  });
+  assert.deepEqual(data.failures, []);
+  for (const [i, sheet] of data.sheets.entries()) {
+    await p.evaluate(
+      ({ sheet, i }) => {
+        document.documentElement.classList.toggle("dark", i === 2);
+        document.querySelector("#sheet").innerHTML = sheet;
+      },
+      { sheet, i },
+    );
+    await p
+      .locator("#sheet")
+      .screenshot({ path: "reports/sheet" + i + ".png" });
+  }
+  assert.deepEqual(errors, []);
+  console.log(
+    "Interaction, clipboard, downloads, responsive layouts, accessibility, motion, SVG parsing and contact sheets passed",
+  );
+} finally {
+  await browser.close();
+  server.close();
+}

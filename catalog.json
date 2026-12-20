@@ -1,0 +1,430 @@
+{
+  "sun": [
+    "Everyday",
+    "light day brightness weather"
+  ],
+  "heart": [
+    "Everyday",
+    "like love favorite health"
+  ],
+  "home": [
+    "Everyday",
+    "house building dashboard"
+  ],
+  "sparkles": [
+    "Everyday",
+    "magic stars ai effects"
+  ],
+  "bell": [
+    "Everyday",
+    "notification alert alarm"
+  ],
+  "flower": [
+    "Everyday",
+    "bloom garden nature plant"
+  ],
+  "star": [
+    "Everyday",
+    "rating bookmark favorite"
+  ],
+  "moon": [
+    "Everyday",
+    "night dark sleep"
+  ],
+  "bolt": [
+    "Everyday",
+    "flash lightning power energy"
+  ],
+  "smile": [
+    "Everyday",
+    "face happy emoji feedback"
+  ],
+  "cloud": [
+    "Everyday",
+    "weather storage upload"
+  ],
+  "camera": [
+    "Everyday",
+    "photo image shoot"
+  ],
+  "compass": [
+    "Navigation",
+    "direction explore map"
+  ],
+  "globe": [
+    "Navigation",
+    "world internet language"
+  ],
+  "arrow-right": [
+    "Navigation",
+    "forward next east"
+  ],
+  "arrow-left": [
+    "Navigation",
+    "back previous west"
+  ],
+  "arrow-up": [
+    "Navigation",
+    "top north above"
+  ],
+  "arrow-down": [
+    "Navigation",
+    "below south bottom"
+  ],
+  "chevron-right": [
+    "Navigation",
+    "next expand forward"
+  ],
+  "chevron-down": [
+    "Navigation",
+    "dropdown open expand"
+  ],
+  "menu": [
+    "Navigation",
+    "hamburger navigation list"
+  ],
+  "external": [
+    "Navigation",
+    "open new window"
+  ],
+  "search": [
+    "Organization",
+    "magnifier find zoom"
+  ],
+  "filter": [
+    "Organization",
+    "funnel refine narrow"
+  ],
+  "sort": [
+    "Organization",
+    "order ascending arrange"
+  ],
+  "grid": [
+    "Organization",
+    "layout gallery dashboard"
+  ],
+  "list": [
+    "Organization",
+    "rows bullets table"
+  ],
+  "layers": [
+    "Organization",
+    "stack arrange design"
+  ],
+  "eye": [
+    "Organization",
+    "visibility view show"
+  ],
+  "bookmark": [
+    "Organization",
+    "save reading favorite"
+  ],
+  "sliders": [
+    "Organization",
+    "settings adjust controls preferences"
+  ],
+  "palette": [
+    "Organization",
+    "colors paint customize"
+  ],
+  "wrench": [
+    "Organization",
+    "tools repair maintenance"
+  ],
+  "plus": [
+    "Actions",
+    "add new create"
+  ],
+  "minus": [
+    "Actions",
+    "remove subtract delete"
+  ],
+  "check": [
+    "Actions",
+    "confirm done success"
+  ],
+  "close": [
+    "Actions",
+    "cancel exit dismiss x"
+  ],
+  "edit": [
+    "Actions",
+    "pencil write compose"
+  ],
+  "copy": [
+    "Actions",
+    "duplicate clone paste"
+  ],
+  "move": [
+    "Actions",
+    "drag reposition pan"
+  ],
+  "share": [
+    "Actions",
+    "network send social"
+  ],
+  "link": [
+    "Actions",
+    "chain url hyperlink"
+  ],
+  "trash": [
+    "Actions",
+    "delete bin remove"
+  ],
+  "download": [
+    "Actions",
+    "import receive save"
+  ],
+  "upload": [
+    "Actions",
+    "export send publish"
+  ],
+  "save": [
+    "Actions",
+    "disk floppy store"
+  ],
+  "print": [
+    "Actions",
+    "paper printer output"
+  ],
+  "clipboard": [
+    "Actions",
+    "paste tasks list"
+  ],
+  "warning": [
+    "Status",
+    "alert danger caution"
+  ],
+  "info": [
+    "Status",
+    "information details about"
+  ],
+  "help": [
+    "Status",
+    "question support faq"
+  ],
+  "error": [
+    "Status",
+    "failure stop invalid"
+  ],
+  "loader": [
+    "Status",
+    "loading processing wait"
+  ],
+  "sync": [
+    "Status",
+    "refresh repeat update"
+  ],
+  "offline": [
+    "Status",
+    "disconnected wifi unavailable"
+  ],
+  "empty": [
+    "Status",
+    "inbox tray clear"
+  ],
+  "user": [
+    "People",
+    "account person profile"
+  ],
+  "team": [
+    "People",
+    "group users people"
+  ],
+  "badge": [
+    "People",
+    "role identity id"
+  ],
+  "chat": [
+    "People",
+    "message comment social"
+  ],
+  "mail": [
+    "People",
+    "envelope email send"
+  ],
+  "send": [
+    "People",
+    "paper plane submit"
+  ],
+  "activity": [
+    "People",
+    "pulse health vital"
+  ],
+  "thumb-up": [
+    "People",
+    "like agree social"
+  ],
+  "file": [
+    "Files",
+    "document paper page"
+  ],
+  "folder": [
+    "Files",
+    "directory files group"
+  ],
+  "text": [
+    "Files",
+    "font typography type"
+  ],
+  "attachment": [
+    "Files",
+    "paperclip file clip"
+  ],
+  "image": [
+    "Files",
+    "photo landscape picture"
+  ],
+  "play": [
+    "Media",
+    "start resume video"
+  ],
+  "pause": [
+    "Media",
+    "suspend playback media"
+  ],
+  "record": [
+    "Media",
+    "capture live audio"
+  ],
+  "video": [
+    "Media",
+    "movie webcam film"
+  ],
+  "volume": [
+    "Media",
+    "speaker sound audio"
+  ],
+  "mic": [
+    "Media",
+    "microphone audio podcast"
+  ],
+  "music": [
+    "Media",
+    "sound song notes"
+  ],
+  "phone": [
+    "Technology",
+    "mobile device smartphone"
+  ],
+  "desktop": [
+    "Technology",
+    "computer monitor screen"
+  ],
+  "browser": [
+    "Technology",
+    "web app window"
+  ],
+  "chip": [
+    "Technology",
+    "cpu hardware processor"
+  ],
+  "wifi": [
+    "Technology",
+    "signal wireless network"
+  ],
+  "lock": [
+    "Technology",
+    "private password secure"
+  ],
+  "shield": [
+    "Technology",
+    "security protection verified"
+  ],
+  "key": [
+    "Technology",
+    "access permission login"
+  ],
+  "bag": [
+    "Commerce",
+    "shopping store purchase"
+  ],
+  "card": [
+    "Commerce",
+    "credit payment bank"
+  ],
+  "box": [
+    "Commerce",
+    "package inventory shipping"
+  ],
+  "receipt": [
+    "Commerce",
+    "invoice bill order"
+  ],
+  "cart": [
+    "Commerce",
+    "basket shopping checkout"
+  ],
+  "clock": [
+    "Time",
+    "time schedule watch"
+  ],
+  "calendar": [
+    "Time",
+    "date month schedule"
+  ],
+  "alarm": [
+    "Time",
+    "reminder timer clock"
+  ],
+  "history": [
+    "Time",
+    "recent past undo"
+  ],
+  "chart": [
+    "Data",
+    "analytics bars statistics"
+  ],
+  "trend": [
+    "Data",
+    "graph growth analytics"
+  ],
+  "database": [
+    "Data",
+    "storage server sql"
+  ],
+  "code": [
+    "Data",
+    "developer html programming"
+  ],
+  "pin": [
+    "Places",
+    "location map place"
+  ],
+  "map": [
+    "Places",
+    "navigation travel directions"
+  ],
+  "train": [
+    "Places",
+    "transport rail travel"
+  ],
+  "building": [
+    "Places",
+    "office city work"
+  ],
+  "leaf": [
+    "Life",
+    "nature eco environment"
+  ],
+  "paw": [
+    "Life",
+    "pet dog cat animal"
+  ],
+  "apple": [
+    "Life",
+    "food fruit nutrition"
+  ],
+  "cup": [
+    "Life",
+    "coffee tea drink"
+  ],
+  "book": [
+    "Life",
+    "read education learn"
+  ],
+  "accessibility": [
+    "Life",
+    "inclusive person access"
+  ]
+}
