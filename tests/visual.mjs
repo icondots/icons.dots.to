@@ -384,6 +384,12 @@ try {
   await p.click('button[title="Favorites"]');
   assert.equal(await tiles.count(), 1);
   await p.click('button[title="All icons"]');
+  assert.equal(
+    await tiles.count(),
+    JSON.parse(readFileSync("dist/site/icons.json")).length,
+  );
+  // Limit accessible-name computation to the matching buttons on slower runners.
+  await p.fill("#query", "sun");
   await p
     .locator("#gallery")
     .getByRole("button", { name: "Sun", exact: true })
