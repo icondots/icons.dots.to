@@ -11,6 +11,7 @@ export default function handle(req, res) {
   );
   if (!["GET", "HEAD"].includes(req.method)) {
     res.statusCode = 405;
+    res.setHeader("Allow", "GET, HEAD");
     res.end();
     return;
   }
@@ -28,6 +29,7 @@ export default function handle(req, res) {
   const icon = catalog.get(name);
   if (!icon) {
     res.statusCode = 404;
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.end("Unknown icon");
     return;
   }
