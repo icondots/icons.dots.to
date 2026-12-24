@@ -36,8 +36,9 @@ export function plugins(icons, web, pkg) {
     if (name === "php") cpSync(pkg + "svg", dest + "svg", { recursive: true });
     if (name === "extension" || name === "vscode")
       write(dest + "icons.json", dataset);
-    if (name === "vscode") {
-      const file = dest + "package.json";
+    if (name === "extension" || name === "vscode") {
+      const file =
+        dest + (name === "vscode" ? "package.json" : "manifest.json");
       const manifest = JSON.parse(read(file));
       manifest.version = JSON.parse(read(pkg + "package.json")).version;
       write(file, JSON.stringify(manifest, null, 2));
