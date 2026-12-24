@@ -1,13 +1,6 @@
 import { zipSync, strToU8, gzipSync } from "./zip.js";
-// Namespace fragments independently of icon names, including exports from separate tabs.
-export function exportId() {
-  return (
-    "dots" +
-    Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) =>
-      b.toString(16).padStart(2, "0"),
-    ).join("")
-  );
-}
+import { exportId } from "./render.js";
+export { exportId } from "./render.js";
 export function download(data, name, type = "application/octet-stream") {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([data], { type }));

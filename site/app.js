@@ -11,6 +11,7 @@ import {
   motions,
   svg,
   search,
+  exportId,
 } from "./render.js";
 const $ = (id) => document.getElementById(id);
 const {
@@ -539,12 +540,14 @@ async function copy(value) {
     notify("Clipboard unavailable. Copy the selected text.");
   }
 }
-$("copy").onclick = () => copy(svg(icon, o));
+// Copies from separate visits can share a page without swapping cutouts.
+const standalone = () => svg(icon, { ...o, uid: exportId() });
+$("copy").onclick = () => copy(standalone());
 $("share").onclick = () => copy(shareUrl());
 $("download").onclick = () => {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob([svg(icon, o)], { type: "image/svg+xml" }),
+    new Blob([standalone()], { type: "image/svg+xml" }),
   );
   a.download =
     icon.id +
@@ -580,7 +583,7 @@ function format() {
     props +
     ")";
   const samples = {
-    "Inline SVG": svg(icon, o),
+    "Inline SVG": standalone(),
     "Web Component":
       '<script type="module" src="https://icons.dots.to/v0.2.0/dots.js"></script>\n<dots-icon name="' +
       id +

@@ -1,4 +1,4 @@
-import { families, styleOptions, hex } from "./design.js";
+import { families, styleOptions, hex, number } from "./design.js";
 import { presets, local, universal, transitions } from "./motion.js";
 import { decorate } from "./design.js";
 export { families };
@@ -21,8 +21,6 @@ export const defaults = {
   trigger: "auto",
 };
 export const color = hex;
-const clamp = (v, min, max, f) =>
-  Number.isFinite(+v) ? Math.min(max, Math.max(min, +v)) : f;
 const choose = (a, b) => (a.includes(b) ? b : a[0]);
 export function details(icon) {
   return [
@@ -31,6 +29,16 @@ export function details(icon) {
     "Standard",
     ...(icon.etch || icon.flags & 2 ? ["Detailed"] : []),
   ];
+}
+// Markup that leaves a page or process needs IDs that stay unique beside
+// markup from another session. The sequential default only covers one.
+export function exportId() {
+  return (
+    "dots" +
+    Array.from(crypto.getRandomValues(new Uint8Array(10)), (b) =>
+      b.toString(16).padStart(2, "0"),
+    ).join("")
+  );
 }
 function opticalLevel({ detail = "Auto", size = 24 }) {
   return detail === "Auto"
@@ -109,17 +117,17 @@ export function normalize(icon, o = {}) {
     ...styleOptions(o),
     family,
     detail: choose(details(icon), o.detail),
-    size: clamp(o.size, 12, 512, 24),
-    weight: clamp(o.weight, 1, 2.25, 1.75),
+    size: number(o.size, 12, 512, 24),
+    weight: number(o.weight, 1, 2.25, 1.75),
     color: color(o.color, "currentColor"),
     accent: color(o.accent, "#ff602c"),
     motion: choose(motions(icon, family), o.motion),
-    speed: clamp(o.speed, 120, 10000, 800),
-    delay: clamp(o.delay, 0, 5000, 0),
+    speed: number(o.speed, 120, 10000, 800),
+    delay: number(o.delay, 0, 5000, 0),
     loops:
       o.loops === "infinite"
         ? "infinite"
-        : Math.round(clamp(o.loops, 1, 20, 1)),
+        : Math.round(number(o.loops, 1, 20, 1)),
     ease: choose(easings, o.ease),
     direction: choose(["normal", "reverse", "alternate"], o.direction),
     trigger: choose(["auto", "hover", "press"], o.trigger),

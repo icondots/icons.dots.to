@@ -72,16 +72,19 @@ function near(a, b) {
   );
 }
 export function search(icons, q) {
-  const terms = String(q)
+  const words = String(q)
     .normalize("NFD")
     .replace(/[øØ]/g, "o")
     .replace(/[œŒ]/g, "oe")
+    .replace(/[æÆ]/g, "ae")
+    .replace(/ß/g, "ss")
     .toLowerCase()
     .replace(/[\u0300-\u036f]/g, "")
     .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  const terms = words
     .filter(
       (w) =>
-        w &&
         ![
           "an",
           "for",
@@ -97,7 +100,12 @@ export function search(icons, q) {
     )
     .slice(0, 8)
     .map((w) => (Object.hasOwn(translate, w) ? translate[w] : w));
-  if (!terms.length) return icons;
+  // Text this index cannot read, such as another script, matches nothing.
+  if (!terms.length)
+    return !String(q).trim() ||
+      (words.length && !/[^\p{Script=Latin}\P{L}]/u.test(q))
+      ? icons
+      : [];
   const exact = String(q).trim().toLowerCase().replace(/\s+/g, "-");
   const ranked = icons
     .map((i) => {

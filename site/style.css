@@ -17,6 +17,7 @@
   --hot: #ff5421;
   --rust: #ae310a;
   --tint: #fff1e9;
+  --ring: #0002;
 }
 :root.dark {
   color-scheme: dark;
@@ -28,6 +29,7 @@
   --soft: #30302e;
   --tint: #482919;
   --rust: #ff956f;
+  --ring: #faf9f680;
 }
 * {
   box-sizing: border-box;
@@ -428,7 +430,7 @@ aside {
 #swatches button,
 input[type="color"] {
   border-radius: 50%;
-  box-shadow: inset 0 0 0 1px #0002;
+  box-shadow: inset 0 0 0 1px var(--ring);
   width: 18px;
   height: 18px;
   border: 0;
