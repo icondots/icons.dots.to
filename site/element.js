@@ -73,6 +73,7 @@ class DotsIcon extends HTMLElement {
   static observedAttributes = controls;
   #root = this.attachShadow({ mode: "open" });
   #revision = 0;
+  #drawing;
   #timer;
   #visible = true;
   #observer = new IntersectionObserver(([entry]) => {
@@ -156,12 +157,15 @@ class DotsIcon extends HTMLElement {
         size: options.size,
         label: attr("label") ?? options.label,
       });
+      // Only a different drawing animates. Resizing or a clock tick does not.
+      const drawing = layers.map((l) => l.id).join(" ");
       const swap =
         this.#root.firstChild &&
-        this.dataset.rendered !== id &&
+        this.#drawing !== drawing &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches;
       this.#root.innerHTML = html;
       this.#reflectControl();
+      this.#drawing = drawing;
       this.dataset.rendered = id || "layers";
       if (swap)
         this.#root.firstChild.animate(
