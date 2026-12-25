@@ -13,8 +13,13 @@ export const families = [
   "Glass",
 ];
 export const one = (a, x) => (a.includes(x) ? x : a[0]);
+// Blank fields and null must fall back like any other unsupported value.
+// Number() would turn both into 0 and clamp them to the minimum.
 export const number = (x, l, h, d) =>
-  Number.isFinite(+x) ? Math.min(h, Math.max(l, +x)) : d;
+  (typeof x === "number" || (typeof x === "string" && x.trim())) &&
+  Number.isFinite(+x)
+    ? Math.min(h, Math.max(l, +x))
+    : d;
 export const hex = (x, d) =>
   typeof x === "string" && (/^#[0-9a-f]{6}$/i.test(x) || x === "currentColor")
     ? x
@@ -34,7 +39,7 @@ export function styleOptions(o) {
     rotation: number(o.rotation, -180, 180, 0),
     mirror: one(["None", "Horizontal", "Vertical", "Both"], o.mirror),
     padding: number(o.padding, 0, 8, 0),
-    badge: /^[a-zA-Z0-9+!?-]{1,3}$/.test(o.badge || "") ? String(o.badge) : "",
+    badge: /^[a-zA-Z0-9+!?-]{1,3}$/.test(o.badge ?? "") ? String(o.badge) : "",
     corner: one(["NE", "SE", "SW", "NW"], o.corner),
     indicator: one(
       [

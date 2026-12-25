@@ -107,7 +107,9 @@ function picks(items, parent) {
   }
 }
 function find() {
-  picks(search(icons, $("find").value).slice(0, 42), $("picks"));
+  const results = search(icons, $("find").value).slice(0, 42);
+  picks(results, $("picks"));
+  if (!results.length) node("p", $("picks"), "No matching drawings.");
 }
 $("find").oninput = find;
 const tabs = [
@@ -294,16 +296,26 @@ $("duplicate").onclick = () => add(structuredClone(active()));
 let start;
 $("board").onpointerdown = (e) => {
   if (mode !== "Layers") return;
-  remember();
-  start = [e.clientX, e.clientY, active().x, active().y];
+  const { x, y } = active();
+  start = { from: [e.clientX, e.clientY], origin: [x, y], moved: false };
   $("board").setPointerCapture(e.pointerId);
 };
 $("board").onpointermove = (e) => {
   if (!start) return;
   const factor = 24 / +$("zoom").value;
-  const pos = (k) =>
-    Math.round(start[k + 2] + ([e.clientX, e.clientY][k] - start[k]) * factor);
-  layers[index] = clean({ ...active(), x: pos(0), y: pos(1) });
+  // An axis that has not travelled keeps its typed, possibly fractional, value.
+  const pos = (k) => {
+    const travel = ([e.clientX, e.clientY][k] - start.from[k]) * factor;
+    return Math.round(travel)
+      ? Math.round(start.origin[k] + travel)
+      : start.origin[k];
+  };
+  const moved = clean({ ...active(), x: pos(0), y: pos(1) });
+  if (moved.x === active().x && moved.y === active().y) return;
+  // A click alone must not add an undo step or discard redo history.
+  if (!start.moved) remember();
+  start.moved = true;
+  layers[index] = moved;
   $("x").value = active().x;
   $("y").value = active().y;
   canvas();
@@ -534,9 +546,11 @@ const validateKit = (kit) => {
 };
 let kits = [{ name: "My kit", items: [] }],
   selected = 0,
+  unreadable = false,
   snapshot;
 try {
   const raw = localStorage.getItem("dots-kits");
+  unreadable = true;
   const saved = JSON.parse(raw || "null");
   if (Array.isArray(saved) && saved.length)
     kits = saved.map((k) => ({
@@ -544,6 +558,7 @@ try {
       items: validateKit(k.items),
     }));
   snapshot = raw;
+  unreadable = false;
 } catch {
   message("Local kits unavailable");
 }
@@ -571,7 +586,9 @@ function storageWarning(reason) {
 function persist() {
   if (localStorage.getItem("dots-kits") !== snapshot) {
     storageWarning(
-      "Kits changed in another tab. Saving has stopped to protect both copies.",
+      unreadable
+        ? "Some saved kits could not be read. Saving has stopped to protect them."
+        : "Kits changed in another tab. Saving has stopped to protect both copies.",
     );
     return;
   }
@@ -930,6 +947,12 @@ $("sample").onchange = async (e) => {
   }
 };
 $("match").onclick = async () => {
+  if (
+    !ctx.getImageData(0, 0, 192, 192).data.some((v, i) => i % 4 === 3 && v > 0)
+  ) {
+    $("hits").replaceChildren();
+    return message("Sketch a shape or choose an image first");
+  }
   $("match").disabled = true;
   try {
     picks(await similar(sketch, icons), $("hits"));

@@ -5,7 +5,8 @@ import {
   mkdirSync,
   copyFileSync,
 } from "node:fs";
-import { join } from "node:path";
+import { createHash } from "node:crypto";
+import { dirname, join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { engine, packs } from "./composition.js";
 import { families, search, motions } from "./render.js";
@@ -14,7 +15,9 @@ const icons = JSON.parse(read(file("icons.json")));
 const { catalog, render, normalizeLayers } = engine(icons);
 const [command, ...args] = process.argv.slice(2);
 const flags = Object.fromEntries(
-  args.filter((x) => x.startsWith("--")).map((x) => x.slice(2).split("=")),
+  args
+    .filter((x) => x.startsWith("--"))
+    .map((x) => /^--([^=]*)(?:=(.*))?$/s.exec(x).slice(1)),
 );
 const names = args.filter((x) => !x.startsWith("--"));
 const aliases = {
@@ -36,7 +39,6 @@ const aliases = {
   messagerectangle: "chat",
   messagecircle: "chat",
   circleuser: "user",
-  log_out: "logout",
   filetext: "file",
   heartfilled: "heart",
 };
@@ -51,8 +53,8 @@ function suggest(name) {
     ? key
     : Object.hasOwn(aliases, flat)
       ? aliases[flat]
-      : null;
-  return id && catalog.has(id) ? id : null;
+      : flat;
+  return catalog.has(id) ? id : null;
 }
 function main() {
   if (command === "search")
@@ -122,8 +124,8 @@ function main() {
     ? Object.hasOwn(packs, flags.pack)
       ? packs[flags.pack].split(" ")
       : []
-    : config.icons;
-  const options = { ...config.options, ...flags };
+    : config?.icons;
+  const options = { ...config?.options, ...flags };
   if (options.family && !families.includes(options.family))
     throw Error("Unknown family");
   if (command === "stats" && !ids?.length)
@@ -135,6 +137,8 @@ function main() {
         icons.filter((i) => !i.action).length +
         " standalone",
     );
+  if (!Array.isArray(config) && !Array.isArray(ids))
+    throw Error("Add an icons array or choose a pack");
   const kit = Array.isArray(config)
     ? config.length && !Array.isArray(config[0])
       ? [config]
@@ -148,7 +152,15 @@ function main() {
     const layers = normalizeLayers(item);
     const { id } = layers[0],
       key = Array.isArray(config) ? id + "-" + (k + 1) : id;
-    const svg = render(item, { uid: key, still: command === "sprite" });
+    // Exports of one icon with different options can share a page.
+    const uid =
+      key +
+      "-" +
+      createHash("sha256")
+        .update(JSON.stringify(layers))
+        .digest("hex")
+        .slice(0, 8);
+    const svg = render(item, { uid, still: command === "sprite" });
     return { key, svg };
   });
   if (command === "sprite")
@@ -184,6 +196,8 @@ function main() {
         .join("\n"),
     );
   const dir = flags.out || "dots";
+  // Create parents, but still refuse to write into an existing export.
+  mkdirSync(dirname(dir), { recursive: true });
   mkdirSync(dir);
   for (const { key, svg } of items)
     write(join(dir, key + ".svg"), svg, { flag: "wx" });

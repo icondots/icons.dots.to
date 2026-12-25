@@ -211,6 +211,10 @@
   margin: 14px 0 18px;
   padding: 3px;
 }
+.picks p {
+  grid-column: 1 / -1;
+  margin: 6px 0;
+}
 .picks button,
 #compare button {
   border: 1px solid var(--line);

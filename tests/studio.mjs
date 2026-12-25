@@ -90,7 +90,34 @@ try {
   await p.fill("#x", "5");
   await p.press("#x", "Tab");
   await p.click("#undo");
+  // Clicking the canvas without dragging keeps redo available.
+  await p.click("#board");
+  assert.equal(await p.inputValue("#x"), "6");
+  assert(await p.isEnabled("#redo"));
   await p.click("#redo");
+  assert.equal(await p.inputValue("#x"), "5");
+  const board = await p.locator("#board").boundingBox();
+  const middle = [board.x + board.width / 2, board.y + board.height / 2];
+  await p.mouse.move(...middle);
+  await p.mouse.down();
+  await p.mouse.move(middle[0] + 30, middle[1], { steps: 5 });
+  await p.mouse.up();
+  assert.equal(await p.inputValue("#x"), "9");
+  await p.click("#undo");
+  assert.equal(await p.inputValue("#x"), "5");
+  // A one-pixel wobble does not snap a typed fraction or add a step.
+  await p.fill("#x", "1.5");
+  await p.press("#x", "Tab");
+  await p.mouse.move(...middle);
+  await p.mouse.down();
+  await p.mouse.move(middle[0] + 1, middle[1]);
+  await p.mouse.up();
+  assert.equal(await p.inputValue("#x"), "1.5");
+  await p.click("#undo");
+  assert.equal(await p.inputValue("#x"), "5");
+  await p.fill("#find", "no-result-for-this-phrase");
+  assert.match(await p.textContent("#picks"), /No matching drawings/);
+  await p.fill("#find", "");
   await p.click("#link");
   await p.waitForFunction(async () =>
     (await navigator.clipboard.readText()).includes("/studio.html#"),
@@ -211,6 +238,9 @@ try {
   await tab("Play");
   assert.equal(await p.locator("#compare button").count(), 12);
   await tab("Match");
+  await p.click("#match");
+  await p.getByText("Sketch a shape or choose an image first").waitFor();
+  assert.equal(await p.locator("#hits button").count(), 0);
   // Compare rendered samples against the complete index, including a
   // drawing at the end of the catalog, on cold and warm caches.
   const lastDrawing = Object.keys(
@@ -437,6 +467,20 @@ try {
     "Arcade",
   );
   await second.close();
+  // An unreadable kit is preserved and never blamed on another tab.
+  const damaged = await (await browser.newContext()).newPage();
+  await damaged.goto(host + "/studio.html");
+  const stored = JSON.stringify([{ name: "Old", items: [[{ id: "gone" }]] }]);
+  await damaged.evaluate((v) => localStorage.setItem("dots-kits", v), stored);
+  await damaged.reload();
+  await damaged.getByRole("button", { name: "Kits", exact: true }).click();
+  await damaged.click("#keep");
+  await damaged.getByText("Some saved kits could not be read").waitFor();
+  assert.equal(
+    await damaged.evaluate(() => localStorage.getItem("dots-kits")),
+    stored,
+  );
+  await damaged.context().close();
   await p.goto(host + "/developers.html");
   await p.waitForSelector('dots-icon[name="battery"] svg');
   await check();
@@ -456,6 +500,28 @@ try {
   assert(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   );
+  // Layered icons must not replay the swap effect on every refresh.
+  const swaps = await p.evaluate(async () => {
+    const icon = document.createElement("dots-icon");
+    const settle = async (test) => {
+      while (!test()) await new Promise(requestAnimationFrame);
+      return icon.shadowRoot.getAnimations().length;
+    };
+    const svg = () => icon.shadowRoot.querySelector("svg");
+    icon.setAttribute("layers", '[{"id":"bell"}]');
+    document.body.append(icon);
+    await settle(svg);
+    icon.setAttribute("label", "Alerts");
+    const relabeled = await settle(() => svg()?.getAttribute("aria-label"));
+    icon.setAttribute("layers", '[{"id":"heart"}]');
+    icon.setAttribute("label", "Likes");
+    const changed = await settle(
+      () => svg()?.getAttribute("aria-label") === "Likes",
+    );
+    icon.remove();
+    return [relabeled, changed];
+  });
+  assert.deepEqual(swaps, [0, 1]);
   await p.setViewportSize({ width: 1280, height: 840 });
   await p.screenshot({ path: "reports/developers.png" });
   await p.evaluate(() => {

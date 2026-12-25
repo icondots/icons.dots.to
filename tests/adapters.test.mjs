@@ -163,7 +163,16 @@ test("custom image API", async () => {
     const xml = await res.text();
     assert.match(xml, /width="72".*dotsRing.*ff00ff/);
     assert(!xml.includes("script"));
-    assert.equal((await fetch(host + "/i/missing.svg")).status, 404);
+    const missing = await fetch(host + "/i/missing.svg");
+    assert.equal(missing.status, 404);
+    assert.match(missing.headers.get("content-type"), /^text\/plain/);
+    const post = await fetch(host + "/i/bell.svg", { method: "POST" });
+    assert.equal(post.status, 405);
+    assert.equal(post.headers.get("allow"), "GET, HEAD");
+    assert.match(
+      await (await fetch(host + "/i/bell.svg?size=&weight=")).text(),
+      /width="24".*stroke-width="1.75"/,
+    );
     assert.equal((await fetch(host + "/api/icon?icon=bell")).status, 200);
   } finally {
     server.close();
@@ -200,6 +209,37 @@ test("CLI searches, renders, builds kits and proposes import changes", () => {
       /dotsRing/,
     );
     assert.match(cli("sprite", "sun", "bell"), /symbol id="bell"/);
+    cli("add", "bell", "--out=assets/icons", "--label=a=b=c");
+    assert.match(
+      readFileSync(join(cwd, "assets/icons/bell.svg"), "utf8"),
+      /aria-label="a=b=c"/,
+    );
+    const fails = (pattern, ...args) =>
+      assert.throws(
+        () => cli(...args),
+        (e) => pattern.test(e.stderr),
+      );
+    fails(/already exists/, "add", "heart", "--out=assets/icons");
+    writeFileSync(join(cwd, "empty.json"), "{}");
+    fails(/Add an icons array/, "build", "empty.json", "--out=none");
+    writeFileSync(join(cwd, "null.json"), "null");
+    fails(/Add an icons array/, "build", "null.json", "--out=none");
+    writeFileSync(
+      join(cwd, "logout.tsx"),
+      "import {LogIn, LogOut} from 'lucide-react'",
+    );
+    assert.match(
+      cli("migrate", "logout.tsx"),
+      /react\/login\.js';\nimport LogOut from .*\/logout\.js/,
+    );
+    const maskIds = [24, 64].map((size) => {
+      const out = "mail-" + size;
+      cli("add", "mail", "--family=Ink", "--size=" + size, "--out=" + out);
+      return /<mask id="([^"]+)"/.exec(
+        readFileSync(join(cwd, out, "mail.svg"), "utf8"),
+      )[1];
+    });
+    assert.notEqual(maskIds[0], maskIds[1]);
     writeFileSync(
       join(cwd, "source.tsx"),
       "import {Bell, House as Logo} from 'lucide-react';const test = Logo;",
@@ -239,6 +279,10 @@ test("MCP protocol over stdio", async () => {
         args: [resolve("dist/mcp/mcp.mjs")],
       }),
     );
+    assert.equal(
+      client.getServerVersion().version,
+      JSON.parse(readFileSync("package.json")).version,
+    );
     assert.equal((await client.listTools()).tools.length, 6);
     const call = async (name, args) =>
       (await client.callTool({ name, arguments: args })).content[0].text;
@@ -246,6 +290,20 @@ test("MCP protocol over stdio", async () => {
       await call("render_icon", { id: "bell", options: { label: "Alert" } }),
       /aria-label="Alert"/,
     );
+    // Separate requests, or server processes, may end up on the same page.
+    const masks = [];
+    for (const [name, args] of [
+      ["render_icon", { id: "mail", options: { family: "Ink" } }],
+      ["render_icon", { id: "clock", options: { family: "Ink" } }],
+      [
+        "compose_icons",
+        { layers: [{ id: "mail", options: { family: "Ink" } }] },
+      ],
+    ])
+      masks.push(
+        /<mask id="(ddots[a-f0-9]{20})"/.exec(await call(name, args))[1],
+      );
+    assert.equal(new Set(masks).size, 3);
     const multi = await call("compose_icons", {
       layers: [{ id: "bell" }, { id: "star" }],
       label: 'Read "next"',

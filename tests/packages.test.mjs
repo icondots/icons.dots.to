@@ -27,6 +27,16 @@ test("release manifests keep publication scoped to the library", () => {
     assert(page.includes(source + "/issues"), file);
   }
   assert.equal(json("dist/vscode/package.json").version, root.version);
+  assert.equal(json("dist/extension/manifest.json").version, root.version);
+  // Source manifests hold a placeholder, so a missed build step is visible.
+  assert.equal(json("integrations/extension/manifest.json").version, "0.0.0");
+  assert.equal(json("integrations/vscode/package.json").version, "0.0.0");
+  // The hosted loader lives in a versioned folder. Snippets must follow it.
+  for (const file of ["site/app.js", "site/studio.js", "site/developers.html"])
+    for (const [, version] of readFileSync(file, "utf8").matchAll(
+      /\/v(\d+\.\d+\.\d+)\/dots\.js/g,
+    ))
+      assert.equal(version, root.version, file);
   for (const folder of ["library", "php", "vscode", "figma"]) {
     for (const file of ["README.md", "LICENSE", "LICENSE-ARTWORK", "NOTICE.md"])
       assert(readFileSync("dist/" + folder + "/" + file).length > 100);

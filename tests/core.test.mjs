@@ -12,6 +12,7 @@ import {
   families,
   details,
   motions,
+  normalize,
 } from "../site/render.js";
 import { readIcon } from "../scripts/validate.mjs";
 const read = (f) => readFileSync(f, "utf8");
@@ -32,6 +33,29 @@ test("swipe gestures retain their direction arrow in Micro", () => {
         assert(output.includes(gesture.line));
       }
   }
+});
+test("blank and null options use defaults while numeric text still applies", () => {
+  const bell = all.find((i) => i.id === "bell");
+  const defaults = normalize(bell);
+  const keys = ["size", "weight", "alpha", "speed", "delay", "loops", "radius"];
+  for (const blank of ["", " ", null, undefined, [], true])
+    assert.deepEqual(
+      normalize(bell, Object.fromEntries(keys.map((k) => [k, blank]))),
+      defaults,
+      JSON.stringify(blank),
+    );
+  const typed = normalize(bell, { size: "48", alpha: "0", badge: 0 });
+  assert.equal(typed.size, 48);
+  assert.equal(typed.alpha, 10);
+  assert.equal(typed.badge, "0");
+  assert.equal(normalize(bell, { size: 9999 }).size, 512);
+});
+test("search distinguishes unreadable text from an empty query", () => {
+  for (const q of ["", "  ", "icons", "the icons"])
+    assert.equal(search(all, q).length, all.length, q);
+  for (const q of ["日本", "поиск", "!!!", "🔔", "日本 icon"])
+    assert.equal(search(all, q).length, 0, q);
+  assert.equal(search(all, "Schloß")[0].id, "lock");
 });
 test("canonical source grammar", () => {
   const src = read("artwork/heart.svg");
@@ -62,7 +86,12 @@ test("metadata, names, generated files and sizes", () => {
     all.filter((i) => !i.action).map((i) => i.id),
     Object.keys(JSON.parse(read("catalog.json"))),
   );
+  // Index the symbols once. Scanning the whole sprite per key is quadratic.
   const sprite = read("dist/library/sprite.svg");
+  const symbols = new Set(
+    [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]),
+  );
+  assert.equal(symbols.size, all.length * families.length);
   for (const i of all) {
     assert.equal(search(all, i.id)[0], i);
     assert(search(all, i.tags[0]).includes(i));
@@ -72,7 +101,7 @@ test("metadata, names, generated files and sizes", () => {
         read("dist/library/svg/" + key + ".svg"),
         svg(i, { family, uid: key }),
       );
-      assert(sprite.includes('id="' + key + '"'));
+      assert(symbols.has(key), key);
       for (const size of sizes) {
         const s = svg(i, { size, family });
         assert(s.includes('width="' + size + '"'));

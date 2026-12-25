@@ -10,13 +10,17 @@ import {
   families,
   normalize,
   svg,
+  exportId,
 } from "./render.js";
 import { engine, packs } from "./composition.js";
 const icons = JSON.parse(
   readFileSync(new URL("./icons.json", import.meta.url)),
 );
+const { version } = JSON.parse(
+  readFileSync(new URL("./package.json", import.meta.url)),
+);
 const { render, catalog } = engine(icons);
-const server = new McpServer({ name: "dots-icons", version: "0.2.0" });
+const server = new McpServer({ name: "dots-icons", version });
 const id = z
   .string()
   .regex(/^[a-z-]+$/)
@@ -72,7 +76,11 @@ tool(
   "Get an SVG string using normalized display options",
   { id, options },
   ({ id, options }) =>
-    svg(icon(id), { ...normalize(icon(id), options), label: options?.label }),
+    svg(icon(id), {
+      ...normalize(icon(id), options),
+      label: options?.label,
+      uid: exportId(),
+    }),
 );
 tool(
   "compose_icons",
@@ -92,7 +100,7 @@ tool(
       .min(1)
       .max(12),
   },
-  ({ layers, label }) => render(layers, { label }),
+  ({ layers, label }) => render(layers, { label, uid: exportId() }),
 );
 tool(
   "starter_packs",

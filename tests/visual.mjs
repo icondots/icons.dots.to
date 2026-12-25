@@ -51,6 +51,40 @@ try {
   await panel.keyboard.press("Enter");
   await panel.waitForFunction(() => window.insertedId === "screen-reader");
   await offline.close();
+  const extension = await browser.newPage({
+    viewport: { width: 312, height: 420 },
+  });
+  await extension.route("http://extension.test/**", (route) => {
+    const path = new URL(route.request().url()).pathname;
+    return route.fulfill({ path: "dist/extension" + path });
+  });
+  await extension.goto("http://extension.test/index.html");
+  await extension.waitForSelector("main button");
+  for (const q of ["ARROW  right", "arrow-right", "right arrow "]) {
+    await extension.fill("input", q);
+    assert(
+      await extension.locator('main button[aria-label="arrow-right"]').count(),
+      q,
+    );
+  }
+  await extension.fill("input", "no-result-for-this-phrase");
+  assert.match(await extension.textContent("p"), /No results/);
+  await extension.close();
+  // Cutouts must survive pasting icons copied during separate visits.
+  const copies = [];
+  for (const id of ["mail", "clock"]) {
+    const visit = await ctx.newPage();
+    await visit.goto(host + "/?icon=" + id + "&family=Ink");
+    await visit.waitForSelector("#art svg mask", { state: "attached" });
+    await visit.click("#copy");
+    await visit.getByText("Copied to clipboard").waitFor();
+    copies.push(await visit.evaluate(() => navigator.clipboard.readText()));
+    await visit.close();
+  }
+  assert.equal(
+    new Set(copies.map((markup) => /<mask id="([^"]+)"/.exec(markup)[1])).size,
+    2,
+  );
   const p = await ctx.newPage(),
     errors = [];
   p.on("pageerror", (err) => {
